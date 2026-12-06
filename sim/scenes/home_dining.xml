@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Standalone Home Living-Dining Room environment (compose with robot_model.xml via scene_builder.py). -->
+<mujoco model="home_dining_scene">
+  <compiler angle="radian" autolimits="true" meshdir="../assets/meshes" texturedir="../assets/textures" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" impratio="10" cone="elliptic" />
+  <size nconmax="1200" njmax="3800" />
+
+  <visual>
+    <headlight diffuse="0.28 0.28 0.27" ambient="0.24 0.25 0.26" specular="0.16 0.16 0.16" />
+    <global offwidth="1440" offheight="1080" azimuth="46" elevation="-19" />
+    <quality shadowsize="4096" />
+    <map znear="0.02" zfar="25" />
+  </visual>
+
+  <default>
+    <default class="visual">
+      <geom group="2" contype="0" conaffinity="0" density="0" mass="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" mass="0" rgba="0.25 0.55 0.90 0.40" />
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky_grad" type="skybox" builtin="gradient" rgb1="0.82 0.89 0.96" rgb2="0.94 0.95 0.96" width="256" height="256" />
+    <texture name="oak_floor_tex" type="2d" file="oak_floor.png" />
+    <texture name="birch_wood_tex" type="2d" file="birch_wood.png" />
+    <texture name="woven_rug_tex" type="2d" file="woven_rug.png" />
+    <texture name="plaster_wall_tex" type="2d" file="plaster_wall.png" />
+    <texture name="botanical_art_tex" type="2d" file="botanical_art.png" />
+
+    <material name="floor_mat" texture="oak_floor_tex" texrepeat="0.9 0.9" texuniform="true" reflectance="0.05" shininess="0.28" specular="0.20" />
+    <material name="table_wood" texture="birch_wood_tex" texrepeat="2 2" shininess="0.25" specular="0.18" />
+    <material name="rug_mat" texture="woven_rug_tex" texrepeat="1 1" shininess="0.05" specular="0.04" />
+    <material name="wall_mat" texture="plaster_wall_tex" texrepeat="1.2 1.2" texuniform="true" shininess="0.08" specular="0.05" />
+    <material name="art_canvas_mat" texture="botanical_art_tex" shininess="0.12" />
+    <material name="baseboard_white" rgba="0.95 0.95 0.94 1" shininess="0.25" />
+    <material name="window_daylight" rgba="0.86 0.93 0.99 1" emission="0.55" shininess="0.6" />
+    <material name="curtain_linen" rgba="0.88 0.87 0.83 1" shininess="0.06" />
+    <material name="walnut_dark" rgba="0.30 0.25 0.21 1" shininess="0.30" specular="0.22" />
+    <material name="quartz_counter" rgba="0.91 0.91 0.89 1" shininess="0.55" specular="0.40" />
+    <material name="sofa_fabric" rgba="0.62 0.64 0.63 1" shininess="0.06" />
+    <material name="pillow_sage" rgba="0.52 0.64 0.56 1" shininess="0.08" />
+    <material name="lamp_shade_warm" rgba="0.94 0.92 0.85 1" emission="0.45" shininess="0.1" />
+    <material name="ceramic_white" rgba="0.95 0.96 0.95 1" shininess="0.65" specular="0.5" />
+    <material name="ceramic_sage" rgba="0.64 0.74 0.68 1" shininess="0.55" specular="0.4" />
+    <material name="ceramic_slate" rgba="0.42 0.46 0.48 1" shininess="0.35" />
+    <material name="coffee_dark" rgba="0.14 0.10 0.08 1" shininess="0.7" />
+    <material name="apple_green" rgba="0.42 0.72 0.28 1" shininess="0.5" specular="0.4" />
+    <material name="pear_lime" rgba="0.72 0.78 0.28 1" shininess="0.4" specular="0.3" />
+    <material name="foliage_dark" rgba="0.22 0.46 0.26 1" shininess="0.22" />
+    <material name="foliage_fresh" rgba="0.30 0.58 0.32 1" shininess="0.25" />
+    <material name="soil_dark" rgba="0.20 0.17 0.15 1" shininess="0.05" />
+    <material name="book_navy" rgba="0.16 0.25 0.42 1" shininess="0.2" />
+    <material name="book_teal" rgba="0.22 0.45 0.46 1" shininess="0.2" />
+    <material name="book_pages" rgba="0.93 0.91 0.86 1" shininess="0.08" />
+    <material name="bottle_olive" rgba="0.24 0.38 0.22 0.92" shininess="0.75" specular="0.6" />
+    <material name="home_steel" rgba="0.16 0.17 0.19 1" shininess="0.3" />
+    <material name="kettle_steel" rgba="0.82 0.84 0.87 1" shininess="0.65" specular="0.55" />
+    <material name="target" rgba="0.95 0.35 0.12 1" shininess="0.28" specular="0.22" />
+  </asset>
+
+  <worldbody>
+    <light name="window_sunlight" pos="0.55 1.35 2.35" dir="0.08 -0.62 -0.78" diffuse="0.46 0.45 0.43" specular="0.20 0.20 0.20" castshadow="true" />
+    <light name="ceiling_warm" pos="0.35 -0.65 2.75" dir="0.10 0.20 -0.97" diffuse="0.28 0.27 0.26" specular="0.10 0.10 0.10" castshadow="false" />
+    <light name="floor_lamp_glow" pos="1.72 -1.12 1.48" dir="-0.35 0.35 -0.87" diffuse="0.16 0.15 0.13" specular="0.06 0.06 0.05" castshadow="false" />
+
+    <geom name="floor" type="plane" size="8 8 0.1" friction="0.85 0.005 0.0001" material="floor_mat" />
+    <geom name="dining_area_rug" class="visual" type="box" pos="0.92 0.0 0.0012" size="0.64 0.84 0.0012" material="rug_mat" />
+    <camera name="scene_overview" pos="-0.95 -1.65 1.52" xyaxes="0.78 -0.62 0 0.24 0.30 0.92" fovy="48" />
+
+    <!-- Room corner walls, sunlit window, curtains & wall art -->
+    <body name="home_architecture">
+      <geom name="wall_back_vis" class="visual" type="box" pos="2.08 -0.05 1.25" size="0.04 1.75 1.25" material="wall_mat" />
+      <geom name="wall_back_col" class="collision" type="box" pos="2.08 -0.05 1.25" size="0.04 1.75 1.25" rgba="0.25 0.55 0.90 0.25" />
+      <geom name="baseboard_back_vis" class="visual" type="box" pos="2.035 -0.05 0.045" size="0.008 1.74 0.045" material="baseboard_white" />
+
+      <geom name="art_frame_vis" class="visual" type="box" pos="2.032 -0.62 1.52" size="0.012 0.32 0.40" material="walnut_dark" />
+      <geom name="art_matboard_vis" class="visual" type="box" pos="2.022 -0.62 1.52" size="0.005 0.29 0.37" material="baseboard_white" />
+      <geom name="art_canvas_vis" class="visual" type="box" pos="2.017 -0.62 1.52" size="0.003 0.24 0.32" material="art_canvas_mat" />
+
+      <geom name="wall_left_lower_vis" class="visual" type="box" pos="0.24 1.68 0.44" size="1.88 0.04 0.44" material="wall_mat" />
+      <geom name="wall_left_upper_vis" class="visual" type="box" pos="0.24 1.68 2.25" size="1.88 0.04 0.25" material="wall_mat" />
+      <geom name="wall_left_pillar1_vis" class="visual" type="box" pos="-0.98 1.68 1.44" size="0.66 0.04 0.56" material="wall_mat" />
+      <geom name="wall_left_pillar2_vis" class="visual" type="box" pos="1.66 1.68 1.44" size="0.46 0.04 0.56" material="wall_mat" />
+      <geom name="wall_left_col" class="collision" type="box" pos="0.24 1.68 1.25" size="1.88 0.04 1.25" rgba="0.25 0.55 0.90 0.25" />
+      <geom name="baseboard_left_vis" class="visual" type="box" pos="0.24 1.635 0.045" size="1.86 0.008 0.045" material="baseboard_white" />
+
+      <geom name="window_glass_vis" class="visual" type="box" pos="0.44 1.67 1.44" size="0.76 0.006 0.56" material="window_daylight" />
+      <geom name="window_sill_vis" class="visual" type="box" pos="0.44 1.62 0.875" size="0.80 0.055 0.015" material="baseboard_white" />
+      <geom name="window_mullion_v" class="visual" type="box" pos="0.44 1.65 1.44" size="0.014 0.016 0.56" material="baseboard_white" />
+      <geom name="window_mullion_h" class="visual" type="box" pos="0.44 1.65 1.44" size="0.76 0.016 0.014" material="baseboard_white" />
+      <geom name="curtain_rod_vis" class="visual" type="cylinder" pos="0.44 1.60 2.08" euler="0 1.5707963 0" size="0.010 0.92" material="home_steel" />
+      <geom name="curtain_left_vis" class="visual" type="box" pos="-0.34 1.59 1.28" size="0.12 0.035 0.78" material="curtain_linen" />
+      <geom name="curtain_right_vis" class="visual" type="box" pos="1.22 1.59 1.28" size="0.12 0.035 0.78" material="curtain_linen" />
+    </body>
+
+    <!-- Kitchen sideboard & floating pantry shelf -->
+    <body name="kitchen_sideboard" pos="1.80 0.42 0">
+      <geom name="sb_body_vis" class="visual" type="box" pos="0 0 0.42" size="0.22 0.62 0.42" material="table_wood" />
+      <geom name="sb_body_col" class="collision" type="box" pos="0 0 0.435" size="0.23 0.63 0.435" rgba="0.25 0.55 0.90 0.35" />
+      <geom name="sb_counter_vis" class="visual" type="box" pos="-0.01 0 0.855" size="0.24 0.64 0.015" material="quartz_counter" />
+      <geom name="sb_door1_vis" class="visual" type="box" pos="-0.222 -0.30 0.42" size="0.006 0.28 0.36" material="baseboard_white" />
+      <geom name="sb_door2_vis" class="visual" type="box" pos="-0.222 0.30 0.42" size="0.006 0.28 0.36" material="baseboard_white" />
+      <geom name="sb_handle1_vis" class="visual" type="box" pos="-0.232 -0.06 0.48" size="0.006 0.008 0.055" material="walnut_dark" />
+      <geom name="sb_handle2_vis" class="visual" type="box" pos="-0.232 0.06 0.48" size="0.006 0.008 0.055" material="walnut_dark" />
+
+      <geom name="kettle_base_vis" class="visual" type="cylinder" pos="-0.02 -0.38 0.88" size="0.085 0.010" material="home_steel" />
+      <geom name="kettle_body_vis" class="visual" type="cylinder" pos="-0.02 -0.38 0.985" size="0.072 0.095" material="kettle_steel" />
+      <geom name="kettle_lid_vis" class="visual" type="cylinder" pos="-0.02 -0.38 1.085" size="0.065 0.008" material="home_steel" />
+      <geom name="kettle_handle_vis" class="visual" type="box" pos="-0.02 -0.468 0.99" size="0.010 0.020 0.068" material="home_steel" />
+      <geom name="jar1_vis" class="visual" type="cylinder" pos="0.02 0.08 0.945" size="0.052 0.075" material="ceramic_white" />
+      <geom name="jar1_lid_vis" class="visual" type="cylinder" pos="0.02 0.08 1.026" size="0.054 0.008" material="walnut_dark" />
+      <geom name="jar2_vis" class="visual" type="cylinder" pos="0.02 0.22 0.925" size="0.046 0.055" material="ceramic_sage" />
+      <geom name="jar2_lid_vis" class="visual" type="cylinder" pos="0.02 0.22 0.986" size="0.048 0.008" material="walnut_dark" />
+      <geom name="olive_bottle_vis" class="visual" type="cylinder" pos="-0.03 0.40 0.965" size="0.036 0.095" material="bottle_olive" />
+      <geom name="olive_neck_vis" class="visual" type="cylinder" pos="-0.03 0.40 1.095" size="0.014 0.038" material="bottle_olive" />
+
+      <geom name="wall_shelf_vis" class="visual" type="box" pos="0.08 0 1.40" size="0.13 0.56 0.014" material="table_wood" />
+      <geom name="shelf_bowl_vis" class="visual" type="cylinder" pos="0.08 -0.26 1.445" size="0.085 0.032" material="ceramic_white" />
+      <geom name="shelf_book1_vis" class="visual" type="box" pos="0.09 0.22 1.505" size="0.085 0.018 0.092" material="book_navy" />
+      <geom name="shelf_book2_vis" class="visual" type="box" pos="0.09 0.26 1.498" size="0.082 0.016 0.085" material="book_teal" />
+      <geom name="shelf_book3_vis" class="visual" type="box" pos="0.09 0.296 1.502" size="0.084 0.015 0.089" material="ceramic_slate" />
+    </body>
+
+    <!-- Tall indoor fiddle-leaf plant -->
+    <body name="corner_plant" pos="1.72 1.32 0">
+      <geom name="plant_pot_vis" class="visual" type="cylinder" pos="0 0 0.19" size="0.155 0.19" material="ceramic_slate" />
+      <geom name="plant_pot_col" class="collision" type="cylinder" pos="0 0 0.19" size="0.155 0.19" rgba="0.25 0.55 0.90 0.35" />
+      <geom name="plant_soil_vis" class="visual" type="cylinder" pos="0 0 0.375" size="0.145 0.008" material="soil_dark" />
+      <geom name="plant_stem1_vis" class="visual" type="capsule" fromto="0 0 0.36 -0.04 -0.03 0.98" size="0.012" material="walnut_dark" />
+      <geom name="plant_stem2_vis" class="visual" type="capsule" fromto="0 0 0.36 0.05 0.04 1.12" size="0.011" material="walnut_dark" />
+      <geom name="plant_leaf1_vis" class="visual" type="ellipsoid" pos="-0.09 -0.08 0.86" euler="0.3 -0.3 0.4" size="0.14 0.09 0.025" material="foliage_fresh" />
+      <geom name="plant_leaf2_vis" class="visual" type="ellipsoid" pos="0.08 -0.07 0.96" euler="-0.25 0.35 -0.3" size="0.15 0.10 0.025" material="foliage_dark" />
+      <geom name="plant_leaf3_vis" class="visual" type="ellipsoid" pos="-0.05 0.09 1.05" euler="0.2 0.25 0.8" size="0.14 0.095 0.025" material="foliage_fresh" />
+      <geom name="plant_leaf4_vis" class="visual" type="ellipsoid" pos="0.06 0.06 1.18" euler="-0.2 -0.2 0.2" size="0.13 0.09 0.024" material="foliage_dark" />
+      <geom name="plant_leaf5_vis" class="visual" type="ellipsoid" pos="-0.02 -0.02 1.26" euler="0.15 -0.15 1.1" size="0.12 0.085 0.022" material="foliage_fresh" />
+    </body>
+
+    <!-- Warm standing floor lamp -->
+    <body name="standing_floor_lamp" pos="1.78 -1.16 0">
+      <geom name="lamp_base_vis" class="visual" type="cylinder" pos="0 0 0.015" size="0.16 0.015" material="home_steel" />
+      <geom name="lamp_base_col" class="collision" type="cylinder" pos="0 0 0.015" size="0.16 0.015" rgba="0.25 0.55 0.90 0.35" />
+      <geom name="lamp_pole_vis" class="visual" type="cylinder" pos="0 0 0.74" size="0.013 0.72" material="home_steel" />
+      <geom name="lamp_shade_vis" class="visual" type="cylinder" pos="0 0 1.48" size="0.185 0.145" material="lamp_shade_warm" />
+    </body>
+
+    <!-- Window-side upholstered lounge bench -->
+    <body name="window_sofa_bench" pos="-0.45 1.32 0">
+      <geom name="sofa_seat_vis" class="visual" type="box" pos="0 0 0.24" size="0.58 0.26 0.14" material="sofa_fabric" />
+      <geom name="sofa_back_vis" class="visual" type="box" pos="0 0.21 0.52" size="0.58 0.06 0.20" material="sofa_fabric" />
+      <geom name="sofa_leg1_vis" class="visual" type="cylinder" pos="-0.50 -0.19 0.05" size="0.018 0.05" material="walnut_dark" />
+      <geom name="sofa_leg2_vis" class="visual" type="cylinder" pos="0.50 -0.19 0.05" size="0.018 0.05" material="walnut_dark" />
+      <geom name="sofa_leg3_vis" class="visual" type="cylinder" pos="-0.50 0.19 0.05" size="0.018 0.05" material="walnut_dark" />
+      <geom name="sofa_leg4_vis" class="visual" type="cylinder" pos="0.50 0.19 0.05" size="0.018 0.05" material="walnut_dark" />
+      <geom name="sofa_pillow_vis" class="visual" type="ellipsoid" pos="-0.36 0.10 0.46" euler="0.35 0 0.25" size="0.14 0.06 0.13" material="pillow_sage" />
+      <geom name="sofa_col" class="collision" type="box" pos="0 0.02 0.36" size="0.58 0.27 0.36" rgba="0.25 0.55 0.90 0.30" />
+    </body>
+
+    <!-- Wooden dining chair -->
+    <body name="dining_chair" pos="1.18 0.0 0">
+      <geom name="chair_seat_vis" class="visual" type="box" pos="0 0 0.445" size="0.21 0.22 0.016" material="table_wood" />
+      <geom name="chair_cushion_vis" class="visual" type="box" pos="-0.01 0 0.468" size="0.185 0.195 0.012" material="sofa_fabric" />
+      <geom name="chair_leg_fl_vis" class="visual" type="cylinder" pos="-0.17 0.18 0.215" size="0.016 0.215" material="table_wood" />
+      <geom name="chair_leg_fr_vis" class="visual" type="cylinder" pos="-0.17 -0.18 0.215" size="0.016 0.215" material="table_wood" />
+      <geom name="chair_leg_bl_vis" class="visual" type="cylinder" pos="0.18 0.18 0.43" size="0.016 0.43" material="table_wood" />
+      <geom name="chair_leg_br_vis" class="visual" type="cylinder" pos="0.18 -0.18 0.43" size="0.016 0.43" material="table_wood" />
+      <geom name="chair_back_top_vis" class="visual" type="box" pos="0.18 0 0.81" size="0.014 0.20 0.048" material="table_wood" />
+      <geom name="chair_back_mid_vis" class="visual" type="box" pos="0.18 0 0.67" size="0.012 0.19 0.032" material="table_wood" />
+      <geom name="chair_col" class="collision" type="box" pos="0.01 0 0.43" size="0.21 0.22 0.43" rgba="0.25 0.55 0.90 0.30" />
+    </body>
+
+    <!-- Mocap visual target for run_demo.py -->
+    <body name="moving_target" mocap="true" pos="1.15 0 0.92">
+      <geom name="moving_target_marker" class="visual" type="sphere" size="0.035" material="target" />
+      <site name="target_frame" group="4" size="0.025" rgba="1 0.3 0 0.45" />
+    </body>
+
+    <!-- Solid birch dining table (z_top driven by robot_params.yaml) -->
+    <body name="grasp_table" pos="0.76 0 0">
+      <geom name="grasp_tabletop_vis" class="visual" type="box" pos="0 0 0.720" size="0.26 0.52 0.015" material="table_wood" />
+      <geom name="grasp_table_apron_vis" class="visual" type="box" pos="0 0 0.688" size="0.235 0.485 0.018" material="walnut_dark" />
+      <geom name="grasp_table_leg_fl_vis" class="visual" type="cylinder" pos="-0.225 0.47 0.352" size="0.022 0.352" material="walnut_dark" />
+      <geom name="grasp_table_leg_fr_vis" class="visual" type="cylinder" pos="-0.225 -0.47 0.352" size="0.022 0.352" material="walnut_dark" />
+      <geom name="grasp_table_leg_bl_vis" class="visual" type="cylinder" pos="0.225 0.47 0.352" size="0.022 0.352" material="walnut_dark" />
+      <geom name="grasp_table_leg_br_vis" class="visual" type="cylinder" pos="0.225 -0.47 0.352" size="0.022 0.352" material="walnut_dark" />
+
+      <geom name="grasp_tabletop" class="collision" type="box" pos="0 0 0.720" size="0.26 0.52 0.015"
+            condim="4" friction="1.0 0.01 0.001" rgba="0.25 0.55 0.90 0.40" />
+      <geom name="grasp_table_leg_fl" class="collision" type="cylinder" pos="-0.225 0.47 0.352" size="0.022 0.352" rgba="0.25 0.55 0.90 0.40" />
+      <geom name="grasp_table_leg_fr" class="collision" type="cylinder" pos="-0.225 -0.47 0.352" size="0.022 0.352" rgba="0.25 0.55 0.90 0.40" />
+      <geom name="grasp_table_leg_bl" class="collision" type="cylinder" pos="0.225 0.47 0.352" size="0.022 0.352" rgba="0.25 0.55 0.90 0.40" />
+      <geom name="grasp_table_leg_br" class="collision" type="cylinder" pos="0.225 -0.47 0.352" size="0.022 0.352" rgba="0.25 0.55 0.90 0.40" />
+    </body>
+
+    <!-- Everyday tabletop decor props -->
+    <body name="tabletop_household_props" pos="0 0 0.735">
+      <geom name="fruit_plate_base_vis" class="visual" type="cylinder" pos="0.86 0.33 0.006" size="0.105 0.006" material="ceramic_white" />
+      <geom name="fruit_plate_rim_vis" class="visual" type="cylinder" pos="0.86 0.33 0.014" size="0.118 0.004" material="ceramic_white" />
+      <geom name="fruit_apple_vis" class="visual" type="sphere" pos="0.84 0.30 0.050" size="0.036" material="apple_green" />
+      <geom name="fruit_apple_stem_vis" class="visual" type="cylinder" pos="0.84 0.30 0.088" size="0.002 0.006" material="walnut_dark" />
+      <geom name="fruit_pear_vis" class="visual" type="ellipsoid" pos="0.89 0.365 0.052" euler="0.25 -0.15 0" size="0.033 0.033 0.042" material="pear_lime" />
+      <geom name="fruit_bowl_col" class="collision" type="cylinder" pos="0.86 0.33 0.045" size="0.118 0.045" rgba="0.25 0.55 0.90 0.35" />
+
+      <geom name="coaster_vis" class="visual" type="cylinder" pos="0.80 -0.32 0.003" size="0.052 0.003" material="walnut_dark" />
+      <geom name="mug_body_vis" class="visual" type="cylinder" pos="0.80 -0.32 0.051" size="0.040 0.045" material="ceramic_white" />
+      <geom name="mug_coffee_vis" class="visual" type="cylinder" pos="0.80 -0.32 0.0965" size="0.035 0.001" material="coffee_dark" />
+      <geom name="mug_handle_top_vis" class="visual" type="capsule" fromto="0.80 -0.358 0.074 0.80 -0.382 0.070" size="0.0055" material="ceramic_white" />
+      <geom name="mug_handle_side_vis" class="visual" type="capsule" fromto="0.80 -0.382 0.070 0.80 -0.382 0.034" size="0.0055" material="ceramic_white" />
+      <geom name="mug_handle_bot_vis" class="visual" type="capsule" fromto="0.80 -0.382 0.034 0.80 -0.358 0.030" size="0.0055" material="ceramic_white" />
+      <geom name="mug_col" class="collision" type="cylinder" pos="0.80 -0.325 0.048" size="0.052 0.048" rgba="0.25 0.55 0.90 0.35" />
+
+      <geom name="book1_cover_vis" class="visual" type="box" pos="0.90 -0.05 0.011" euler="0 0 0.14" size="0.085 0.115 0.011" material="book_navy" />
+      <geom name="book1_pages_vis" class="visual" type="box" pos="0.898 -0.05 0.011" euler="0 0 0.14" size="0.081 0.111 0.009" material="book_pages" />
+      <geom name="book2_cover_vis" class="visual" type="box" pos="0.90 -0.045 0.030" euler="0 0 -0.08" size="0.072 0.098 0.008" material="ceramic_sage" />
+      <geom name="books_col" class="collision" type="box" pos="0.90 -0.05 0.019" size="0.092 0.122 0.019" rgba="0.25 0.55 0.90 0.35" />
+
+      <geom name="succ_pot_vis" class="visual" type="cylinder" pos="0.61 0.39 0.036" size="0.042 0.036" material="ceramic_slate" />
+      <geom name="succ_soil_vis" class="visual" type="cylinder" pos="0.61 0.39 0.0725" size="0.038 0.001" material="soil_dark" />
+      <geom name="succ_leaf1_vis" class="visual" type="ellipsoid" pos="0.61 0.39 0.092" size="0.022 0.022 0.024" material="foliage_fresh" />
+      <geom name="succ_leaf2_vis" class="visual" type="ellipsoid" pos="0.592 0.382 0.084" euler="0.3 0.4 0" size="0.026 0.016 0.014" material="foliage_dark" />
+      <geom name="succ_leaf3_vis" class="visual" type="ellipsoid" pos="0.628 0.398 0.084" euler="-0.3 -0.4 0.3" size="0.026 0.016 0.014" material="foliage_dark" />
+      <geom name="succ_leaf4_vis" class="visual" type="ellipsoid" pos="0.604 0.410 0.085" euler="-0.4 0.2 0.8" size="0.025 0.015 0.014" material="foliage_fresh" />
+      <geom name="succ_col" class="collision" type="cylinder" pos="0.61 0.39 0.055" size="0.045 0.055" rgba="0.25 0.55 0.90 0.35" />
+    </body>
+
+    <!-- Grasp target: Orange insulated tumbler -->
+    <body name="static_grasp_object" pos="0.64 0.0 0.790">
+      <freejoint name="static_grasp_object_free" />
+      <geom name="static_grasp_cylinder_vis" class="visual" type="cylinder" size="0.028 0.055" material="target" />
+      <geom name="tumbler_base_ring_vis" class="visual" type="cylinder" pos="0 0 -0.051" size="0.0282 0.0035" material="kettle_steel" />
+      <geom name="static_grasp_cylinder" class="collision" type="cylinder" size="0.028 0.055" mass="0.16"
+            condim="4" friction="1.4 0.02 0.002" rgba="0.95 0.55 0.15 0.50" />
+      <site name="static_grasp_object_frame" group="4" size="0.008" rgba="0.95 0.25 0.25 0.40" />
+    </body>
+  </worldbody>
+
+  <sensor>
+    <framepos name="target_world_position" objtype="site" objname="target_frame" />
+  </sensor>
+</mujoco>

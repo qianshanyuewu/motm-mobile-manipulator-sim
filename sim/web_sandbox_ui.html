@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双相机零真值 MotM · 可控场景沙盒</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-hdr: #1d2430;
+      --border: #2b3545;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --orange: #fb923c;
+      --red: #f87171;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 13px;
+    }
+
+    /* Top bar */
+    .topbar {
+      height: 52px;
+      background: var(--panel-hdr);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand-bar {
+      width: 4px; height: 22px; border-radius: 2px; background: var(--cyan);
+    }
+    .status-group {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #101620;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .pill.pass { border-color: var(--green); color: var(--green); background: rgba(52,211,153,0.12); }
+    .pill.fail { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.12); }
+    .pill.warn { border-color: var(--amber); color: var(--amber); background: rgba(251,191,36,0.12); }
+
+    .btn-row { display: flex; gap: 8px; align-items: center; }
+    button {
+      background: #212a38;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    button:hover { background: #2c384b; border-color: #465872; }
+    button.primary { background: #10b981; border-color: #34d399; color: #091310; }
+    button.primary:hover { background: #34d399; }
+    button.warn-btn { background: #d97706; border-color: #fbbf24; color: #120d04; }
+    button.danger { background: rgba(248,113,113,0.16); border-color: var(--red); color: var(--red); }
+    button.active { background: rgba(56,189,248,0.22); border-color: var(--cyan); color: var(--cyan); }
+    button.rec-on { background: #ef4444; border-color: #fca5a5; color: #fff; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    /* Main 3-column layout */
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 356px 1fr 336px;
+      gap: 10px;
+      padding: 10px;
+      min-height: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .card-hdr {
+      min-height: 32px;
+      background: var(--panel-hdr);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    .card-hdr-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .card-hdr-left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot-bar { width: 3.5px; height: 14px; border-radius: 2px; background: var(--cyan); flex-shrink: 0; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(56,189,248,0.18);
+      color: var(--cyan);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.green { background: rgba(52,211,153,0.18); color: var(--green); }
+    .badge.amber { background: rgba(251,191,36,0.2); color: var(--amber); }
+    .badge.red { background: rgba(248,113,113,0.2); color: var(--red); }
+    .card-body { padding: 10px; }
+
+    /* Interactive 2D Sandbox Canvas */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .canvas-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b0f15;
+    }
+    #layoutCanvas {
+      display: block;
+      width: 100%;
+      height: 326px;
+      cursor: grab;
+    }
+    #layoutCanvas.drop-mode { cursor: crosshair; }
+    .canvas-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .preset-grid button { padding: 5px 6px; font-size: 11.5px; }
+
+    /* Sliders */
+    .slider-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-row label { color: var(--muted); }
+    .slider-row span { text-align: right; font-variant-numeric: tabular-nums; color: var(--cyan); font-weight: 600; }
+    input[type="range"] { accent-color: var(--cyan); width: 100%; cursor: pointer; }
+
+    /* Center video feeds */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+    .overview-card {
+      flex: 1.35;
+      min-height: 0;
+    }
+    .overview-wrap {
+      flex: 1;
+      position: relative;
+      background: #090c10;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: move;
+    }
+    .overview-wrap img {
+      width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none;
+    }
+    .orbit-tip {
+      position: absolute; bottom: 8px; right: 10px;
+      background: rgba(13,17,23,0.75);
+      border: 1px solid var(--border);
+      padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; color: var(--muted);
+      pointer-events: none;
+    }
+    .cam-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 10px;
+      min-height: 0;
+    }
+    .stream-box {
+      flex: 1;
+      background: #090c10;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stream-box img { width: 100%; height: 100%; object-fit: contain; }
+    .stream-overlay {
+      position: absolute; bottom: 6px; left: 8px;
+      background: rgba(13,17,23,0.82);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    /* Right panel stepper, metrics & logs */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .kv-box {
+      background: #1b222d;
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+    .kv-k { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .kv-v { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .stepper { display: flex; flex-direction: column; gap: 4px; }
+    .step-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 8px; border-radius: 6px;
+      font-size: 12px; background: #1a212c; color: var(--dim);
+    }
+    .step-item.done { background: rgba(52,211,153,0.12); color: var(--green); }
+    .step-item.cur { background: var(--green); color: #091310; font-weight: 700; }
+
+    .spark-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .spark-box { background: #10151d; border: 1px solid var(--border); border-radius: 7px; padding: 5px; }
+    .spark-title { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .spark-box canvas { width: 100%; height: 48px; display: block; }
+
+    .log-list {
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: 11.5px; color: var(--muted);
+      max-height: 118px; overflow-y: auto;
+    }
+    .log-list div:last-child { color: var(--text); font-weight: 500; }
+
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border);
+    }
+    .toggle {
+      display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px;
+    }
+    @media (max-width: 1160px) {
+      body { overflow: auto; height: auto; }
+      .main { grid-template-columns: 1fr; }
+      .overview-card { min-height: 360px; }
+      .cam-split { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-bar"></div>
+      <span>双相机零真值 MotM · 可控场景交互沙盒</span>
+    </div>
+    <div class="status-group">
+      <div id="phasePill" class="pill">t = 0.00s | 就绪</div>
+      <div id="auditPill" class="pill" style="display:none"></div>
+    </div>
+    <div class="btn-row">
+      <button id="btnStart" class="primary" onclick="sendControl('start')">▶ 开始运行</button>
+      <button id="btnPause" onclick="sendControl('pause')">⏸ 暂停</button>
+      <button onclick="sendControl('reset')">↻ 重置场景</button>
+      <button id="btnRec" onclick="sendControl('toggle_record')">⏺ 录制 MP4</button>
+    </div>
+  </div>
+
+  <!-- MAIN 3 COLUMNS -->
+  <div class="main">
+    <!-- LEFT COLUMN: 2D INTERACTIVE EDITOR + PRESETS + TRIPOD CAMERA -->
+    <div class="col">
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar"></div><span>2D 交互式场景沙盘（支持运行中操作）</span></div>
+          <span id="boxCountBadge" class="badge">纸箱 1/6</span>
+        </div>
+        <div class="card-body">
+          <div class="mode-tabs">
+            <button id="modeDrag" class="active" onclick="setMode('drag')">✋ 拖拽摆放元素</button>
+            <button id="modeDrop" onclick="setMode('drop')">📦 点击地面空投纸箱</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="layoutCanvas" width="332" height="326"></canvas>
+          </div>
+          <div id="armHeading" class="canvas-hint" hidden></div>
+          <div class="canvas-hint" id="modeHint">
+            拖拽 <b>取物桌 / 放置桌 / 橙杯 / 绿垫 / 纸箱 / 三脚架相机</b>；右键点击任意纸箱可删除。运行中切到「空投纸箱」可随时拦路测试！
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar" style="background:var(--amber)"></div><span>一键压力测试预设</span></div>
+          <button class="danger" style="padding:2px 8px;font-size:11px" onclick="clearBoxes()">清空纸箱</button>
+        </div>
+        <div class="card-body">
+          <div class="preset-grid">
+            <button onclick="loadPreset('default')">标准通道</button>
+            <button onclick="loadPreset('box_left')">纸箱堵左道</button>
+            <button onclick="loadPreset('offset_tables')">错位双桌</button>
+            <button onclick="loadPreset('double_box')">双纸箱S弯</button>
+            <button onclick="loadPreset('low_tripod')">低机位遮挡</button>
+            <button class="warn-btn" onclick="loadPreset('random')">随机挑战</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar" style="background:var(--violet)"></div><span>外置第三方三脚架相机机位（实时标定）</span></div>
+          <span class="badge">CAM 1</span>
+        </div>
+        <div class="card-body">
+          <div class="slider-row">
+            <label>架设高度 Z</label>
+            <input id="camZ" type="range" min="1.15" max="3.20" step="0.05" value="2.35" oninput="onCameraSlider()" />
+            <span id="camZVal">2.35m</span>
+          </div>
+          <div class="slider-row">
+            <label>瞄准中心 X</label>
+            <input id="camLx" type="range" min="-0.80" max="1.20" step="0.05" value="0.35" oninput="onCameraSlider()" />
+            <span id="camLxVal">0.35m</span>
+          </div>
+          <div class="slider-row">
+            <label>瞄准中心 Y</label>
+            <input id="camLy" type="range" min="-0.80" max="1.60" step="0.05" value="0.45" oninput="onCameraSlider()" />
+            <span id="camLyVal">0.45m</span>
+          </div>
+          <div class="slider-row">
+            <label>镜头视场 FOV</label>
+            <input id="camFov" type="range" min="42" max="80" step="1" value="58" oninput="onCameraSlider()" />
+            <span id="camFovVal">58°</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER COLUMN: LIVE 3-STREAM VISUALIZATION -->
+    <div class="center-col">
+      <div class="card overview-card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar" style="background:var(--green)"></div><span>3D 物理仿真总览（SEER AMB-150 + UR5 + Robotiq 2F-85）</span></div>
+          <span class="badge green">50Hz 全身 QP</span>
+        </div>
+        <div class="overview-wrap" id="overviewWrap">
+          <img src="/stream/overview" alt="3D Overview" draggable="false" />
+          <div class="orbit-tip">左键拖拽旋转视角 · 滚轮缩放</div>
+        </div>
+      </div>
+
+      <div class="cam-split">
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-hdr-left"><div class="dot-bar"></div><span>相机 1 · 第三方 RGB-D + 地面 3D AR 轨迹</span></div>
+            <span id="extBadge" class="badge">5Hz 零真值</span>
+          </div>
+          <div class="stream-box">
+            <img src="/stream/ext_ar" alt="3rd Person AR" />
+            <div class="stream-overlay" id="extOverlay">障碍点云: -- | 严格禁止读取外部真值</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-hdr-left"><div class="dot-bar" style="background:var(--green)"></div><span>相机 2 · 腕部 D435</span></div>
+            <span id="wristBadge" class="badge green">FK 定位</span>
+          </div>
+          <div class="stream-box">
+            <img src="/stream/wrist" alt="Wrist D435" />
+            <div class="stream-overlay" id="wristOverlay">主动广角注视 +32°</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: PARAMS + STEPPER + TELEMETRY + EVENTS -->
+    <div class="col">
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar" style="background:var(--amber)"></div><span>MotM 控制与真机扰动参数</span></div>
+          <span class="badge amber">实时生效</span>
+        </div>
+        <div class="card-body">
+          <div class="slider-row">
+            <label>底盘巡航速度</label>
+            <input id="pSpeed" type="range" min="0.14" max="0.38" step="0.02" value="0.28" oninput="changeControlParam(this, 'cruise_speed')" />
+            <span id="pSpeedVal">0.28</span>
+          </div>
+          <div class="slider-row">
+            <label>底盘指令延迟</label>
+            <input id="pLag" type="range" min="0" max="200" step="10" value="100" oninput="changeControlParam(this, 'base_latency_ms')" />
+            <span id="pLagVal">100ms</span>
+          </div>
+          <div class="switch-row">
+            <label class="toggle">
+              <input id="pAvoid" type="checkbox" checked onchange="changeControlParam(this, 'enable_avoidance')" />
+              <span>启用点云避障</span>
+            </label>
+          </div>
+          <div id="coordinationControls" hidden>
+            <div class="switch-row">
+              <label class="toggle"><input id="pBaseSearch" type="checkbox" checked onchange="changeControlParam(this, 'enable_base_search')" />底盘路径搜索（A*）</label>
+            </div>
+            <div class="switch-row">
+              <label class="toggle"><input id="pTcpDamper" type="checkbox" checked onchange="changeControlParam(this, 'enable_tcp_damper')" />夹爪接近障碍物限速</label>
+              <span id="tcpBadge" class="badge">待命</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar" style="background:var(--green)"></div><span>七阶段闭环状态机</span></div>
+          <span id="avoidBadge" class="badge green">正常巡航</span>
+        </div>
+        <div class="card-body">
+          <div class="stepper" id="stepper"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar" style="background:var(--violet)"></div><span>全身松弛 QP 与安全审计</span></div>
+          <span id="colBadge" class="badge green">碰撞 0 次</span>
+        </div>
+        <div class="card-body">
+          <div class="kv-grid">
+            <div class="kv-box"><div class="kv-k">底盘实测速度</div><div class="kv-v" id="mSpeed" style="color:var(--green)">0.00 m/s</div></div>
+            <div class="kv-box"><div class="kv-k">最近障碍净距</div><div class="kv-v" id="mDist" style="color:var(--cyan)">-- m</div></div>
+            <div class="kv-box"><div class="kv-k">UR5 可操作度</div><div class="kv-v" id="mManip">0.000</div></div>
+            <div class="kv-box"><div class="kv-k">QP 6D 松弛量</div><div class="kv-v" id="mSlack">0.000</div></div>
+          </div>
+          <div class="spark-row">
+            <div class="spark-box">
+              <div class="spark-title"><span>线速度 v(t)</span><span id="spV">0.00</span></div>
+              <canvas id="sparkV" width="140" height="48"></canvas>
+            </div>
+            <div class="spark-box">
+              <div class="spark-title"><span>障碍净距 d_obs</span><span id="spD">--</span></div>
+              <canvas id="sparkD" width="140" height="48"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1; min-height:110px;">
+        <div class="card-hdr">
+          <div class="card-hdr-left"><div class="dot-bar"></div><span>实时传感器交接日志</span></div>
+          <span class="badge">零作弊</span>
+        </div>
+        <div class="card-body">
+          <div class="log-list" id="logList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const STEPS = [
+  "1 · 第三方全局发现目标与纸箱",
+  "2 · 主动抬腕广角接近取物桌",
+  "3 · 腕部 D435 精定位下探抓取",
+  "4 · 闭合夹爪、记偏移并抬升",
+  "5 · 通道绕障搬运",
+  "6 · 回正腕姿接近绿色放置垫",
+  "7 · 居中轻触释爪并抬腕撤离",
+];
+const PHASE_IDX = {
+  DISCOVER: 0, APPROACH_PICK: 1, FINAL_PICK: 2, CLOSING_PICK: 3, LIFT_PICK: 3,
+  TRANSIT_AVOID: 4, APPROACH_PLACE: 5, FINAL_PLACE: 6, RELEASE_PLACE: 6, RETREAT_DONE: 7, DONE: 7
+};
+
+// 2D Floor Map bounds (wide enough to drag the 3rd-person tripod at x=-2.45!)
+const MAP = { xmin: -2.85, xmax: 1.65, ymin: -1.95, ymax: 2.35 };
+const canvas = document.getElementById('layoutCanvas');
+const ctx = canvas.getContext('2d');
+
+let appState = null;
+let localScene = null;
+let mode = 'drag';
+let dragging = null; // { kind: 'pick_table'|'place_table'|'pick_obj'|'place_pad'|'ext_camera'|'robot_start'|'box', idx?: number }
+let lastSceneSend = 0;
+
+function w2c(wx, wy) {
+  const px = (wx - MAP.xmin) / (MAP.xmax - MAP.xmin) * canvas.width;
+  const py = (MAP.ymax - wy) / (MAP.ymax - MAP.ymin) * canvas.height;
+  return [px, py];
+}
+function c2w(px, py) {
+  const wx = MAP.xmin + (px / canvas.width) * (MAP.xmax - MAP.xmin);
+  const wy = MAP.ymax - (py / canvas.height) * (MAP.ymax - MAP.ymin);
+  return [wx, wy];
+}
+function scaleX(m) { return m / (MAP.xmax - MAP.xmin) * canvas.width; }
+function scaleY(m) { return m / (MAP.ymax - MAP.ymin) * canvas.height; }
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('modeDrag').classList.toggle('active', m === 'drag');
+  document.getElementById('modeDrop').classList.toggle('active', m === 'drop');
+  canvas.classList.toggle('drop-mode', m === 'drop');
+  document.getElementById('modeHint').innerHTML = m === 'drop'
+    ? '<b>空投模式已开启：</b>点击沙盘任意空地即可<b>实时投放新快递纸箱</b>（支持运行中拦路测试，最多同时 6 个箱子）！'
+    : '拖拽 <b>取物桌 / 放置桌 / 橙杯 / 绿垫 / 纸箱 / 三脚架相机</b>；右键点击任意纸箱可删除。运行中切到「空投纸箱」可随时拦路测试！';
+}
+
+async function postJSON(url, body) {
+  await fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body || {}) });
+}
+function sendControl(action) { postJSON('/api/control', { action }); }
+function loadPreset(name) { postJSON('/api/preset', { name, auto_start: false }); localScene = null; }
+function clearBoxes() { postJSON('/api/clear_boxes', {}); }
+
+function changeControlParam(input, key) {
+  const value = input.type === 'checkbox' ? input.checked : Number(input.value);
+  if (key === 'cruise_speed') document.getElementById('pSpeedVal').textContent = value.toFixed(2);
+  if (key === 'base_latency_ms') document.getElementById('pLagVal').textContent = `${value}ms`;
+  postJSON('/api/params', { [key]: value });
+}
+
+function onCameraSlider() {
+  if (!localScene) return;
+  const z = parseFloat(document.getElementById('camZ').value);
+  const lx = parseFloat(document.getElementById('camLx').value);
+  const ly = parseFloat(document.getElementById('camLy').value);
+  const fov = parseFloat(document.getElementById('camFov').value);
+  document.getElementById('camZVal').textContent = `${z.toFixed(2)}m`;
+  document.getElementById('camLxVal').textContent = `${lx.toFixed(2)}m`;
+  document.getElementById('camLyVal').textContent = `${ly.toFixed(2)}m`;
+  document.getElementById('camFovVal').textContent = `${fov.toFixed(0)}°`;
+  localScene.ext_camera.z = z;
+  localScene.ext_camera.look_x = lx;
+  localScene.ext_camera.look_y = ly;
+  localScene.ext_camera.fovy = fov;
+  throttledSendScene({ ext_camera: localScene.ext_camera }, true);
+}
+
+function throttledSendScene(patch, live=true) {
+  const now = performance.now();
+  if (now - lastSceneSend > 70) {
+    lastSceneSend = now;
+    postJSON('/api/scene', { scene: patch, live });
+  }
+}
+
+function hitTest(wx, wy) {
+  if (!localScene) return null;
+  const dist = (a, b) => Math.hypot(wx - a, wy - b);
+  if (dist(localScene.ext_camera.x, localScene.ext_camera.y) < 0.25) return { kind: 'ext_camera' };
+  if (dist(localScene.pick_obj.x, localScene.pick_obj.y) < 0.14) return { kind: 'pick_obj' };
+  if (dist(localScene.place_pad.x, localScene.place_pad.y) < 0.16) return { kind: 'place_pad' };
+  for (let i = localScene.boxes.length - 1; i >= 0; i--) {
+    const b = localScene.boxes[i];
+    if (dist(b.x, b.y) < 0.24) return { kind: 'box', idx: i };
+  }
+  if (Math.abs(wx - localScene.pick_table.x) < 0.28 && Math.abs(wy - localScene.pick_table.y) < 0.40) return { kind: 'pick_table' };
+  if (Math.abs(wx - localScene.place_table.x) < 0.28 && Math.abs(wy - localScene.place_table.y) < 0.42) return { kind: 'place_table' };
+  if (appState && !appState.running && dist(localScene.robot_start.x, localScene.robot_start.y) < 0.38) return { kind: 'robot_start' };
+  return null;
+}
+
+function canvasMouseWorld(e) {
+  const rect = canvas.getBoundingClientRect();
+  const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+  return c2w(px, py);
+}
+
+canvas.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  if (!localScene) return;
+  const [wx, wy] = canvasMouseWorld(e);
+  const hit = hitTest(wx, wy);
+  if (hit && hit.kind === 'box') {
+    localScene.boxes.splice(hit.idx, 1);
+    postJSON('/api/scene', { scene: { boxes: localScene.boxes }, live: true });
+    drawLayout();
+  }
+});
+
+canvas.addEventListener('mousedown', (e) => {
+  if (e.button !== 0 || !localScene) return;
+  const [wx, wy] = canvasMouseWorld(e);
+  if (mode === 'drop') {
+    postJSON('/api/drop_box', { x: wx, y: wy });
+    return;
+  }
+  dragging = hitTest(wx, wy);
+  if (dragging) canvas.style.cursor = 'grabbing';
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!dragging || !localScene) return;
+  const [rawX, rawY] = canvasMouseWorld(e);
+  const wx = Math.max(MAP.xmin + 0.12, Math.min(MAP.xmax - 0.12, rawX));
+  const wy = Math.max(MAP.ymin + 0.12, Math.min(MAP.ymax - 0.12, rawY));
+  const patch = {};
+  if (dragging.kind === 'box') {
+    localScene.boxes[dragging.idx].x = +wx.toFixed(2);
+    localScene.boxes[dragging.idx].y = +wy.toFixed(2);
+    patch.boxes = localScene.boxes;
+  } else if (dragging.kind === 'pick_table') {
+    const dx = wx - localScene.pick_table.x, dy = wy - localScene.pick_table.y;
+    localScene.pick_table.x = +wx.toFixed(2); localScene.pick_table.y = +wy.toFixed(2);
+    localScene.pick_obj.x = +(localScene.pick_obj.x + dx).toFixed(2);
+    localScene.pick_obj.y = +(localScene.pick_obj.y + dy).toFixed(2);
+    patch.pick_table = localScene.pick_table;
+    patch.pick_obj = localScene.pick_obj;
+  } else if (dragging.kind === 'place_table') {
+    const dx = wx - localScene.place_table.x, dy = wy - localScene.place_table.y;
+    localScene.place_table.x = +wx.toFixed(2); localScene.place_table.y = +wy.toFixed(2);
+    localScene.place_pad.x = +(localScene.place_pad.x + dx).toFixed(2);
+    localScene.place_pad.y = +(localScene.place_pad.y + dy).toFixed(2);
+    patch.place_table = localScene.place_table;
+    patch.place_pad = localScene.place_pad;
+  } else if (dragging.kind === 'pick_obj') {
+    localScene.pick_obj.x = +Math.max(localScene.pick_table.x - 0.19, Math.min(localScene.pick_table.x + 0.19, wx)).toFixed(2);
+    localScene.pick_obj.y = +Math.max(localScene.pick_table.y - 0.30, Math.min(localScene.pick_table.y + 0.30, wy)).toFixed(2);
+    patch.pick_obj = localScene.pick_obj;
+  } else if (dragging.kind === 'place_pad') {
+    localScene.place_pad.x = +Math.max(localScene.place_table.x - 0.16, Math.min(localScene.place_table.x + 0.16, wx)).toFixed(2);
+    localScene.place_pad.y = +Math.max(localScene.place_table.y - 0.28, Math.min(localScene.place_table.y + 0.28, wy)).toFixed(2);
+    patch.place_pad = localScene.place_pad;
+  } else if (dragging.kind === 'ext_camera') {
+    localScene.ext_camera.x = +wx.toFixed(2);
+    localScene.ext_camera.y = +wy.toFixed(2);
+    patch.ext_camera = localScene.ext_camera;
+  } else if (dragging.kind === 'robot_start') {
+    localScene.robot_start.x = +wx.toFixed(2);
+    localScene.robot_start.y = +wy.toFixed(2);
+    patch.robot_start = localScene.robot_start;
+  }
+  throttledSendScene(patch, true);
+  drawLayout();
+});
+
+window.addEventListener('mouseup', () => {
+  if (dragging && localScene) {
+    postJSON('/api/scene', { scene: localScene, live: true });
+  }
+  dragging = null;
+  canvas.style.cursor = mode === 'drop' ? 'crosshair' : 'grab';
+});
+
+// 3D Overview mouse orbit + zoom
+const ovWrap = document.getElementById('overviewWrap');
+let orbitDrag = null;
+let curAz = -142, curEl = -27, curDist = 4.35;
+ovWrap.addEventListener('mousedown', (e) => { orbitDrag = { x: e.clientX, y: e.clientY, az: curAz, el: curEl }; });
+window.addEventListener('mousemove', (e) => {
+  if (!orbitDrag) return;
+  curAz = orbitDrag.az - (e.clientX - orbitDrag.x) * 0.45;
+  curEl = Math.max(-75, Math.min(-8, orbitDrag.el - (e.clientY - orbitDrag.y) * 0.35));
+  postJSON('/api/params', { overview_azimuth: curAz, overview_elevation: curEl });
+});
+window.addEventListener('mouseup', () => { orbitDrag = null; });
+ovWrap.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  curDist = Math.max(2.0, Math.min(7.5, curDist + e.deltaY * 0.003));
+  postJSON('/api/params', { overview_distance: curDist });
+}, { passive: false });
+
+function drawLayout() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0c1118';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Metric grid (0.5m)
+  ctx.strokeStyle = '#1b2431';
+  ctx.lineWidth = 1;
+  for (let gx = -2.5; gx <= 1.5; gx += 0.5) {
+    const [px] = w2c(gx, 0);
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, canvas.height); ctx.stroke();
+  }
+  for (let gy = -1.5; gy <= 2.0; gy += 0.5) {
+    const [, py] = w2c(0, gy);
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(canvas.width, py); ctx.stroke();
+  }
+
+  if (!localScene) return;
+
+  // 3rd-person camera FoV cone
+  const ec = localScene.ext_camera;
+  const [cx, cy] = w2c(ec.x, ec.y);
+  const [lx, ly] = w2c(ec.look_x, ec.look_y);
+  const ang = Math.atan2(ec.look_y - ec.y, ec.look_x - ec.x);
+  const halfFov = (ec.fovy * 0.58) * Math.PI / 180;
+  const rCone = 3.8;
+  const [p1x, p1y] = w2c(ec.x + rCone * Math.cos(ang - halfFov), ec.y + rCone * Math.sin(ang - halfFov));
+  const [p2x, p2y] = w2c(ec.x + rCone * Math.cos(ang + halfFov), ec.y + rCone * Math.sin(ang + halfFov));
+  ctx.fillStyle = 'rgba(167, 139, 250, 0.08)';
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(167, 139, 250, 0.35)';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(lx, ly); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Pick & Place tables
+  function drawTable(t, halfW, halfH, label) {
+    const [tx, ty] = w2c(t.x, t.y);
+    const rw = scaleX(halfW * 2), rh = scaleY(halfH * 2);
+    ctx.fillStyle = '#b99c74';
+    ctx.strokeStyle = '#e5cfa8';
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(tx - rw/2, ty - rh/2, rw, rh);
+    ctx.strokeRect(tx - rw/2, ty - rh/2, rw, rh);
+    ctx.fillStyle = '#0e131b';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, tx, ty + rh/2 - 4);
+  }
+  drawTable(localScene.pick_table, 0.24, 0.36, '取物桌');
+  drawTable(localScene.place_table, 0.24, 0.38, '放置桌');
+
+  // Green place pad & Orange cup
+  const [pdx, pdy] = w2c(localScene.place_pad.x, localScene.place_pad.y);
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(pdx - 7, pdy - 7, 14, 14);
+  const cupSrc = (appState && appState.running && appState.cup_live) ? appState.cup_live : localScene.pick_obj;
+  const [ox, oy] = w2c(cupSrc.x, cupSrc.y);
+  ctx.fillStyle = '#fb923c';
+  ctx.beginPath(); ctx.arc(ox, oy, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+
+  // Cardboard boxes
+  for (let i = 0; i < localScene.boxes.length; i++) {
+    const b = localScene.boxes[i];
+    const [bx, by] = w2c(b.x, b.y);
+    const bw = scaleX(0.36), bh = scaleY(0.34);
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(-(b.yaw_deg || 0) * Math.PI / 180);
+    ctx.fillStyle = '#a47548';
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(-bw/2, -bh/2, bw, bh);
+    ctx.strokeRect(-bw/2, -bh/2, bw, bh);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`箱${i+1}`, 0, 3);
+    ctx.restore();
+  }
+
+  // Trajectory trail + active bypass waypoint
+  if (appState && appState.traj_xy && appState.traj_xy.length >= 2) {
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    appState.traj_xy.forEach(([tx, ty], idx) => {
+      const [px, py] = w2c(tx, ty);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+  }
+  if (appState && appState.control.search_state === 'tracking') {
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    appState.control.planned_route_xy.forEach(([x, y], idx) => {
+      const [px, py] = w2c(x, y);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+  if (appState && (appState.control.avoiding || appState.control.search_state === 'tracking') && appState.control.active_wp) {
+    const [wx, wy] = w2c(appState.control.active_wp[0], appState.control.active_wp[1]);
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.moveTo(wx, wy - 6); ctx.lineTo(wx + 6, wy); ctx.lineTo(wx, wy + 6); ctx.lineTo(wx - 6, wy);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // Live robot circle + heading arrow
+  const rb = (appState && appState.robot) ? appState.robot : localScene.robot_start;
+  const [rx, ry] = w2c(rb.x, rb.y);
+  const rad = scaleX(0.38);
+  const hitCol = appState && appState.control.collisions > 0;
+  ctx.strokeStyle = hitCol ? '#f87171' : '#34d399';
+  ctx.fillStyle = hitCol ? 'rgba(248,113,113,0.18)' : 'rgba(52,211,153,0.16)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(rx, ry, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  const yr = (rb.yaw_deg ?? 90) * Math.PI / 180;
+  const [hx, hy] = w2c(rb.x + 0.35 * Math.cos(yr), rb.y + 0.35 * Math.sin(yr));
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(hx, hy); ctx.stroke();
+  if (rb.arm_mount_xy && rb.tcp_xy) {
+    const [ax, ay] = w2c(...rb.arm_mount_xy);
+    const [tx, ty] = w2c(...rb.tcp_xy);
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.fillStyle = '#22d3ee';
+    ctx.beginPath(); ctx.arc(tx, ty, 3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 3rd-person camera tripod icon (draggable!)
+  ctx.fillStyle = '#a78bfa';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#eef2f7'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('CAM1', cx, cy - 11);
+}
+
+function drawSpark(id, vals, ymin, ymax, color, warn) {
+  const c = document.getElementById(id);
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, c.width, c.height);
+  const span = Math.max(ymax - ymin, 1e-6);
+  if (warn !== undefined) {
+    const wy = c.height - 4 - ((warn - ymin) / span) * (c.height - 8);
+    g.strokeStyle = 'rgba(248,113,113,0.55)'; g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(0, wy); g.lineTo(c.width, wy); g.stroke(); g.setLineDash([]);
+  }
+  if (!vals || vals.length < 2) return;
+  g.strokeStyle = color; g.lineWidth = 1.8;
+  g.beginPath();
+  vals.forEach((v, i) => {
+    const px = (i / Math.max(1, vals.length - 1)) * (c.width - 4) + 2;
+    const py = c.height - 4 - Math.max(0, Math.min(1, (v - ymin) / span)) * (c.height - 8);
+    if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  });
+  g.stroke();
+}
+
+function renderStepper(phase) {
+  const cur = PHASE_IDX[phase] ?? 0;
+  const html = STEPS.map((txt, i) => {
+    const cls = i === cur ? 'cur' : (i < cur ? 'done' : '');
+    const icon = i === cur ? '▶' : (i < cur ? '✓' : '○');
+    return `<div class="step-item ${cls}"><span>${icon}</span><span>${txt}</span></div>`;
+  }).join('');
+  document.getElementById('stepper').innerHTML = html;
+}
+
+async function pollState() {
+  try {
+    const res = await fetch('/api/state', { cache: 'no-store' });
+    if (!res.ok) return;
+    const st = await res.json();
+    if (!st || !st.scene) return;
+    appState = st;
+    const params = st.params;
+    document.getElementById('pAvoid').checked = params.enable_avoidance;
+    const controls = document.getElementById('coordinationControls');
+    controls.hidden = !('enable_base_search' in params);
+    if (!controls.hidden) {
+      const base = document.getElementById('pBaseSearch'), tcp = document.getElementById('pTcpDamper');
+      base.checked = params.enable_base_search;
+      tcp.checked = params.enable_tcp_damper;
+      base.disabled = tcp.disabled = !params.enable_avoidance;
+      const badge = document.getElementById('tcpBadge');
+      badge.textContent = st.control.tcp_damper_active ? '约束已加入 QP' : (tcp.disabled || !tcp.checked ? '已关闭' : '待命');
+      badge.className = 'badge ' + (st.control.tcp_damper_active ? 'amber' : '');
+    }
+    if (!dragging) {
+      localScene = JSON.parse(JSON.stringify(st.scene));
+      // Sync camera sliders silently
+      const ec = localScene.ext_camera;
+      document.getElementById('camZ').value = ec.z;
+      document.getElementById('camZVal').textContent = `${ec.z.toFixed(2)}m`;
+      document.getElementById('camLx').value = ec.look_x;
+      document.getElementById('camLxVal').textContent = `${ec.look_x.toFixed(2)}m`;
+      document.getElementById('camLy').value = ec.look_y;
+      document.getElementById('camLyVal').textContent = `${ec.look_y.toFixed(2)}m`;
+      document.getElementById('camFov').value = ec.fovy;
+      document.getElementById('camFovVal').textContent = `${Math.round(ec.fovy)}°`;
+    }
+
+    // Header pills & buttons
+    const pp = document.getElementById('phasePill');
+    pp.textContent = `t = ${st.time_s.toFixed(2)}s  |  ${st.phase_cn}`;
+    pp.className = 'pill ' + (st.phase === 'DONE' ? 'pass' : (st.control.avoiding ? 'warn' : ''));
+
+    const ap = document.getElementById('auditPill');
+    if (st.audit) {
+      ap.style.display = 'inline-block';
+      ap.textContent = `${st.audit.reason} · 误差 ${st.audit.pad_err_cm}cm · 直立 ${st.audit.upright_cos}`;
+      ap.className = 'pill ' + (st.audit.success ? 'pass' : 'fail');
+    } else {
+      ap.style.display = 'none';
+    }
+
+    document.getElementById('btnStart').textContent = st.running ? '▶ 运行中' : (st.finished ? '▶ 再跑一次' : '▶ 开始运行');
+    const recBtn = document.getElementById('btnRec');
+    recBtn.className = st.recording ? 'rec-on' : '';
+    recBtn.textContent = st.recording ? '⏹ 停止录制' : '⏺ 录制 MP4';
+
+    document.getElementById('boxCountBadge').textContent = `纸箱 ${st.scene.boxes.length}/6`;
+    document.getElementById('extOverlay').textContent =
+      `障碍点云: ${st.perception.obs_count}点 | 取物:${st.perception.pick_found?'已锁定':'搜索'} | 放置:${st.perception.place_found?'已锁定':'搜索'}`;
+
+    const wb = document.getElementById('wristBadge');
+    const wo = document.getElementById('wristOverlay');
+    if (st.perception.wrist_detected && st.perception.wrist_depth_cm !== null) {
+      wb.textContent = '目标锁定'; wb.className = 'badge green';
+      wo.textContent = `锁定测距 ${st.perception.wrist_depth_cm}cm · 抬腕 +${st.perception.wrist_pitch_deg}°`;
+    } else if (st.perception.kf_blind_steps >= 2 && (st.phase === 'FINAL_PICK' || st.phase === 'CLOSING_PICK')) {
+      wb.textContent = '盲区外推'; wb.className = 'badge amber';
+      wo.textContent = `近距盲区 (<18cm) · KF 惯性外推`;
+    } else {
+      wb.textContent = 'FK 定位'; wb.className = 'badge';
+      wo.textContent = `主动广角注视 +${st.perception.wrist_pitch_deg}° · 帧数 ${st.perception.d435_updates}`;
+    }
+
+    const ab = document.getElementById('avoidBadge');
+    ab.textContent = st.control.avoiding ? 'S 弯绕障中' : '正常巡航';
+    if (st.control.search_state === 'tracking') ab.textContent = 'A* 路径跟踪';
+    if (st.control.alternate_entry_xy) ab.textContent = '绕行至备用入口';
+    if (st.control.aligning_entry) ab.textContent = '沿桌边调整朝向';
+    if (st.control.search_state === 'no_path') ab.textContent = '暂无可通行路径 · 等待地图更新';
+    ab.className = 'badge ' + (st.control.avoiding || st.control.search_state === 'no_path' ? 'amber' : 'green');
+
+    const cb = document.getElementById('colBadge');
+    cb.textContent = `碰撞 ${st.control.collisions} 次`;
+    cb.className = 'badge ' + (st.control.collisions > 0 ? 'red' : 'green');
+
+    document.getElementById('mSpeed').textContent = `${st.robot.v.toFixed(2)} m/s`;
+    const heading = document.getElementById('armHeading');
+    const angle = st.robot.arm_bearing_deg, limit = st.control.carry_limit_deg;
+    heading.hidden = !Number.isFinite(angle);
+    if (!heading.hidden) {
+      const side = angle < 0 ? '右' : '左';
+      const band = limit == null ? '' : ` · 搬运范围 ±${limit}°`;
+      heading.textContent = `白线为车头，青线为机械臂 · 向${side} ${Math.abs(angle).toFixed(0)}°${band}`;
+    }
+    document.getElementById('mDist').textContent = `${st.control.nearest_obs_m.toFixed(2)} m`;
+    document.getElementById('mManip').textContent = st.control.manipulability.toFixed(4);
+    document.getElementById('mSlack').textContent = st.control.slack_norm.toFixed(3);
+    document.getElementById('spV').textContent = st.robot.v.toFixed(2);
+    document.getElementById('spD').textContent = st.control.nearest_obs_m.toFixed(2);
+
+    renderStepper(st.phase);
+    drawSpark('sparkV', st.hist_v, -0.05, 0.42, '#34d399');
+    drawSpark('sparkD', st.hist_dobs, 0.25, 1.45, st.control.avoiding ? '#fbbf24' : '#38bdf8', 0.45);
+    document.getElementById('logList').innerHTML = (st.events || []).map(e => `<div>• ${e}</div>`).join('');
+    drawLayout();
+  } catch (err) {
+    // ignore transient poll errors
+  }
+}
+
+setInterval(pollState, 160);
+pollState();
+</script>
+</body>
+</html>

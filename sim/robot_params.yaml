@@ -1,0 +1,92 @@
+# ==============================================================================
+# SEER AMB-150 + UR5 + Robotiq 2F-85 + 腕部 RealSense D435 实测尺寸配置中心
+# ------------------------------------------------------------------------------
+# 用法说明（实验室 Day 1 实测标定后，直接修改本文件对应数值即可全项目自动同步）：
+#   1. 长度单位均为米 (m)，质量单位为千克 (kg)，角度单位为度 (deg)。
+#   2. 修改后可直接运行任意脚本（run_demo.py / run_static_grasp.py / run_visual_grasp.py），
+#      或运行 `.venv/bin/python scene_builder.py --scene home --export` 同步更新静态 XML。
+# ==============================================================================
+
+base:
+  # AMB-150 驱动轮半径（官方手册 90 mm）与左右轮距（461 mm）
+  wheel_radius_m: 0.090
+  wheel_separation_m: 0.461
+  # 底盘车体含电池质量（kg）及上装最低安装面离地高度（手册 201 mm）
+  chassis_mass_kg: 63.0
+  wheel_mass_kg: 1.5
+  deck_height_m: 0.201
+
+cabinet:
+  # 【真机实测项 ①】UR5 安装台面（不锈钢顶板顶面）离地总高度（m）
+  # 实拍图估算约 0.740 m；修改此值会自动联动机柜高度、顶板、标定板与 UR5 安装高度
+  top_height_world_m: 0.740
+  mass_kg: 22.0
+  # 机柜外部跑道形长宽（m）
+  length_m: 0.760
+  width_m: 0.532
+
+arm_mount:
+  # 【真机实测项 ②】UR5 底座圆心相对底盘驱动轴中心的偏移（m）
+  # +X 为车头（红灯侧）方向，负值表示偏后安装；离车头前缘距离 = 0.40 - offset_x_m
+  offset_x_m: -0.150
+  offset_y_m: 0.000
+  # UR5 底座绕 Z 轴安装转角（deg）：90.0 表示底座出线盒与 HOME 姿态正朝车头 +X
+  yaw_deg: 90.0
+
+wrist_camera:
+  # 相机支架挂接父连杆：可选 "wrist_2_link"（红框静止环带，不随第6轴转）或 "wrist_3_link"
+  mount_link: "wrist_2_link"
+  # 白色抱箍中心在父连杆坐标系下的位置 [x, y, z] (m)
+  collar_offset_m: [0.000, 0.038, 0.000]
+  # 【真机实测项 ③】D435 机身中心与光学中心相对抱箍中心的偏移 [x, y, z] (m)
+  # 在 wrist_2_link 中：+Y 沿夹爪朝向，+Z 朝前探悬臂方向，+X 沿相机横向
+  housing_offset_m: [0.000, 0.011, 0.088]
+  optical_center_offset_m: [0.000, 0.025, 0.088]
+  # 白色前探护板尺寸半长 [hx, hy, hz] 与中心偏移（用于真实防撞包络）
+  top_plate_offset_m: [0.000, -0.005, 0.076]
+  top_plate_half_size_m: [0.052, 0.004, 0.040]
+  # 相机视轴相对夹爪轴的倾角（deg）：正值朝前下看桌面，负值朝夹爪中线内倾
+  pitch_deg: 15.0
+  # 相机标定垂直视场角（deg）与分辨率 [width, height]（D435 常用 640x480 或 848x480）
+  fovy_deg: 58.0
+  resolution: [640, 480]
+  # D435 双目红外基线长度（m，官方规格 50 mm），用于生成 d435_ir_left / d435_ir_right
+  stereo_baseline_m: 0.050
+
+gripper:
+  # 【真机实测项 ④】UR5 银色法兰与 2F-85 底座之间的黑色圆柱耦合转接座长度（m）
+  coupling_length_m: 0.044
+  coupling_radius_m: 0.0375
+  coupling_mass_kg: 0.30
+  # 2F-85 base 坐标系下两指夹持中心 tcp / pinch 的轴向深度（m）
+  tcp_z_in_base_m: 0.139
+  # 2F-85 碰撞凸包最大顶点数（压缩 34k 高密 STL 碰撞计算开销）
+  collision_maxhullvert: 64
+
+grasp_target:
+  # 默认桌面抓取目标（橙色随手杯/圆柱）几何与物理属性
+  default_xy_m: [0.640, 0.000]
+  radius_m: 0.028
+  half_height_m: 0.055
+  mass_kg: 0.16
+
+scenes:
+  # 工作台与默认观察/抓取高度基准（所有场景保持统一桌面顶面高度，方便跨场景复现）
+  table_top_z_m: 0.735
+  table_front_x_m: 0.500
+  observe_tcp_xyz_m: [0.460, 0.000, 0.950]
+  home:
+    viewer_lookat: [0.64, 0.10, 0.80]
+    viewer_distance: 2.65
+    viewer_azimuth: 46.0
+    viewer_elevation: -19.0
+  lab:
+    viewer_lookat: [0.32, 0.00, 0.76]
+    viewer_distance: 2.25
+    viewer_azimuth: -138.0
+    viewer_elevation: -19.0
+  empty:
+    viewer_lookat: [0.00, 0.00, 0.72]
+    viewer_distance: 2.40
+    viewer_azimuth: -135.0
+    viewer_elevation: -20.0

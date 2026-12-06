@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Dual-Camera On-The-Move Pick -> Obstacle Avoidance -> Place scene.
+     Includes:
+       - Pick Table (y=-0.45) with randomized orange tumbler
+       - Middle Corridor Hazard Obstacle (x=0.05, y=+0.42) forcing real base avoidance
+       - Place Table (y=+1.35) with bright green Place Zone mat
+       - Elevated External Third-Person RGB-D camera (`third_person_rgbd`) overlooking the workspace
+-->
+<mujoco model="motm_pick_place_scene">
+  <compiler angle="radian" autolimits="true" meshdir="../assets/meshes" texturedir="../assets/textures" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" impratio="10" cone="elliptic" />
+  <size nconmax="1400" njmax="4000" />
+
+  <visual>
+    <headlight diffuse="0.38 0.38 0.38" ambient="0.24 0.25 0.27" specular="0.18 0.18 0.18" />
+    <global offwidth="1600" offheight="1080" azimuth="-145" elevation="-24" />
+    <quality shadowsize="4096" />
+  </visual>
+
+  <default>
+    <default class="visual">
+      <geom group="2" contype="0" conaffinity="0" density="0" mass="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" mass="0" rgba="0.25 0.55 0.90 0.40" />
+    </default>
+  </default>
+
+  <asset>
+    <texture name="lab_floor_grid" type="2d" builtin="checker" rgb1="0.86 0.87 0.86" rgb2="0.81 0.82 0.81" width="512" height="512" mark="edge" markrgb="0.75 0.76 0.75" />
+    <texture name="birch_tex" type="2d" file="birch_wood.png" />
+    <texture name="cardboard_tex" type="2d" file="cardboard_box.png" />
+    <material name="floor_mat" texture="lab_floor_grid" texrepeat="10 10" texuniform="true" reflectance="0.04" shininess="0.15" />
+    <material name="lab_table_wood" texture="birch_tex" texrepeat="2 2" rgba="0.96 0.92 0.84 1" shininess="0.18" />
+    <material name="lab_steel" rgba="0.15 0.16 0.18 1" shininess="0.30" />
+    <material name="target" rgba="0.96 0.33 0.10 1" shininess="0.25" />
+    <material name="place_pad_green" rgba="0.12 0.78 0.36 1" shininess="0.12" />
+    <material name="place_pad_border" rgba="0.08 0.48 0.22 1" shininess="0.12" />
+    <material name="cardboard_main" texture="cardboard_tex" texrepeat="1 1" rgba="0.96 0.92 0.86 1" shininess="0.06" specular="0.05" />
+    <material name="cardboard_top" texture="cardboard_tex" texrepeat="1 1" rgba="0.88 0.82 0.74 1" shininess="0.06" specular="0.05" />
+    <material name="packing_tape" rgba="0.76 0.62 0.40 1" shininess="0.32" />
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="-1.2 -0.6 3.8" dir="0.35 0.18 -0.92" diffuse="0.52 0.52 0.50" specular="0.18 0.18 0.18" castshadow="true" />
+    <light name="fill_light" pos="1.8 1.6 3.2" dir="-0.40 -0.25 -0.88" diffuse="0.25 0.26 0.28" specular="0.08 0.08 0.08" castshadow="false" />
+
+    <geom name="floor" type="plane" size="10 10 0.1" friction="0.85 0.005 0.0001" material="floor_mat" />
+
+    <!-- Elevated External Third-Person RGB-D Camera (mocap tripod rig: freely movable in Web Sandbox!)
+         Default Pos: (-2.45, 0.45, 2.35), looking toward (+0.35, 0.45, 0.58) -->
+    <body name="third_person_camera_rig" mocap="true" pos="-2.45 0.45 2.35">
+      <geom name="ext_cam_body_vis" class="visual" type="box" pos="0 0 0" size="0.045 0.075 0.032" material="lab_steel" />
+      <geom name="ext_cam_lens_vis" class="visual" type="cylinder" pos="0.046 0 -0.029" euler="0 1.007 0" size="0.020 0.012" rgba="0.10 0.55 0.85 1" />
+      <camera name="third_person_rgbd" pos="0 0 0" xyaxes="0 -1 0 0.5342 0 0.8454" fovy="58" />
+    </body>
+
+    <!-- Nice 3/4 overview camera for human visualization -->
+    <camera name="scene_overview" pos="-2.30 -1.55 2.15" xyaxes="0.62 -0.78 0 0.39 0.31 0.86" fovy="50" />
+
+    <body name="moving_target" mocap="true" pos="1.15 0 0.92">
+      <geom name="moving_target_marker" class="visual" type="sphere" size="0.035" material="target" />
+      <site name="target_frame" group="4" size="0.025" rgba="1 0.3 0 0.45" />
+    </body>
+
+    <!-- ==================== TABLE 1: PICK WORKBENCH (mocap for live web layout) ==================== -->
+    <body name="grasp_table" mocap="true" pos="0.76 -0.45 0">
+      <geom name="grasp_tabletop_vis" class="visual" type="box" pos="0 0 0.723" size="0.24 0.36 0.012" material="lab_table_wood" />
+      <geom name="grasp_table_apron_vis" class="visual" type="box" pos="0 0 0.698" size="0.225 0.345 0.013" material="lab_steel" />
+      <geom name="grasp_table_leg_fl_vis" class="visual" type="box" pos="-0.21 0.33 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+      <geom name="grasp_table_leg_fr_vis" class="visual" type="box" pos="-0.21 -0.33 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+      <geom name="grasp_table_leg_bl_vis" class="visual" type="box" pos="0.21 0.33 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+      <geom name="grasp_table_leg_br_vis" class="visual" type="box" pos="0.21 -0.33 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+
+      <geom name="grasp_tabletop" class="collision" type="box" pos="0 0 0.723" size="0.24 0.36 0.012"
+            condim="4" friction="1.0 0.01 0.001" />
+      <geom name="grasp_table_leg_fl" class="collision" type="box" pos="-0.21 0.33 0.355" size="0.016 0.016 0.355" />
+      <geom name="grasp_table_leg_fr" class="collision" type="box" pos="-0.21 -0.33 0.355" size="0.016 0.016 0.355" />
+      <geom name="grasp_table_leg_bl" class="collision" type="box" pos="0.21 0.33 0.355" size="0.016 0.016 0.355" />
+      <geom name="grasp_table_leg_br" class="collision" type="box" pos="0.21 -0.33 0.355" size="0.016 0.016 0.355" />
+    </body>
+
+    <!-- ==================== CORRIDOR OBSTACLE POOL (6 mocap cardboard boxes for live web drop-in!) ==================== -->
+    <body name="corridor_obstacle" mocap="true" pos="0.06 0.44 0">
+      <!-- Box 0 (default active): stacked corrugated shipping carton pair -->
+      <geom name="corridor_obs_box_bottom_vis" class="visual" type="box" pos="0 0 0.18" size="0.18 0.17 0.18"
+            euler="0 0 0.08" material="cardboard_main" />
+      <geom name="corridor_obs_tape_bottom_vis" class="visual" type="box" pos="0 0 0.3605" size="0.181 0.026 0.001"
+            euler="0 0 0.08" material="packing_tape" />
+      <geom name="corridor_obs_box_top_vis" class="visual" type="box" pos="-0.015 0.01 0.47" size="0.13 0.12 0.11"
+            euler="0 0 -0.18" material="cardboard_top" />
+      <geom name="corridor_obs_tape_top_vis" class="visual" type="box" pos="-0.015 0.01 0.5805" size="0.022 0.121 0.001"
+            euler="0 0 -0.18" material="packing_tape" />
+      <geom name="corridor_obs_col" class="collision" type="box" pos="0 0 0.29" size="0.18 0.17 0.29"
+            euler="0 0 0.08" rgba="0.72 0.54 0.34 0.45" />
+    </body>
+
+    <!-- Extra mocap cardboard boxes (parked at z=-5.0 until dropped in via Web Sandbox!) -->
+    <body name="corridor_obs_extra_1" mocap="true" pos="0 0 -5">
+      <geom name="corridor_obs_e1_vis" class="visual" type="box" pos="0 0 0.19" size="0.17 0.17 0.19" material="cardboard_main" />
+      <geom name="corridor_obs_e1_tape" class="visual" type="box" pos="0 0 0.3805" size="0.171 0.025 0.001" material="packing_tape" />
+      <geom name="corridor_obs_e1_col" class="collision" type="box" pos="0 0 0.19" size="0.17 0.17 0.19" />
+    </body>
+    <body name="corridor_obs_extra_2" mocap="true" pos="0 0 -5">
+      <geom name="corridor_obs_e2_vis" class="visual" type="box" pos="0 0 0.22" size="0.16 0.15 0.22" material="cardboard_top" />
+      <geom name="corridor_obs_e2_tape" class="visual" type="box" pos="0 0 0.4405" size="0.024 0.151 0.001" material="packing_tape" />
+      <geom name="corridor_obs_e2_col" class="collision" type="box" pos="0 0 0.22" size="0.16 0.15 0.22" />
+    </body>
+    <body name="corridor_obs_extra_3" mocap="true" pos="0 0 -5">
+      <geom name="corridor_obs_e3_b_vis" class="visual" type="box" pos="0 0 0.16" size="0.19 0.16 0.16" material="cardboard_main" />
+      <geom name="corridor_obs_e3_t_vis" class="visual" type="box" pos="0.01 -0.01 0.41" size="0.13 0.12 0.09" euler="0 0 0.25" material="cardboard_top" />
+      <geom name="corridor_obs_e3_col" class="collision" type="box" pos="0 0 0.25" size="0.19 0.16 0.25" />
+    </body>
+    <body name="corridor_obs_extra_4" mocap="true" pos="0 0 -5">
+      <geom name="corridor_obs_e4_vis" class="visual" type="box" pos="0 0 0.18" size="0.16 0.16 0.18" material="cardboard_main" />
+      <geom name="corridor_obs_e4_tape" class="visual" type="box" pos="0 0 0.3605" size="0.161 0.024 0.001" material="packing_tape" />
+      <geom name="corridor_obs_e4_col" class="collision" type="box" pos="0 0 0.18" size="0.16 0.16 0.18" />
+    </body>
+    <body name="corridor_obs_extra_5" mocap="true" pos="0 0 -5">
+      <geom name="corridor_obs_e5_vis" class="visual" type="box" pos="0 0 0.20" size="0.17 0.15 0.20" material="cardboard_top" />
+      <geom name="corridor_obs_e5_tape" class="visual" type="box" pos="0 0 0.4005" size="0.171 0.024 0.001" material="packing_tape" />
+      <geom name="corridor_obs_e5_col" class="collision" type="box" pos="0 0 0.20" size="0.17 0.15 0.20" />
+    </body>
+
+    <!-- ==================== TABLE 2: PLACE WORKBENCH (mocap for live web layout) ==================== -->
+    <body name="place_table" mocap="true" pos="0.76 1.35 0">
+      <geom name="place_tabletop_vis" class="visual" type="box" pos="0 0 0.723" size="0.24 0.38 0.012" material="lab_table_wood" />
+      <geom name="place_table_apron_vis" class="visual" type="box" pos="0 0 0.698" size="0.225 0.365 0.013" material="lab_steel" />
+      <geom name="place_table_leg_fl_vis" class="visual" type="box" pos="-0.21 0.35 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+      <geom name="place_table_leg_fr_vis" class="visual" type="box" pos="-0.21 -0.35 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+      <geom name="place_table_leg_bl_vis" class="visual" type="box" pos="0.21 0.35 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+      <geom name="place_table_leg_br_vis" class="visual" type="box" pos="0.21 -0.35 0.355" size="0.016 0.016 0.355" material="lab_steel" />
+
+      <geom name="place_tabletop" class="collision" type="box" pos="0 0 0.723" size="0.24 0.38 0.012"
+            condim="4" friction="1.2 0.015 0.002" />
+      <geom name="place_table_leg_fl" class="collision" type="box" pos="-0.21 0.35 0.355" size="0.016 0.016 0.355" />
+      <geom name="place_table_leg_fr" class="collision" type="box" pos="-0.21 -0.35 0.355" size="0.016 0.016 0.355" />
+      <geom name="place_table_leg_bl" class="collision" type="box" pos="0.21 0.35 0.355" size="0.016 0.016 0.355" />
+      <geom name="place_table_leg_br" class="collision" type="box" pos="0.21 -0.35 0.355" size="0.016 0.016 0.355" />
+    </body>
+
+    <!-- Green Place Zone Mat (movable per trial so the third-person camera truly discovers it!) -->
+    <body name="place_zone_pad" mocap="true" pos="0.65 1.35 0.736">
+      <geom name="place_pad_border_vis" class="visual" type="box" pos="0 0 0.0005" size="0.088 0.088 0.001" material="place_pad_border" />
+      <geom name="place_pad_vis" class="visual" type="box" pos="0 0 0.0015" size="0.078 0.078 0.001" material="place_pad_green" />
+    </body>
+
+    <!-- ==================== GRASP TARGET: ORANGE TUMBLER ==================== -->
+    <body name="static_grasp_object" pos="0.65 -0.45 0.790">
+      <freejoint name="static_grasp_object_free" />
+      <geom name="static_grasp_cylinder_vis" class="visual" type="cylinder" size="0.028 0.055" material="target" />
+      <geom name="static_grasp_cylinder" class="collision" type="cylinder" size="0.028 0.055" mass="0.16"
+            condim="4" friction="1.4 0.02 0.002" rgba="0.95 0.55 0.15 0.50" />
+      <site name="static_grasp_object_frame" group="4" size="0.008" rgba="0.95 0.25 0.25 0.40" />
+    </body>
+  </worldbody>
+
+  <sensor>
+    <framepos name="target_world_position" objtype="site" objname="target_frame" />
+  </sensor>
+</mujoco>

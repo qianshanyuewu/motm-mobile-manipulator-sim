@@ -1,0 +1,594 @@
+<mujoco model="seer_amb150_ur5_2f85_home_dining">
+  <compiler angle="radian" meshdir="assets/meshes" texturedir="assets/textures"/>
+
+  <option impratio="10" integrator="implicitfast" cone="elliptic"/>
+
+  <size njmax="3800" nconmax="1200"/>
+
+  <visual>
+    <global azimuth="46" elevation="-19" offwidth="1440" offheight="1080"/>
+    <headlight ambient="0.24 0.25 0.26" diffuse="0.28 0.28 0.27" specular="0.16 0.16 0.16"/>
+    <map znear="0.02" zfar="25"/>
+  </visual>
+
+  <default>
+    <joint armature="0.03" damping="1.2" frictionloss="0.05"/>
+    <geom friction="0.9" solref="0.005" solimp="0.95 0.99"/>
+    <general ctrlrange="-80 80" ctrllimited="true"/>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2"/>
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.2 0.75 0.35 0.45"/>
+    </default>
+    <default class="ur5_arm">
+      <joint armature="0.05" damping="2" frictionloss="0.1"/>
+    </default>
+    <default class="ur5_wrist">
+      <joint armature="0.01" damping="0.5" frictionloss="0.02"/>
+    </default>
+    <default class="2f85">
+      <mesh scale="0.001 0.001 0.001"/>
+      <joint axis="1 0 0"/>
+      <general biastype="affine"/>
+      <default class="driver">
+        <joint solreflimit="0.005" solimplimit="0.95 0.99" range="0 0.8" armature="0.005" damping="0.1"/>
+      </default>
+      <default class="follower">
+        <joint solreflimit="0.005" solimplimit="0.95 0.99" range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065"/>
+      </default>
+      <default class="spring_link">
+        <joint stiffness="0.05" range="-0.296706 0.8" springref="2.62" armature="0.001" damping="0.00125"/>
+      </default>
+      <default class="coupler">
+        <joint solreflimit="0.005" solimplimit="0.95 0.99" range="-1.57 0" armature="0.001"/>
+      </default>
+      <default class="2f85_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="2f85_collision">
+        <geom type="mesh" group="3" rgba="0.95 0.55 0.15 0.45"/>
+        <default class="pad_box1">
+          <geom size="0.011 0.004 0.009375" type="box" condim="4" priority="1" friction="1.8 0.04 0.003" solref="0.004" rgba="0.9 0.8 0.15 0.55"/>
+        </default>
+        <default class="pad_box2">
+          <geom size="0.011 0.004 0.009375" type="box" condim="4" priority="1" friction="1.8 0.04 0.003" solref="0.004" rgba="0.85 0.72 0.12 0.55"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" name="sky_grad" builtin="gradient" rgb1="0.82 0.89 0.96" rgb2="0.94 0.95 0.96" width="256" height="1536"/>
+    <texture type="2d" colorspace="linear" name="oak_floor_tex" file="oak_floor.png"/>
+    <texture type="2d" colorspace="linear" name="birch_wood_tex" file="birch_wood.png"/>
+    <texture type="2d" colorspace="linear" name="woven_rug_tex" file="woven_rug.png"/>
+    <texture type="2d" colorspace="linear" name="plaster_wall_tex" file="plaster_wall.png"/>
+    <texture type="2d" colorspace="linear" name="botanical_art_tex" file="botanical_art.png"/>
+    <texture type="2d" colorspace="auto" name="calib_checker" builtin="checker" rgb1="0.08 0.08 0.09" rgb2="0.96 0.96 0.96" width="256" height="256"/>
+    <material name="floor_mat" texture="oak_floor_tex" texrepeat="0.9 0.9" texuniform="true" specular="0.2" shininess="0.28" reflectance="0.05"/>
+    <material name="table_wood" texture="birch_wood_tex" texrepeat="2 2" specular="0.18" shininess="0.25"/>
+    <material name="rug_mat" texture="woven_rug_tex" specular="0.04" shininess="0.05"/>
+    <material name="wall_mat" texture="plaster_wall_tex" texrepeat="1.2 1.2" texuniform="true" specular="0.05" shininess="0.08"/>
+    <material name="art_canvas_mat" texture="botanical_art_tex" shininess="0.12"/>
+    <material name="baseboard_white" shininess="0.25" rgba="0.95 0.95 0.94 1"/>
+    <material name="window_daylight" emission="0.55" shininess="0.6" rgba="0.86 0.93 0.99 1"/>
+    <material name="curtain_linen" shininess="0.06" rgba="0.88 0.87 0.83 1"/>
+    <material name="walnut_dark" specular="0.22" shininess="0.3" rgba="0.3 0.25 0.21 1"/>
+    <material name="quartz_counter" specular="0.4" shininess="0.55" rgba="0.91 0.91 0.89 1"/>
+    <material name="sofa_fabric" shininess="0.06" rgba="0.62 0.64 0.63 1"/>
+    <material name="pillow_sage" shininess="0.08" rgba="0.52 0.64 0.56 1"/>
+    <material name="lamp_shade_warm" emission="0.45" shininess="0.1" rgba="0.94 0.92 0.85 1"/>
+    <material name="ceramic_white" shininess="0.65" rgba="0.95 0.96 0.95 1"/>
+    <material name="ceramic_sage" specular="0.4" shininess="0.55" rgba="0.64 0.74 0.68 1"/>
+    <material name="ceramic_slate" shininess="0.35" rgba="0.42 0.46 0.48 1"/>
+    <material name="coffee_dark" shininess="0.7" rgba="0.14 0.1 0.08 1"/>
+    <material name="apple_green" specular="0.4" rgba="0.42 0.72 0.28 1"/>
+    <material name="pear_lime" specular="0.3" shininess="0.4" rgba="0.72 0.78 0.28 1"/>
+    <material name="foliage_dark" shininess="0.22" rgba="0.22 0.46 0.26 1"/>
+    <material name="foliage_fresh" shininess="0.25" rgba="0.3 0.58 0.32 1"/>
+    <material name="soil_dark" shininess="0.05" rgba="0.2 0.17 0.15 1"/>
+    <material name="book_navy" shininess="0.2" rgba="0.16 0.25 0.42 1"/>
+    <material name="book_teal" shininess="0.2" rgba="0.22 0.45 0.46 1"/>
+    <material name="book_pages" shininess="0.08" rgba="0.93 0.91 0.86 1"/>
+    <material name="bottle_olive" specular="0.6" shininess="0.75" rgba="0.24 0.38 0.22 0.92"/>
+    <material name="home_steel" shininess="0.3" rgba="0.16 0.17 0.19 1"/>
+    <material name="kettle_steel" specular="0.55" shininess="0.65" rgba="0.82 0.84 0.87 1"/>
+    <material name="target" specular="0.22" shininess="0.28" rgba="0.95 0.35 0.12 1"/>
+    <material name="calib_board_mat" texture="calib_checker" texrepeat="5 4" shininess="0.1"/>
+    <material name="seer_white" specular="0.25" shininess="0.35" rgba="0.93 0.94 0.95 1"/>
+    <material name="seer_dark_trim" shininess="0.2" rgba="0.16 0.18 0.2 1"/>
+    <material name="seer_blue" shininess="0.3" rgba="0.08 0.4 0.78 1"/>
+    <material name="seer_red_led" emission="0.65" rgba="0.98 0.25 0.14 1"/>
+    <material name="stainless_top" shininess="0.6" rgba="0.72 0.74 0.76 1"/>
+    <material name="wheel_rubber" shininess="0.1" rgba="0.11 0.11 0.12 1"/>
+    <material name="ur5_graphite" specular="0.28" shininess="0.38" rgba="0.28 0.3 0.33 1"/>
+    <material name="ur5_silver" specular="0.55" shininess="0.68" rgba="0.82 0.84 0.87 1"/>
+    <material name="ur5_blue_cap" specular="0.35" shininess="0.48" rgba="0.44 0.74 0.87 1"/>
+    <material name="ur5_seal_black" specular="0.08" shininess="0.12" rgba="0.09 0.09 0.1 1"/>
+    <material name="bracket_white" shininess="0.2" rgba="0.95 0.95 0.96 1"/>
+    <material name="d435_silver" specular="0.45" shininess="0.55" rgba="0.76 0.78 0.81 1"/>
+    <material name="d435_glass" specular="0.7" shininess="0.8" rgba="0.09 0.1 0.12 1"/>
+    <material name="coupling_black" shininess="0.4" rgba="0.13 0.14 0.16 1"/>
+    <material name="led_blue" emission="0.7" rgba="0.12 0.58 0.98 1"/>
+    <material name="g2f85_metal" rgba="0.58 0.58 0.6 1"/>
+    <material name="g2f85_gray" shininess="0.3" rgba="0.46 0.46 0.48 1"/>
+    <material name="g2f85_black" shininess="0.25" rgba="0.15 0.15 0.16 1"/>
+    <mesh name="ur5_base_silver" content_type="model/obj" file="ur5_visual/base_silver.obj" inertia="shell"/>
+    <mesh name="ur5_base_black" content_type="model/obj" file="ur5_visual/base_black.obj" inertia="shell"/>
+    <mesh name="ur5_shoulder_graphite" content_type="model/obj" file="ur5_visual/shoulder_graphite.obj" inertia="shell"/>
+    <mesh name="ur5_shoulder_blue" content_type="model/obj" file="ur5_visual/shoulder_blue.obj" inertia="shell"/>
+    <mesh name="ur5_shoulder_black" content_type="model/obj" file="ur5_visual/shoulder_black.obj" inertia="shell"/>
+    <mesh name="ur5_upperarm_silver" content_type="model/obj" file="ur5_visual/upperarm_silver.obj" inertia="shell"/>
+    <mesh name="ur5_upperarm_graphite" content_type="model/obj" file="ur5_visual/upperarm_graphite.obj" inertia="shell"/>
+    <mesh name="ur5_upperarm_blue" content_type="model/obj" file="ur5_visual/upperarm_blue.obj" inertia="shell"/>
+    <mesh name="ur5_upperarm_black" content_type="model/obj" file="ur5_visual/upperarm_black.obj" inertia="shell"/>
+    <mesh name="ur5_forearm_silver" content_type="model/obj" file="ur5_visual/forearm_silver.obj" inertia="shell"/>
+    <mesh name="ur5_forearm_graphite" content_type="model/obj" file="ur5_visual/forearm_graphite.obj" inertia="shell"/>
+    <mesh name="ur5_forearm_blue" content_type="model/obj" file="ur5_visual/forearm_blue.obj" inertia="shell"/>
+    <mesh name="ur5_wrist1_graphite" content_type="model/obj" file="ur5_visual/wrist1_graphite.obj" inertia="shell"/>
+    <mesh name="ur5_wrist1_blue" content_type="model/obj" file="ur5_visual/wrist1_blue.obj" inertia="shell"/>
+    <mesh name="ur5_wrist1_black" content_type="model/obj" file="ur5_visual/wrist1_black.obj" inertia="shell"/>
+    <mesh name="ur5_wrist2_graphite" content_type="model/obj" file="ur5_visual/wrist2_graphite.obj" inertia="shell"/>
+    <mesh name="ur5_wrist2_blue" content_type="model/obj" file="ur5_visual/wrist2_blue.obj" inertia="shell"/>
+    <mesh name="ur5_wrist2_black" content_type="model/obj" file="ur5_visual/wrist2_black.obj" inertia="shell"/>
+    <mesh name="ur5_wrist3_silver" content_type="model/obj" file="ur5_visual/wrist3_silver.obj" inertia="shell"/>
+    <mesh name="ur5_wrist3_black" content_type="model/obj" file="ur5_visual/wrist3_black.obj" inertia="shell"/>
+    <mesh name="g2f85_base_mount_vis_mesh" class="2f85" content_type="model/stl" file="2f85/base_mount.stl" inertia="shell"/>
+    <mesh name="g2f85_base_vis_mesh" class="2f85" content_type="model/stl" file="2f85/base.stl" inertia="shell"/>
+    <mesh name="g2f85_driver_vis_mesh" class="2f85" content_type="model/stl" file="2f85/driver.stl" inertia="shell"/>
+    <mesh name="g2f85_coupler_vis_mesh" class="2f85" content_type="model/stl" file="2f85/coupler.stl" inertia="shell"/>
+    <mesh name="g2f85_follower_vis_mesh" class="2f85" content_type="model/stl" file="2f85/follower.stl" inertia="shell"/>
+    <mesh name="g2f85_pad" class="2f85" content_type="model/stl" file="2f85/pad.stl" inertia="shell"/>
+    <mesh name="g2f85_silicone_pad" class="2f85" content_type="model/stl" file="2f85/silicone_pad.stl" inertia="shell"/>
+    <mesh name="g2f85_spring_link_vis_mesh" class="2f85" content_type="model/stl" file="2f85/spring_link.stl" inertia="shell"/>
+    <mesh name="g2f85_base_mount_col_mesh" class="2f85" content_type="model/stl" file="2f85/base_mount.stl" maxhullvert="64"/>
+    <mesh name="g2f85_base_col_mesh" class="2f85" content_type="model/stl" file="2f85/base.stl" maxhullvert="64"/>
+    <mesh name="g2f85_driver_col_mesh" class="2f85" content_type="model/stl" file="2f85/driver.stl" maxhullvert="64"/>
+    <mesh name="g2f85_coupler_col_mesh" class="2f85" content_type="model/stl" file="2f85/coupler.stl" maxhullvert="64"/>
+    <mesh name="g2f85_follower_col_mesh" class="2f85" content_type="model/stl" file="2f85/follower.stl" maxhullvert="64"/>
+    <mesh name="g2f85_spring_link_col_mesh" class="2f85" content_type="model/stl" file="2f85/spring_link.stl" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="8 8 0.1" type="plane" friction="0.85" material="floor_mat"/>
+    <geom name="dining_area_rug" class="visual" size="0.64 0.84 0.0012" pos="0.92 0 0.0012" type="box" material="rug_mat"/>
+    <camera name="scene_overview" quat="0.785783 0.523408 -0.182681 -0.274256" pos="-0.95 -1.65 1.52" fovy="48"/>
+    <light name="window_sunlight" pos="0.55 1.35 2.35" dir="0.080032 -0.620248 -0.780312" diffuse="0.46 0.45 0.43" specular="0.2 0.2 0.2"/>
+    <light name="ceiling_warm" castshadow="false" pos="0.35 -0.65 2.75" dir="0.100458 0.200916 -0.974444" diffuse="0.28 0.27 0.26" specular="0.1 0.1 0.1"/>
+    <light name="floor_lamp_glow" castshadow="false" pos="1.72 -1.12 1.48" dir="-0.349668 0.349668 -0.869175" diffuse="0.16 0.15 0.13" specular="0.06 0.06 0.05"/>
+    <body name="home_architecture">
+      <geom name="wall_back_vis" class="visual" size="0.04 1.75 1.25" pos="2.08 -0.05 1.25" type="box" material="wall_mat"/>
+      <geom name="wall_back_col" class="collision" size="0.04 1.75 1.25" pos="2.08 -0.05 1.25" type="box" rgba="0.25 0.55 0.9 0.25" mass="0"/>
+      <geom name="baseboard_back_vis" class="visual" size="0.008 1.74 0.045" pos="2.035 -0.05 0.045" type="box" material="baseboard_white"/>
+      <geom name="art_frame_vis" class="visual" size="0.012 0.32 0.4" pos="2.032 -0.62 1.52" type="box" material="walnut_dark"/>
+      <geom name="art_matboard_vis" class="visual" size="0.005 0.29 0.37" pos="2.022 -0.62 1.52" type="box" material="baseboard_white"/>
+      <geom name="art_canvas_vis" class="visual" size="0.003 0.24 0.32" pos="2.017 -0.62 1.52" type="box" material="art_canvas_mat"/>
+      <geom name="wall_left_lower_vis" class="visual" size="1.88 0.04 0.44" pos="0.24 1.68 0.44" type="box" material="wall_mat"/>
+      <geom name="wall_left_upper_vis" class="visual" size="1.88 0.04 0.25" pos="0.24 1.68 2.25" type="box" material="wall_mat"/>
+      <geom name="wall_left_pillar1_vis" class="visual" size="0.66 0.04 0.56" pos="-0.98 1.68 1.44" type="box" material="wall_mat"/>
+      <geom name="wall_left_pillar2_vis" class="visual" size="0.46 0.04 0.56" pos="1.66 1.68 1.44" type="box" material="wall_mat"/>
+      <geom name="wall_left_col" class="collision" size="1.88 0.04 1.25" pos="0.24 1.68 1.25" type="box" rgba="0.25 0.55 0.9 0.25" mass="0"/>
+      <geom name="baseboard_left_vis" class="visual" size="1.86 0.008 0.045" pos="0.24 1.635 0.045" type="box" material="baseboard_white"/>
+      <geom name="window_glass_vis" class="visual" size="0.76 0.006 0.56" pos="0.44 1.67 1.44" type="box" material="window_daylight"/>
+      <geom name="window_sill_vis" class="visual" size="0.8 0.055 0.015" pos="0.44 1.62 0.875" type="box" material="baseboard_white"/>
+      <geom name="window_mullion_v" class="visual" size="0.014 0.016 0.56" pos="0.44 1.65 1.44" type="box" material="baseboard_white"/>
+      <geom name="window_mullion_h" class="visual" size="0.76 0.016 0.014" pos="0.44 1.65 1.44" type="box" material="baseboard_white"/>
+      <geom name="curtain_rod_vis" class="visual" size="0.01 0.92" pos="0.44 1.6 2.08" quat="0.707107 0 0.707107 0" type="cylinder" material="home_steel"/>
+      <geom name="curtain_left_vis" class="visual" size="0.12 0.035 0.78" pos="-0.34 1.59 1.28" type="box" material="curtain_linen"/>
+      <geom name="curtain_right_vis" class="visual" size="0.12 0.035 0.78" pos="1.22 1.59 1.28" type="box" material="curtain_linen"/>
+    </body>
+    <body name="kitchen_sideboard" pos="1.8 0.42 0">
+      <geom name="sb_body_vis" class="visual" size="0.22 0.62 0.42" pos="0 0 0.42" type="box" material="table_wood"/>
+      <geom name="sb_body_col" class="collision" size="0.23 0.63 0.435" pos="0 0 0.435" type="box" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+      <geom name="sb_counter_vis" class="visual" size="0.24 0.64 0.015" pos="-0.01 0 0.855" type="box" material="quartz_counter"/>
+      <geom name="sb_door1_vis" class="visual" size="0.006 0.28 0.36" pos="-0.222 -0.3 0.42" type="box" material="baseboard_white"/>
+      <geom name="sb_door2_vis" class="visual" size="0.006 0.28 0.36" pos="-0.222 0.3 0.42" type="box" material="baseboard_white"/>
+      <geom name="sb_handle1_vis" class="visual" size="0.006 0.008 0.055" pos="-0.232 -0.06 0.48" type="box" material="walnut_dark"/>
+      <geom name="sb_handle2_vis" class="visual" size="0.006 0.008 0.055" pos="-0.232 0.06 0.48" type="box" material="walnut_dark"/>
+      <geom name="kettle_base_vis" class="visual" size="0.085 0.01" pos="-0.02 -0.38 0.88" type="cylinder" material="home_steel"/>
+      <geom name="kettle_body_vis" class="visual" size="0.072 0.095" pos="-0.02 -0.38 0.985" type="cylinder" material="kettle_steel"/>
+      <geom name="kettle_lid_vis" class="visual" size="0.065 0.008" pos="-0.02 -0.38 1.085" type="cylinder" material="home_steel"/>
+      <geom name="kettle_handle_vis" class="visual" size="0.01 0.02 0.068" pos="-0.02 -0.468 0.99" type="box" material="home_steel"/>
+      <geom name="jar1_vis" class="visual" size="0.052 0.075" pos="0.02 0.08 0.945" type="cylinder" material="ceramic_white"/>
+      <geom name="jar1_lid_vis" class="visual" size="0.054 0.008" pos="0.02 0.08 1.026" type="cylinder" material="walnut_dark"/>
+      <geom name="jar2_vis" class="visual" size="0.046 0.055" pos="0.02 0.22 0.925" type="cylinder" material="ceramic_sage"/>
+      <geom name="jar2_lid_vis" class="visual" size="0.048 0.008" pos="0.02 0.22 0.986" type="cylinder" material="walnut_dark"/>
+      <geom name="olive_bottle_vis" class="visual" size="0.036 0.095" pos="-0.03 0.4 0.965" type="cylinder" material="bottle_olive"/>
+      <geom name="olive_neck_vis" class="visual" size="0.014 0.038" pos="-0.03 0.4 1.095" type="cylinder" material="bottle_olive"/>
+      <geom name="wall_shelf_vis" class="visual" size="0.13 0.56 0.014" pos="0.08 0 1.4" type="box" material="table_wood"/>
+      <geom name="shelf_bowl_vis" class="visual" size="0.085 0.032" pos="0.08 -0.26 1.445" type="cylinder" material="ceramic_white"/>
+      <geom name="shelf_book1_vis" class="visual" size="0.085 0.018 0.092" pos="0.09 0.22 1.505" type="box" material="book_navy"/>
+      <geom name="shelf_book2_vis" class="visual" size="0.082 0.016 0.085" pos="0.09 0.26 1.498" type="box" material="book_teal"/>
+      <geom name="shelf_book3_vis" class="visual" size="0.084 0.015 0.089" pos="0.09 0.296 1.502" type="box" material="ceramic_slate"/>
+    </body>
+    <body name="corner_plant" pos="1.72 1.32 0">
+      <geom name="plant_pot_vis" class="visual" size="0.155 0.19" pos="0 0 0.19" type="cylinder" material="ceramic_slate"/>
+      <geom name="plant_pot_col" class="collision" size="0.155 0.19" pos="0 0 0.19" type="cylinder" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+      <geom name="plant_soil_vis" class="visual" size="0.145 0.008" pos="0 0 0.375" type="cylinder" material="soil_dark"/>
+      <geom name="plant_stem1_vis" class="visual" size="0.012 0.311006" pos="-0.02 -0.015 0.67" quat="0.0402247 -0.599514 0.799353 0" type="capsule" material="walnut_dark"/>
+      <geom name="plant_stem2_vis" class="visual" size="0.011 0.381346" pos="0.025 0.02 0.74" quat="0.0420142 0.624143 -0.780179 0" type="capsule" material="walnut_dark"/>
+      <geom name="plant_leaf1_vis" class="visual" size="0.14 0.09 0.025" pos="-0.09 -0.08 0.86" quat="0.962617 0.115459 -0.17417 0.172346" type="ellipsoid" material="foliage_fresh"/>
+      <geom name="plant_leaf2_vis" class="visual" size="0.15 0.1 0.025" pos="0.08 -0.07 0.96" quat="0.962828 -0.147207 0.152463 -0.167471" type="ellipsoid" material="foliage_dark"/>
+      <geom name="plant_leaf3_vis" class="visual" size="0.14 0.095 0.025" pos="-0.05 0.09 1.05" quat="0.904462 0.139543 0.0756857 0.395914" type="ellipsoid" material="foliage_fresh"/>
+      <geom name="plant_leaf4_vis" class="visual" size="0.13 0.09 0.024" pos="0.06 0.06 1.18" quat="0.984092 -0.108755 -0.0889215 0.108755" type="ellipsoid" material="foliage_dark"/>
+      <geom name="plant_leaf5_vis" class="visual" size="0.12 0.085 0.022" pos="-0.02 -0.02 1.26" quat="0.850673 0.0246451 -0.102755 0.514966" type="ellipsoid" material="foliage_fresh"/>
+    </body>
+    <body name="standing_floor_lamp" pos="1.78 -1.16 0">
+      <geom name="lamp_base_vis" class="visual" size="0.16 0.015" pos="0 0 0.015" type="cylinder" material="home_steel"/>
+      <geom name="lamp_base_col" class="collision" size="0.16 0.015" pos="0 0 0.015" type="cylinder" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+      <geom name="lamp_pole_vis" class="visual" size="0.013 0.72" pos="0 0 0.74" type="cylinder" material="home_steel"/>
+      <geom name="lamp_shade_vis" class="visual" size="0.185 0.145" pos="0 0 1.48" type="cylinder" material="lamp_shade_warm"/>
+    </body>
+    <body name="window_sofa_bench" pos="-0.45 1.32 0">
+      <geom name="sofa_seat_vis" class="visual" size="0.58 0.26 0.14" pos="0 0 0.24" type="box" material="sofa_fabric"/>
+      <geom name="sofa_back_vis" class="visual" size="0.58 0.06 0.2" pos="0 0.21 0.52" type="box" material="sofa_fabric"/>
+      <geom name="sofa_leg1_vis" class="visual" size="0.018 0.05" pos="-0.5 -0.19 0.05" type="cylinder" material="walnut_dark"/>
+      <geom name="sofa_leg2_vis" class="visual" size="0.018 0.05" pos="0.5 -0.19 0.05" type="cylinder" material="walnut_dark"/>
+      <geom name="sofa_leg3_vis" class="visual" size="0.018 0.05" pos="-0.5 0.19 0.05" type="cylinder" material="walnut_dark"/>
+      <geom name="sofa_leg4_vis" class="visual" size="0.018 0.05" pos="0.5 0.19 0.05" type="cylinder" material="walnut_dark"/>
+      <geom name="sofa_pillow_vis" class="visual" size="0.14 0.06 0.13" pos="-0.36 0.1 0.46" quat="0.977043 0.17275 -0.0217069 0.122771" type="ellipsoid" material="pillow_sage"/>
+      <geom name="sofa_col" class="collision" size="0.58 0.27 0.36" pos="0 0.02 0.36" type="box" rgba="0.25 0.55 0.9 0.3" mass="0"/>
+    </body>
+    <body name="dining_chair" pos="1.18 0 0">
+      <geom name="chair_seat_vis" class="visual" size="0.21 0.22 0.016" pos="0 0 0.445" type="box" material="table_wood"/>
+      <geom name="chair_cushion_vis" class="visual" size="0.185 0.195 0.012" pos="-0.01 0 0.468" type="box" material="sofa_fabric"/>
+      <geom name="chair_leg_fl_vis" class="visual" size="0.016 0.215" pos="-0.17 0.18 0.215" type="cylinder" material="table_wood"/>
+      <geom name="chair_leg_fr_vis" class="visual" size="0.016 0.215" pos="-0.17 -0.18 0.215" type="cylinder" material="table_wood"/>
+      <geom name="chair_leg_bl_vis" class="visual" size="0.016 0.43" pos="0.18 0.18 0.43" type="cylinder" material="table_wood"/>
+      <geom name="chair_leg_br_vis" class="visual" size="0.016 0.43" pos="0.18 -0.18 0.43" type="cylinder" material="table_wood"/>
+      <geom name="chair_back_top_vis" class="visual" size="0.014 0.2 0.048" pos="0.18 0 0.81" type="box" material="table_wood"/>
+      <geom name="chair_back_mid_vis" class="visual" size="0.012 0.19 0.032" pos="0.18 0 0.67" type="box" material="table_wood"/>
+      <geom name="chair_col" class="collision" size="0.21 0.22 0.43" pos="0.01 0 0.43" type="box" rgba="0.25 0.55 0.9 0.3" mass="0"/>
+    </body>
+    <body name="moving_target" pos="1.15 0 0.92" mocap="true">
+      <geom name="moving_target_marker" class="visual" size="0.035" material="target"/>
+      <site name="target_frame" size="0.025" group="4" rgba="1 0.3 0 0.45"/>
+    </body>
+    <body name="grasp_table" pos="0.76 0 0">
+      <geom name="grasp_tabletop_vis" class="visual" size="0.26 0.52 0.015" pos="0 0 0.72" type="box" material="table_wood"/>
+      <geom name="grasp_table_apron_vis" class="visual" size="0.235 0.485 0.018" pos="0 0 0.688" type="box" material="walnut_dark"/>
+      <geom name="grasp_table_leg_fl_vis" class="visual" size="0.022 0.352" pos="-0.225 0.47 0.352" type="cylinder" material="walnut_dark"/>
+      <geom name="grasp_table_leg_fr_vis" class="visual" size="0.022 0.352" pos="-0.225 -0.47 0.352" type="cylinder" material="walnut_dark"/>
+      <geom name="grasp_table_leg_bl_vis" class="visual" size="0.022 0.352" pos="0.225 0.47 0.352" type="cylinder" material="walnut_dark"/>
+      <geom name="grasp_table_leg_br_vis" class="visual" size="0.022 0.352" pos="0.225 -0.47 0.352" type="cylinder" material="walnut_dark"/>
+      <geom name="grasp_tabletop" class="collision" size="0.26 0.52 0.015" pos="0 0 0.72" type="box" condim="4" friction="1 0.01 0.001" rgba="0.25 0.55 0.9 0.4" mass="0"/>
+      <geom name="grasp_table_leg_fl" class="collision" size="0.022 0.352" pos="-0.225 0.47 0.352" type="cylinder" rgba="0.25 0.55 0.9 0.4" mass="0"/>
+      <geom name="grasp_table_leg_fr" class="collision" size="0.022 0.352" pos="-0.225 -0.47 0.352" type="cylinder" rgba="0.25 0.55 0.9 0.4" mass="0"/>
+      <geom name="grasp_table_leg_bl" class="collision" size="0.022 0.352" pos="0.225 0.47 0.352" type="cylinder" rgba="0.25 0.55 0.9 0.4" mass="0"/>
+      <geom name="grasp_table_leg_br" class="collision" size="0.022 0.352" pos="0.225 -0.47 0.352" type="cylinder" rgba="0.25 0.55 0.9 0.4" mass="0"/>
+    </body>
+    <body name="tabletop_household_props" pos="0 0 0.735">
+      <geom name="fruit_plate_base_vis" class="visual" size="0.105 0.006" pos="0.86 0.33 0.006" type="cylinder" material="ceramic_white"/>
+      <geom name="fruit_plate_rim_vis" class="visual" size="0.118 0.004" pos="0.86 0.33 0.014" type="cylinder" material="ceramic_white"/>
+      <geom name="fruit_apple_vis" class="visual" size="0.036" pos="0.84 0.3 0.05" material="apple_green"/>
+      <geom name="fruit_apple_stem_vis" class="visual" size="0.002 0.006" pos="0.84 0.3 0.088" type="cylinder" material="walnut_dark"/>
+      <geom name="fruit_pear_vis" class="visual" size="0.033 0.033 0.042" pos="0.89 0.365 0.052" quat="0.989408 0.124324 -0.0743451 -0.00934184" type="ellipsoid" material="pear_lime"/>
+      <geom name="fruit_bowl_col" class="collision" size="0.118 0.045" pos="0.86 0.33 0.045" type="cylinder" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+      <geom name="coaster_vis" class="visual" size="0.052 0.003" pos="0.8 -0.32 0.003" type="cylinder" material="walnut_dark"/>
+      <geom name="mug_body_vis" class="visual" size="0.04 0.045" pos="0.8 -0.32 0.051" type="cylinder" material="ceramic_white"/>
+      <geom name="mug_coffee_vis" class="visual" size="0.035 0.001" pos="0.8 -0.32 0.0965" type="cylinder" material="coffee_dark"/>
+      <geom name="mug_handle_top_vis" class="visual" size="0.0055 0.0121655" pos="0.8 -0.37 0.072" quat="0.76302 -0.646375 0 0" type="capsule" material="ceramic_white"/>
+      <geom name="mug_handle_side_vis" class="visual" size="0.0055 0.018" pos="0.8 -0.382 0.052" type="capsule" material="ceramic_white"/>
+      <geom name="mug_handle_bot_vis" class="visual" size="0.0055 0.0121655" pos="0.8 -0.37 0.032" quat="0.76302 0.646375 0 0" type="capsule" material="ceramic_white"/>
+      <geom name="mug_col" class="collision" size="0.052 0.048" pos="0.8 -0.325 0.048" type="cylinder" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+      <geom name="book1_cover_vis" class="visual" size="0.085 0.115 0.011" pos="0.9 -0.05 0.011" quat="0.997551 0 0 0.0699428" type="box" material="book_navy"/>
+      <geom name="book1_pages_vis" class="visual" size="0.081 0.111 0.009" pos="0.898 -0.05 0.011" quat="0.997551 0 0 0.0699428" type="box" material="book_pages"/>
+      <geom name="book2_cover_vis" class="visual" size="0.072 0.098 0.008" pos="0.9 -0.045 0.03" quat="0.9992 0 0 -0.0399893" type="box" material="ceramic_sage"/>
+      <geom name="books_col" class="collision" size="0.092 0.122 0.019" pos="0.9 -0.05 0.019" type="box" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+      <geom name="succ_pot_vis" class="visual" size="0.042 0.036" pos="0.61 0.39 0.036" type="cylinder" material="ceramic_slate"/>
+      <geom name="succ_soil_vis" class="visual" size="0.038 0.001" pos="0.61 0.39 0.0725" type="cylinder" material="soil_dark"/>
+      <geom name="succ_leaf1_vis" class="visual" size="0.022 0.022 0.024" pos="0.61 0.39 0.092" type="ellipsoid" material="foliage_fresh"/>
+      <geom name="succ_leaf2_vis" class="visual" size="0.026 0.016 0.014" pos="0.592 0.382 0.084" quat="0.969061 0.146459 0.196438 0.0296888" type="ellipsoid" material="foliage_dark"/>
+      <geom name="succ_leaf3_vis" class="visual" size="0.026 0.016 0.014" pos="0.628 0.398 0.084" quat="0.953743 -0.17417 -0.172346 0.17417" type="ellipsoid" material="foliage_dark"/>
+      <geom name="succ_leaf4_vis" class="visual" size="0.025 0.015 0.014" pos="0.604 0.41 0.085" quat="0.905915 -0.14397 0.167099 0.361481" type="ellipsoid" material="foliage_fresh"/>
+      <geom name="succ_col" class="collision" size="0.045 0.055" pos="0.61 0.39 0.055" type="cylinder" rgba="0.25 0.55 0.9 0.35" mass="0"/>
+    </body>
+    <body name="static_grasp_object" pos="0.64 0 0.79">
+      <joint name="static_grasp_object_free" type="free" armature="0" damping="0" frictionloss="0"/>
+      <geom name="static_grasp_cylinder_vis" class="visual" size="0.028 0.055" type="cylinder" material="target"/>
+      <geom name="tumbler_base_ring_vis" class="visual" size="0.0282 0.0035" pos="0 0 -0.051" type="cylinder" material="kettle_steel"/>
+      <geom name="static_grasp_cylinder" class="collision" size="0.028 0.055" type="cylinder" condim="4" friction="1.4 0.02 0.002" rgba="0.95 0.55 0.15 0.5" mass="0.16"/>
+      <site name="static_grasp_object_frame" size="0.008" group="4" rgba="0.95 0.25 0.25 0.4"/>
+    </body>
+    <body name="mobile_base" pos="0 0 0.09">
+      <inertial pos="-0.02 0 0.02" mass="63" diaginertia="1.8087 3.5208 5.0052"/>
+      <joint name="base_pose" type="free" armature="0" damping="0" frictionloss="0"/>
+      <geom name="amb_shell_long_vis" class="visual" size="0.4 0.14 0.088" pos="0 0 0.023" type="box" material="seer_white"/>
+      <geom name="amb_shell_cross_vis" class="visual" size="0.26 0.28 0.088" pos="0 0 0.023" type="box" material="seer_white"/>
+      <geom name="amb_corner_fl_vis" class="visual" size="0.14 0.088" pos="0.26 0.14 0.023" type="cylinder" material="seer_white"/>
+      <geom name="amb_corner_fr_vis" class="visual" size="0.14 0.088" pos="0.26 -0.14 0.023" type="cylinder" material="seer_white"/>
+      <geom name="amb_corner_rl_vis" class="visual" size="0.14 0.088" pos="-0.26 0.14 0.023" type="cylinder" material="seer_white"/>
+      <geom name="amb_corner_rr_vis" class="visual" size="0.14 0.088" pos="-0.26 -0.14 0.023" type="cylinder" material="seer_white"/>
+      <geom name="amb_front_led" class="visual" size="0.003 0.145 0.005" pos="0.401 0 0.048" type="box" material="seer_red_led"/>
+      <geom name="amb_front_led_l" class="visual" size="0.003 0.05 0.005" pos="0.382 0.185 0.048" quat="0.973666 0 0 -0.227978" type="box" material="seer_red_led"/>
+      <geom name="amb_front_led_r" class="visual" size="0.003 0.05 0.005" pos="0.382 -0.185 0.048" quat="0.973666 0 0 0.227978" type="box" material="seer_red_led"/>
+      <geom name="amb_vent_1" class="visual" size="0.002 0.065 0.004" pos="0.401 0 -0.02" type="box" material="seer_dark_trim"/>
+      <geom name="amb_vent_2" class="visual" size="0.002 0.065 0.004" pos="0.401 0 -0.036" type="box" material="seer_dark_trim"/>
+      <geom name="amb_vent_3" class="visual" size="0.002 0.065 0.004" pos="0.401 0 -0.052" type="box" material="seer_dark_trim"/>
+      <geom name="seer_badge_left" class="visual" size="0.085 0.002 0.016" pos="0 0.281 0.005" type="box" material="seer_blue"/>
+      <geom name="seer_badge_right" class="visual" size="0.085 0.002 0.016" pos="0 -0.281 0.005" type="box" material="seer_blue"/>
+      <geom name="chassis_long_col" class="collision" size="0.399 0.139 0.087" pos="0 0 0.023" type="box" mass="0"/>
+      <geom name="chassis_cross_col" class="collision" size="0.259 0.279 0.087" pos="0 0 0.023" type="box" mass="0"/>
+      <geom name="chassis_corner_fl_col" class="collision" size="0.139 0.087" pos="0.26 0.14 0.023" type="cylinder" mass="0"/>
+      <geom name="chassis_corner_fr_col" class="collision" size="0.139 0.087" pos="0.26 -0.14 0.023" type="cylinder" mass="0"/>
+      <geom name="chassis_corner_rl_col" class="collision" size="0.139 0.087" pos="-0.26 0.14 0.023" type="cylinder" mass="0"/>
+      <geom name="chassis_corner_rr_col" class="collision" size="0.139 0.087" pos="-0.26 -0.14 0.023" type="cylinder" mass="0"/>
+      <geom name="caster_fl" class="collision" size="0.025" pos="0.28 0.16 -0.065" condim="1" priority="1" rgba="0.25 0.55 0.9 0.45" mass="0"/>
+      <geom name="caster_fr" class="collision" size="0.025" pos="0.28 -0.16 -0.065" condim="1" priority="1" rgba="0.25 0.55 0.9 0.45" mass="0"/>
+      <geom name="caster_rl" class="collision" size="0.025" pos="-0.28 0.16 -0.065" condim="1" priority="1" rgba="0.25 0.55 0.9 0.45" mass="0"/>
+      <geom name="caster_rr" class="collision" size="0.025" pos="-0.28 -0.16 -0.065" condim="1" priority="1" rgba="0.25 0.55 0.9 0.45" mass="0"/>
+      <geom name="front_lidar_housing" class="visual" size="0.036 0.024" pos="0.2913 0.1929 0.132" type="cylinder" material="seer_dark_trim"/>
+      <geom name="front_lidar_cap" class="visual" size="0.037 0.004" pos="0.2913 0.1929 0.158" type="cylinder" material="seer_white"/>
+      <geom name="rear_lidar_housing" class="visual" size="0.036 0.024" pos="-0.288 -0.1925 0.132" type="cylinder" material="seer_dark_trim"/>
+      <geom name="rear_lidar_cap" class="visual" size="0.037 0.004" pos="-0.288 -0.1925 0.158" type="cylinder" material="seer_white"/>
+      <site name="base_frame" size="0.02" group="4" rgba="0.95 0.25 0.25 0.4"/>
+      <site name="front_lidar_mount" size="0.015" pos="0.2913 0.1929 0.138" group="4" rgba="0.15 0.8 0.85 0.35"/>
+      <site name="rear_lidar_mount" size="0.015" pos="-0.288 -0.1925 0.138" group="4" rgba="0.15 0.8 0.85 0.35"/>
+      <body name="left_wheel" pos="0 0.2305 0">
+        <joint name="left_wheel_joint" armature="0.02" damping="0.25" frictionloss="0.02" axis="0 1 0"/>
+        <geom name="left_tire_vis" class="visual" size="0.09 0.022" quat="0.707107 0.707107 0 0" type="cylinder" material="wheel_rubber"/>
+        <geom name="left_tire" class="collision" size="0.09 0.022" quat="0.707107 0.707107 0 0" type="cylinder" condim="4" friction="1.4 0.01 0.001" rgba="0.2 0.75 0.35 0.5" mass="1.5"/>
+      </body>
+      <body name="right_wheel" pos="0 -0.2305 0">
+        <joint name="right_wheel_joint" armature="0.02" damping="0.25" frictionloss="0.02" axis="0 1 0"/>
+        <geom name="right_tire_vis" class="visual" size="0.09 0.022" quat="0.707107 0.707107 0 0" type="cylinder" material="wheel_rubber"/>
+        <geom name="right_tire" class="collision" size="0.09 0.022" quat="0.707107 0.707107 0 0" type="cylinder" condim="4" friction="1.4 0.01 0.001" rgba="0.2 0.75 0.35 0.5" mass="1.5"/>
+      </body>
+      <body name="equipment_cabinet" pos="0 0 0.111">
+        <inertial pos="-0.02 0 0.2695" mass="22" diaginertia="0.82 0.96 0.88"/>
+        <geom name="cabinet_plinth_vis" class="visual" size="0.33 0.23 0.018" pos="0 0 0.018" type="box" material="seer_dark_trim"/>
+        <geom name="cabinet_long_vis" class="visual" size="0.375 0.125 0.2465" pos="0 0 0.2825" type="box" material="seer_white"/>
+        <geom name="cabinet_cross_vis" class="visual" size="0.24 0.26 0.2465" pos="0 0 0.2825" type="box" material="seer_white"/>
+        <geom name="cabinet_c_fl_vis" class="visual" size="0.135 0.2465" pos="0.24 0.125 0.2825" type="cylinder" material="seer_white"/>
+        <geom name="cabinet_c_fr_vis" class="visual" size="0.135 0.2465" pos="0.24 -0.125 0.2825" type="cylinder" material="seer_white"/>
+        <geom name="cabinet_c_rl_vis" class="visual" size="0.135 0.2465" pos="-0.24 0.125 0.2825" type="cylinder" material="seer_white"/>
+        <geom name="cabinet_c_rr_vis" class="visual" size="0.135 0.2465" pos="-0.24 -0.125 0.2825" type="cylinder" material="seer_white"/>
+        <geom name="door_seam_r" class="visual" size="0.205 0.0015 0.215" pos="0 -0.261 0.2825" type="box" material="stainless_top"/>
+        <geom name="door_panel_r" class="visual" size="0.2 0.0015 0.21" pos="0 -0.262 0.2825" type="box" material="seer_white"/>
+        <geom name="door_hinge_r1" class="visual" size="0.01 0.005 0.018" pos="0.202 -0.264 0.4211" type="box" material="seer_dark_trim"/>
+        <geom name="door_hinge_r2" class="visual" size="0.01 0.005 0.018" pos="0.202 -0.264 0.1439" type="box" material="seer_dark_trim"/>
+        <geom name="door_latch_r" class="visual" size="0.01 0.006 0.028" pos="-0.175 -0.266 0.2825" type="box" material="stainless_top"/>
+        <geom name="door_seam_l" class="visual" size="0.205 0.0015 0.215" pos="0 0.261 0.2825" type="box" material="stainless_top"/>
+        <geom name="door_panel_l" class="visual" size="0.2 0.0015 0.21" pos="0 0.262 0.2825" type="box" material="seer_white"/>
+        <geom name="door_hinge_l1" class="visual" size="0.01 0.005 0.018" pos="0.202 0.264 0.4211" type="box" material="seer_dark_trim"/>
+        <geom name="door_hinge_l2" class="visual" size="0.01 0.005 0.018" pos="0.202 0.264 0.1439" type="box" material="seer_dark_trim"/>
+        <geom name="door_latch_l" class="visual" size="0.01 0.006 0.028" pos="-0.175 0.266 0.2825" type="box" material="stainless_top"/>
+        <geom name="top_plate_long_vis" class="visual" size="0.38 0.128 0.005" pos="0 0 0.534" type="box" material="stainless_top"/>
+        <geom name="top_plate_cross_vis" class="visual" size="0.242 0.266 0.00496" pos="0 0 0.53396" type="box" material="stainless_top"/>
+        <geom name="top_plate_c_fl_vis" class="visual" size="0.138 0.00498" pos="0.242 0.128 0.53398" type="cylinder" material="stainless_top"/>
+        <geom name="top_plate_c_fr_vis" class="visual" size="0.138 0.00498" pos="0.242 -0.128 0.53398" type="cylinder" material="stainless_top"/>
+        <geom name="top_plate_c_rl_vis" class="visual" size="0.138 0.00498" pos="-0.242 0.128 0.53398" type="cylinder" material="stainless_top"/>
+        <geom name="top_plate_c_rr_vis" class="visual" size="0.138 0.00498" pos="-0.242 -0.128 0.53398" type="cylinder" material="stainless_top"/>
+        <geom name="calib_paper_margin" class="visual" size="0.135 0.165 0.0005" pos="0.155 0 0.5395" type="box" material="bracket_white"/>
+        <geom name="calib_checkerboard" class="visual" size="0.095 0.12 0.0004" pos="0.155 0 0.5402" type="box" material="calib_board_mat"/>
+        <geom name="cabinet_long_col" class="collision" size="0.379 0.127 0.2685" pos="0 0 0.2685" type="box" mass="0"/>
+        <geom name="cabinet_cross_col" class="collision" size="0.241 0.265 0.2685" pos="0 0 0.2685" type="box" mass="0"/>
+        <geom name="cabinet_c_fl_col" class="collision" size="0.137 0.2685" pos="0.241 0.127 0.2685" type="cylinder" mass="0"/>
+        <geom name="cabinet_c_fr_col" class="collision" size="0.137 0.2685" pos="0.241 -0.127 0.2685" type="cylinder" mass="0"/>
+        <geom name="cabinet_c_rl_col" class="collision" size="0.137 0.2685" pos="-0.241 0.127 0.2685" type="cylinder" mass="0"/>
+        <geom name="cabinet_c_rr_col" class="collision" size="0.137 0.2685" pos="-0.241 -0.127 0.2685" type="cylinder" mass="0"/>
+        <body name="arm_mount" pos="-0.15 0 0.539" quat="0.707107 0 0 0.707107">
+          <site name="arm_frame" size="0.02" quat="0.707107 0 0 -0.707107" group="4" rgba="0.2 0.85 0.35 0.4"/>
+          <body name="base_link">
+            <body name="base_link_inertia" quat="0 0 0 1">
+              <inertial pos="0 0 0" mass="4" diaginertia="0.00443333 0.00443333 0.0072"/>
+              <geom name="base_silver_vis" class="visual" quat="0 0 0 1" type="mesh" material="ur5_silver" mesh="ur5_base_silver"/>
+              <geom name="base_seal_vis" class="visual" pos="-3.56352e-18 -5.27356e-16 -4.51028e-17" quat="0 0 0 1" type="mesh" material="ur5_seal_black" mesh="ur5_base_black"/>
+              <geom name="base_col" class="collision" size="0.074 0.012" pos="0 0 0.012" type="cylinder" mass="0"/>
+              <body name="shoulder_link" childclass="ur5_arm" pos="0 0 0.089159">
+                <inertial pos="0 -0.00193 -0.02561" mass="3.7" diaginertia="0.0149724 0.0149724 0.0104063"/>
+                <joint name="shoulder_pan_joint" range="-6.28319 6.28319"/>
+                <geom name="shoulder_housing_vis" class="visual" quat="0 0 0 1" type="mesh" material="ur5_graphite" mesh="ur5_shoulder_graphite"/>
+                <geom name="shoulder_cap_vis" class="visual" pos="-7.73037e-19 -2.86229e-17 -2.35922e-16" quat="0 0 0 1" type="mesh" material="ur5_blue_cap" mesh="ur5_shoulder_blue"/>
+                <geom name="shoulder_seal_vis" class="visual" pos="1.12497e-22 -8.99973e-22 3.46945e-16" quat="0 0 0 1" type="mesh" material="ur5_seal_black" mesh="ur5_shoulder_black"/>
+                <geom name="shoulder_col" class="collision" size="0.06 0.067" type="cylinder" mass="0"/>
+                <body name="upper_arm_link" quat="0.707107 0.707107 0 0">
+                  <inertial pos="-0.2125 0 0.11336" mass="8.393" diaginertia="0.0151074 0.133886 0.133886"/>
+                  <joint name="shoulder_lift_joint" range="-6.28319 6.28319"/>
+                  <geom name="upper_arm_tube_vis" class="visual" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_silver" mesh="ur5_upperarm_silver"/>
+                  <geom name="upper_arm_housing_vis" class="visual" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_graphite" mesh="ur5_upperarm_graphite"/>
+                  <geom name="upper_arm_caps_vis" class="visual" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_blue_cap" mesh="ur5_upperarm_blue"/>
+                  <geom name="upper_arm_seals_vis" class="visual" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_seal_black" mesh="ur5_upperarm_black"/>
+                  <geom name="upper_arm_col" class="collision" size="0.058 0.2125" pos="-0.2125 0 0.13585" quat="0.707107 0 0.707107 0" type="capsule" mass="0"/>
+                  <body name="forearm_link" pos="-0.425 0 0">
+                    <inertial pos="-0.24225 0 0.0265" mass="2.33" diaginertia="0.004095 0.0312168 0.0312168"/>
+                    <joint name="elbow_joint" range="-3.14159 3.14159"/>
+                    <geom name="forearm_tube_vis" class="visual" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_silver" mesh="ur5_forearm_silver"/>
+                    <geom name="forearm_housing_vis" class="visual" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_graphite" mesh="ur5_forearm_graphite"/>
+                    <geom name="forearm_cap_vis" class="visual" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" type="mesh" material="ur5_blue_cap" mesh="ur5_forearm_blue"/>
+                    <geom name="forearm_elbow_col" class="collision" size="0.057 0.052" pos="0 0 0.0165" type="cylinder" mass="0"/>
+                    <geom name="forearm_tube_col" class="collision" size="0.045 0.176125" pos="-0.216125 0 0.0165" quat="0.707107 0 0.707107 0" type="capsule" mass="0"/>
+                    <body name="wrist_1_link" childclass="ur5_wrist" pos="-0.39225 0 0.10915">
+                      <inertial pos="0 -0.01634 -0.0018" mass="1.219" diaginertia="0.00201389 0.00201389 0.0021942"/>
+                      <joint name="wrist_1_joint" range="-6.28319 6.28319"/>
+                      <geom name="wrist_1_housing_vis" class="visual" pos="0 0 -0.093" quat="0.707107 0.707107 0 0" type="mesh" material="ur5_graphite" mesh="ur5_wrist1_graphite"/>
+                      <geom name="wrist_1_cap_vis" class="visual" pos="0 0 -0.093" quat="0.707107 0.707107 0 0" type="mesh" material="ur5_blue_cap" mesh="ur5_wrist1_blue"/>
+                      <geom name="wrist_1_seal_vis" class="visual" pos="0 0 -0.093" quat="0.707107 0.707107 0 0" type="mesh" material="ur5_seal_black" mesh="ur5_wrist1_black"/>
+                      <geom name="wrist_1_col" class="collision" size="0.039 0.048" pos="0 0.005 0" quat="0.707107 0.707107 0 0" type="cylinder" mass="0"/>
+                      <body name="wrist_2_link" pos="0 -0.09465 0" quat="0.707107 0.707107 0 0">
+                        <inertial pos="0 0.01634 -0.0018" mass="1.219" diaginertia="0.00183104 0.00183104 0.0021942"/>
+                        <joint name="wrist_2_joint" range="-6.28319 6.28319"/>
+                        <geom name="wrist_2_housing_vis" class="visual" pos="0 0 -0.095" quat="1 0 0 0" type="mesh" material="ur5_graphite" mesh="ur5_wrist2_graphite"/>
+                        <geom name="wrist_2_cap_vis" class="visual" pos="0 0 -0.095" quat="1 0 0 0" type="mesh" material="ur5_blue_cap" mesh="ur5_wrist2_blue"/>
+                        <geom name="wrist_2_seal_vis" class="visual" pos="0 0 -0.095" quat="1 0 0 0" type="mesh" material="ur5_seal_black" mesh="ur5_wrist2_black"/>
+                        <geom name="wrist_2_col" class="collision" size="0.039 0.05" pos="0 -0.005 0" quat="0.707107 0.707107 0 0" type="cylinder" mass="0"/>
+                        <camera name="legacy_wrist_camera" quat="0.837872 0.544121 -0.0237568 -0.0365823" pos="0.042 0.06 0.065" fovy="60"/>
+                        <body name="wrist_rgbd_mount" pos="0 0.038 0">
+                          <inertial pos="0 0.006 0.065" mass="0.145" diaginertia="0.00014 0.00018 0.00012"/>
+                          <geom name="rgbd_collar_vis" class="visual" size="0.0435 0.0085" quat="0.707107 0.707107 0 0" type="cylinder" material="bracket_white"/>
+                          <geom name="rgbd_clamp_ears_vis" class="visual" size="0.048 0.0085 0.009" pos="0 0 0.038" type="box" material="bracket_white"/>
+                          <geom name="rgbd_top_plate_vis" class="visual" size="0.052 0.004 0.04" pos="0 -0.005 0.076" type="box" material="bracket_white"/>
+                          <geom name="rgbd_housing_vis" class="visual" size="0.045 0.0125 0.0125" pos="0 0.011 0.088" type="box" material="d435_silver"/>
+                          <geom name="rgbd_bezel_vis" class="visual" size="0.042 0.001 0.0105" pos="0 0.0235 0.088" type="box" material="d435_glass"/>
+                          <geom name="rgbd_lens_ir_l" class="visual" size="0.0035 0.0008" pos="-0.025 0.0245 0.088" quat="0.707107 0.707107 0 0" type="cylinder" material="led_blue"/>
+                          <geom name="rgbd_lens_ir_r" class="visual" size="0.0035 0.0008" pos="0.025 0.0245 0.088" quat="0.707107 0.707107 0 0" type="cylinder" material="led_blue"/>
+                          <geom name="rgbd_lens_rgb" class="visual" size="0.004 0.0008" pos="0.035 0.0245 0.088" quat="0.707107 0.707107 0 0" type="cylinder" material="seer_dark_trim"/>
+                          <geom name="rgbd_plate_col" class="collision" size="0.052 0.004 0.04" pos="0 -0.005 0.076" type="box" rgba="0.25 0.55 0.9 0.45" mass="0"/>
+                          <geom name="rgbd_housing_col" class="collision" size="0.045 0.0125 0.0125" pos="0 0.011 0.088" type="box" rgba="0.25 0.55 0.9 0.45" mass="0"/>
+                          <camera name="realsense_d435i" quat="0.608761 0.793353 0 0" resolution="640 480" output="rgb depth" pos="0 0.025 0.088" fovy="58"/>
+                          <camera name="d435_ir_left" quat="0.608761 0.793353 0 0" resolution="640 480" output="depth" pos="-0.025 0.025 0.088" fovy="58"/>
+                          <camera name="d435_ir_right" quat="0.608761 0.793353 0 0" resolution="640 480" output="depth" pos="0.025 0.025 0.088" fovy="58"/>
+                        </body>
+                        <body name="wrist_3_link" pos="0 0.0823 0" quat="0.707107 -0.707107 0 0">
+                          <inertial pos="0 0 -0.001159" mass="0.1879" diaginertia="8.06248e-05 8.06248e-05 0.000132117"/>
+                          <joint name="wrist_3_joint" range="-6.28319 6.28319"/>
+                          <geom name="wrist_3_collar_vis" class="visual" pos="0 0 -0.0818" quat="0.707107 0.707107 0 0" type="mesh" material="ur5_silver" mesh="ur5_wrist3_silver"/>
+                          <geom name="wrist_3_seal_vis" class="visual" pos="0 0 -0.0818" quat="0.707107 0.707107 0 0" type="mesh" material="ur5_seal_black" mesh="ur5_wrist3_black"/>
+                          <geom name="wrist_3_col" class="collision" size="0.0375 0.017" pos="0 0 -0.017" type="cylinder" mass="0"/>
+                          <site name="flange" size="0.012" quat="0.5 -0.5 -0.5 -0.5" group="4" rgba="0.95 0.25 0.25 0.4"/>
+                          <body name="robotiq_mount">
+                            <inertial pos="0 0 0.022" mass="0.3" diaginertia="0.00016 0.00016 0.00021"/>
+                            <geom name="robotiq_coupling_vis" class="visual" size="0.0375 0.022" pos="0 0 0.022" type="cylinder" material="coupling_black"/>
+                            <geom name="robotiq_coupling_led" class="visual" size="0.006 0.0012 0.0035" pos="0 -0.0372 0.01408" type="box" material="led_blue"/>
+                            <geom name="robotiq_coupling_col" class="collision" size="0.0375 0.022" pos="0 0 0.022" type="cylinder" rgba="0.95 0.55 0.15 0.45" mass="0"/>
+                            <body name="base_mount" childclass="2f85" pos="0 0 0.051">
+                              <inertial pos="0 0 0" mass="0.12" diaginertia="5e-05 5e-05 8e-05"/>
+                              <geom name="g2f85_base_mount_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_base_mount_vis_mesh"/>
+                              <geom name="g2f85_base_mount_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_base_mount_col_mesh"/>
+                              <body name="base" pos="0 0 0.0038" quat="0.707107 0 0 -0.707107">
+                                <inertial pos="0 -2.70394e-05 0.0354675" quat="0.999999 -0.00152849 0 0" mass="0.777441" diaginertia="0.000260285 0.000225381 0.000152708"/>
+                                <geom name="g2f85_base_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_base_vis_mesh"/>
+                                <geom name="g2f85_base_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_base_col_mesh"/>
+                                <site name="pinch" pos="0 0 0.139" group="4" rgba="0.95 0.25 0.25 0.35"/>
+                                <site name="tcp" pos="0 0 0.139" group="4" rgba="0.95 0.25 0.25 0.35"/>
+                                <body name="right_driver" pos="0 0.0306011 0.054904">
+                                  <inertial pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" mass="0.00899563" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07"/>
+                                  <joint name="right_driver_joint" class="driver"/>
+                                  <geom name="r_driver_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_gray" mesh="g2f85_driver_vis_mesh"/>
+                                  <geom name="r_driver_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_driver_col_mesh"/>
+                                  <body name="right_coupler" pos="0 0.0315 -0.0041">
+                                    <inertial pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" mass="0.0140974" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07"/>
+                                    <joint name="right_coupler_joint" class="coupler"/>
+                                    <geom name="r_coupler_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_coupler_vis_mesh"/>
+                                    <geom name="r_coupler_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_coupler_col_mesh"/>
+                                  </body>
+                                </body>
+                                <body name="right_spring_link" pos="0 0.0132 0.0609">
+                                  <inertial pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" mass="0.0221642" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06"/>
+                                  <joint name="right_spring_link_joint" class="spring_link"/>
+                                  <geom name="r_spring_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_spring_link_vis_mesh"/>
+                                  <geom name="r_spring_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_spring_link_col_mesh"/>
+                                  <body name="right_follower" pos="0 0.055 0.0375">
+                                    <inertial pos="0 -0.011046 0.0124786" quat="0.986437 0.164143 0 0" mass="0.0125222" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07"/>
+                                    <joint name="right_follower_joint" class="follower"/>
+                                    <geom name="r_follower_vis" class="2f85_visual" material="g2f85_black" mesh="g2f85_follower_vis_mesh"/>
+                                    <geom name="r_follower_col" class="2f85_collision" mesh="g2f85_follower_col_mesh"/>
+                                    <body name="right_pad" pos="0 -0.0189 0.01352">
+                                      <inertial pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" mass="0.0035" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07"/>
+                                      <geom name="right_pad1" class="pad_box1" pos="0 -0.0026 0.028125"/>
+                                      <geom name="right_pad2" class="pad_box2" pos="0 -0.0026 0.009375"/>
+                                      <geom name="r_pad_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_metal" mesh="g2f85_pad"/>
+                                      <body name="right_silicone_pad">
+                                        <inertial pos="0 -0.0058 0.0185" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                        <geom name="r_silicone_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_silicone_pad"/>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                                <body name="left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
+                                  <inertial pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" mass="0.00899563" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07"/>
+                                  <joint name="left_driver_joint" class="driver"/>
+                                  <geom name="l_driver_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_gray" mesh="g2f85_driver_vis_mesh"/>
+                                  <geom name="l_driver_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_driver_col_mesh"/>
+                                  <body name="left_coupler" pos="0 0.0315 -0.0041">
+                                    <inertial pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" mass="0.0140974" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07"/>
+                                    <joint name="left_coupler_joint" class="coupler"/>
+                                    <geom name="l_coupler_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_coupler_vis_mesh"/>
+                                    <geom name="l_coupler_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_coupler_col_mesh"/>
+                                  </body>
+                                </body>
+                                <body name="left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
+                                  <inertial pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" mass="0.0221642" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06"/>
+                                  <joint name="left_spring_link_joint" class="spring_link"/>
+                                  <geom name="l_spring_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_spring_link_vis_mesh"/>
+                                  <geom name="l_spring_col" class="2f85_collision" quat="1 0 0 0" mesh="g2f85_spring_link_col_mesh"/>
+                                  <body name="left_follower" pos="0 0.055 0.0375">
+                                    <inertial pos="0 -0.011046 0.0124786" quat="0.986437 0.164143 0 0" mass="0.0125222" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07"/>
+                                    <joint name="left_follower_joint" class="follower"/>
+                                    <geom name="l_follower_vis" class="2f85_visual" material="g2f85_black" mesh="g2f85_follower_vis_mesh"/>
+                                    <geom name="l_follower_col" class="2f85_collision" mesh="g2f85_follower_col_mesh"/>
+                                    <body name="left_pad" pos="0 -0.0189 0.01352">
+                                      <inertial pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" mass="0.0035" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07"/>
+                                      <geom name="left_pad1" class="pad_box1" pos="0 -0.0026 0.028125"/>
+                                      <geom name="left_pad2" class="pad_box2" pos="0 -0.0026 0.009375"/>
+                                      <geom name="l_pad_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_metal" mesh="g2f85_pad"/>
+                                      <body name="left_silicone_pad">
+                                        <inertial pos="0 -0.0058 0.0185" mass="0.001" diaginertia="1e-07 1e-07 1e-07"/>
+                                        <geom name="l_silicone_vis" class="2f85_visual" quat="1 0 0 0" material="g2f85_black" mesh="g2f85_silicone_pad"/>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude name="cab_base_ex" body1="equipment_cabinet" body2="base_link_inertia"/>
+    <exclude name="cab_shoulder_ex" body1="equipment_cabinet" body2="shoulder_link"/>
+    <exclude name="base_shoulder_ex" body1="base_link_inertia" body2="shoulder_link"/>
+    <exclude name="shoulder_upper_ex" body1="shoulder_link" body2="upper_arm_link"/>
+    <exclude name="upper_forearm_ex" body1="upper_arm_link" body2="forearm_link"/>
+    <exclude name="forearm_w1_ex" body1="forearm_link" body2="wrist_1_link"/>
+    <exclude name="w1_w2_ex" body1="wrist_1_link" body2="wrist_2_link"/>
+    <exclude name="w2_cam_ex" body1="wrist_2_link" body2="wrist_rgbd_mount"/>
+    <exclude name="w3_cam_ex" body1="wrist_rgbd_mount" body2="wrist_3_link"/>
+    <exclude name="coup_cam_ex" body1="wrist_rgbd_mount" body2="robotiq_mount"/>
+    <exclude name="w2_w3_ex" body1="wrist_2_link" body2="wrist_3_link"/>
+    <exclude name="w3_mount_ex" body1="wrist_3_link" body2="robotiq_mount"/>
+    <exclude name="mount_bm_ex" body1="robotiq_mount" body2="base_mount"/>
+    <exclude name="bm_base_ex" body1="base_mount" body2="base"/>
+    <exclude name="base_ld_ex" body1="base" body2="left_driver"/>
+    <exclude name="base_rd_ex" body1="base" body2="right_driver"/>
+    <exclude name="base_ls_ex" body1="base" body2="left_spring_link"/>
+    <exclude name="base_rs_ex" body1="base" body2="right_spring_link"/>
+    <exclude name="rc_rf_ex" body1="right_coupler" body2="right_follower"/>
+    <exclude name="lc_lf_ex" body1="left_coupler" body2="left_follower"/>
+  </contact>
+
+  <tendon>
+    <fixed name="split" springlength="0">
+      <joint joint="right_driver_joint" coef="0.5"/>
+      <joint joint="left_driver_joint" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <connect name="right_4bar" body1="right_follower" body2="right_coupler" anchor="0 0 0" solref="0.005" solimp="0.95 0.99"/>
+    <connect name="left_4bar" body1="left_follower" body2="left_coupler" anchor="0 0 0" solref="0.005" solimp="0.95 0.99"/>
+    <joint name="finger_sync" joint1="right_driver_joint" joint2="left_driver_joint" solref="0.005" solimp="0.95 0.99"/>
+  </equality>
+
+  <actuator>
+    <general name="left_wheel_motor" joint="left_wheel_joint" ctrlrange="-35 35"/>
+    <general name="right_wheel_motor" joint="right_wheel_joint" ctrlrange="-35 35"/>
+    <general name="shoulder_pan_servo" joint="shoulder_pan_joint" ctrlrange="-6.28319 6.28319" forcelimited="true" forcerange="-150 150" input="pos" biastype="affine" gainprm="2000" biasprm="0 -2000 -100"/>
+    <general name="shoulder_lift_servo" joint="shoulder_lift_joint" ctrlrange="-6.28319 6.28319" forcelimited="true" forcerange="-150 150" input="pos" biastype="affine" gainprm="2000" biasprm="0 -2000 -100"/>
+    <general name="elbow_servo" joint="elbow_joint" ctrlrange="-3.14159 3.14159" forcelimited="true" forcerange="-150 150" input="pos" biastype="affine" gainprm="2000" biasprm="0 -2000 -100"/>
+    <general name="wrist_1_servo" joint="wrist_1_joint" ctrlrange="-6.28319 6.28319" forcelimited="true" forcerange="-28 28" input="pos" biastype="affine" gainprm="500" biasprm="0 -500 -28"/>
+    <general name="wrist_2_servo" joint="wrist_2_joint" ctrlrange="-6.28319 6.28319" forcelimited="true" forcerange="-28 28" input="pos" biastype="affine" gainprm="500" biasprm="0 -500 -28"/>
+    <general name="wrist_3_servo" joint="wrist_3_joint" ctrlrange="-6.28319 6.28319" forcelimited="true" forcerange="-28 28" input="pos" biastype="affine" gainprm="350" biasprm="0 -350 -20"/>
+    <general name="fingers_actuator" class="2f85" tendon="split" ctrlrange="0 255" forcerange="-5 5" gainprm="0.313725" biasprm="0 -100 -10"/>
+  </actuator>
+
+  <sensor>
+    <framepos objtype="site" objname="target_frame" name="target_world_position"/>
+    <framepos objtype="site" objname="tcp" name="tcp_world_position"/>
+    <framequat objtype="site" objname="tcp" name="tcp_world_orientation"/>
+    <jointvel joint="left_wheel_joint" name="left_wheel_speed"/>
+    <jointvel joint="right_wheel_joint" name="right_wheel_speed"/>
+  </sensor>
+</mujoco>

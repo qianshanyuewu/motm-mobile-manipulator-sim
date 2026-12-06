@@ -1,0 +1,14 @@
+# macOS & MuJoCo logs
+.DS_Store
+MUJOCO_LOG.TXT
+
+# Python environments & caches
+.venv/
+sim/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Excluded directories per user preference
+docs/
+sim/outputs/

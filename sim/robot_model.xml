@@ -1,0 +1,484 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Pure self-contained robot asset: SEER AMB-150 + Rounded Cabinet + CB3 UR5 + Wrist_2 D435 + Robotiq 2F-85.
+     No floor, lights, walls, or task objects here; compose with scenes/*.xml via scene_builder.py. -->
+<mujoco model="seer_amb150_ur5_2f85_robot">
+  <compiler angle="radian" autolimits="true" meshdir="assets/meshes" texturedir="assets/textures" />
+
+  <default>
+    <joint damping="1.2" armature="0.03" frictionloss="0.05" />
+    <geom condim="3" friction="0.9 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    <motor ctrllimited="true" ctrlrange="-80 80" />
+
+    <default class="visual">
+      <geom group="2" contype="0" conaffinity="0" density="0" mass="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" mass="0" rgba="0.20 0.75 0.35 0.45" />
+    </default>
+
+    <default class="ur5_arm">
+      <joint damping="2.0" armature="0.05" frictionloss="0.1" />
+    </default>
+    <default class="ur5_wrist">
+      <joint damping="0.5" armature="0.01" frictionloss="0.02" />
+    </default>
+
+    <default class="2f85">
+      <mesh scale="0.001 0.001 0.001" />
+      <general biastype="affine" />
+      <joint axis="1 0 0" />
+      <default class="driver">
+        <joint range="0 0.8" armature="0.005" damping="0.1" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="follower">
+        <joint range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="spring_link">
+        <joint range="-0.29670597283 0.8" armature="0.001" stiffness="0.05" springref="2.62" damping="0.00125" />
+      </default>
+      <default class="coupler">
+        <joint range="-1.57 0" armature="0.001" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="2f85_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mass="0" />
+      </default>
+      <default class="2f85_collision">
+        <geom type="mesh" group="3" contype="1" conaffinity="1" density="0" mass="0" rgba="0.95 0.55 0.15 0.45" />
+        <default class="pad_box1">
+          <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375"
+                condim="4" friction="1.8 0.04 0.003" solimp="0.95 0.99 0.001" solref="0.004 1"
+                priority="1" rgba="0.90 0.80 0.15 0.55" />
+        </default>
+        <default class="pad_box2">
+          <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375"
+                condim="4" friction="1.8 0.04 0.003" solimp="0.95 0.99 0.001" solref="0.004 1"
+                priority="1" rgba="0.85 0.72 0.12 0.55" />
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="calib_checker" type="2d" builtin="checker" rgb1="0.08 0.08 0.09" rgb2="0.96 0.96 0.96" width="256" height="256" />
+    <material name="calib_board_mat" texture="calib_checker" texrepeat="5 4" shininess="0.1" />
+
+    <!-- SEER AMB-150 & rounded white cabinet materials -->
+    <material name="seer_white" rgba="0.93 0.94 0.95 1" shininess="0.35" specular="0.25" />
+    <material name="seer_dark_trim" rgba="0.16 0.18 0.20 1" shininess="0.2" />
+    <material name="seer_blue" rgba="0.08 0.40 0.78 1" shininess="0.3" />
+    <material name="seer_red_led" rgba="0.98 0.25 0.14 1" emission="0.65" />
+    <material name="stainless_top" rgba="0.72 0.74 0.76 1" shininess="0.6" specular="0.5" />
+    <material name="wheel_rubber" rgba="0.11 0.11 0.12 1" shininess="0.1" />
+
+    <!-- UR5 CB3 authentic 4-part CAD materials -->
+    <material name="ur5_graphite" rgba="0.28 0.30 0.33 1" shininess="0.38" specular="0.28" />
+    <material name="ur5_silver" rgba="0.82 0.84 0.87 1" shininess="0.68" specular="0.55" />
+    <material name="ur5_blue_cap" rgba="0.44 0.74 0.87 1" shininess="0.48" specular="0.35" />
+    <material name="ur5_seal_black" rgba="0.09 0.09 0.10 1" shininess="0.12" specular="0.08" />
+
+    <!-- Wrist camera mount, D435, coupling, and Robotiq 2F-85 materials -->
+    <material name="bracket_white" rgba="0.95 0.95 0.96 1" shininess="0.2" />
+    <material name="d435_silver" rgba="0.76 0.78 0.81 1" shininess="0.55" specular="0.45" />
+    <material name="d435_glass" rgba="0.09 0.10 0.12 1" shininess="0.8" specular="0.7" />
+    <material name="coupling_black" rgba="0.13 0.14 0.16 1" shininess="0.4" />
+    <material name="led_blue" rgba="0.12 0.58 0.98 1" emission="0.7" />
+    <material name="g2f85_metal" rgba="0.58 0.58 0.60 1" shininess="0.5" />
+    <material name="g2f85_gray" rgba="0.46 0.46 0.48 1" shininess="0.3" />
+    <material name="g2f85_black" rgba="0.15 0.15 0.16 1" shininess="0.25" />
+
+    <!-- Authentic Universal Robots CB3 multi-material visual CAD meshes (with smooth normals) -->
+    <mesh name="ur5_base_silver" file="ur5_visual/base_silver.obj" inertia="shell" />
+    <mesh name="ur5_base_black" file="ur5_visual/base_black.obj" inertia="shell" />
+    <mesh name="ur5_shoulder_graphite" file="ur5_visual/shoulder_graphite.obj" inertia="shell" />
+    <mesh name="ur5_shoulder_blue" file="ur5_visual/shoulder_blue.obj" inertia="shell" />
+    <mesh name="ur5_shoulder_black" file="ur5_visual/shoulder_black.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_silver" file="ur5_visual/upperarm_silver.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_graphite" file="ur5_visual/upperarm_graphite.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_blue" file="ur5_visual/upperarm_blue.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_black" file="ur5_visual/upperarm_black.obj" inertia="shell" />
+    <mesh name="ur5_forearm_silver" file="ur5_visual/forearm_silver.obj" inertia="shell" />
+    <mesh name="ur5_forearm_graphite" file="ur5_visual/forearm_graphite.obj" inertia="shell" />
+    <mesh name="ur5_forearm_blue" file="ur5_visual/forearm_blue.obj" inertia="shell" />
+    <mesh name="ur5_wrist1_graphite" file="ur5_visual/wrist1_graphite.obj" inertia="shell" />
+    <mesh name="ur5_wrist1_blue" file="ur5_visual/wrist1_blue.obj" inertia="shell" />
+    <mesh name="ur5_wrist1_black" file="ur5_visual/wrist1_black.obj" inertia="shell" />
+    <mesh name="ur5_wrist2_graphite" file="ur5_visual/wrist2_graphite.obj" inertia="shell" />
+    <mesh name="ur5_wrist2_blue" file="ur5_visual/wrist2_blue.obj" inertia="shell" />
+    <mesh name="ur5_wrist2_black" file="ur5_visual/wrist2_black.obj" inertia="shell" />
+    <mesh name="ur5_wrist3_silver" file="ur5_visual/wrist3_silver.obj" inertia="shell" />
+    <mesh name="ur5_wrist3_black" file="ur5_visual/wrist3_black.obj" inertia="shell" />
+
+    <!-- Robotiq 2F-85: high-poly visual meshes separated from 64-vertex hull-capped collision meshes -->
+    <mesh class="2f85" file="2f85/base_mount.stl" name="g2f85_base_mount_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/base.stl" name="g2f85_base_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/driver.stl" name="g2f85_driver_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/coupler.stl" name="g2f85_coupler_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/follower.stl" name="g2f85_follower_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/pad.stl" name="g2f85_pad" inertia="shell" />
+    <mesh class="2f85" file="2f85/silicone_pad.stl" name="g2f85_silicone_pad" inertia="shell" />
+    <mesh class="2f85" file="2f85/spring_link.stl" name="g2f85_spring_link_vis_mesh" inertia="shell" />
+
+    <mesh class="2f85" file="2f85/base_mount.stl" name="g2f85_base_mount_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/base.stl" name="g2f85_base_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/driver.stl" name="g2f85_driver_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/coupler.stl" name="g2f85_coupler_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/follower.stl" name="g2f85_follower_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/spring_link.stl" name="g2f85_spring_link_col_mesh" maxhullvert="64" />
+  </asset>
+
+  <worldbody>
+    <body name="mobile_base" pos="0 0 0.09">
+      <freejoint name="base_pose" />
+      <inertial pos="-0.02 0 0.02" mass="63.0" diaginertia="1.8087 3.5208 5.0052" />
+
+      <!-- AMB-150 visual body: 800 x 560 x 176 mm rounded stadium shell -->
+      <geom name="amb_shell_long_vis" class="visual" type="box" pos="0 0 0.023" size="0.40 0.14 0.088" material="seer_white" />
+      <geom name="amb_shell_cross_vis" class="visual" type="box" pos="0 0 0.023" size="0.26 0.28 0.088" material="seer_white" />
+      <geom name="amb_corner_fl_vis" class="visual" type="cylinder" pos="0.26 0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="amb_corner_fr_vis" class="visual" type="cylinder" pos="0.26 -0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="amb_corner_rl_vis" class="visual" type="cylinder" pos="-0.26 0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="amb_corner_rr_vis" class="visual" type="cylinder" pos="-0.26 -0.14 0.023" size="0.14 0.088" material="seer_white" />
+
+      <!-- Front red LED strip, lower air vents, and SEER side badges -->
+      <geom name="amb_front_led" class="visual" type="box" pos="0.401 0 0.048" size="0.003 0.145 0.005" material="seer_red_led" />
+      <geom name="amb_front_led_l" class="visual" type="box" pos="0.382 0.185 0.048" euler="0 0 -0.46" size="0.003 0.050 0.005" material="seer_red_led" />
+      <geom name="amb_front_led_r" class="visual" type="box" pos="0.382 -0.185 0.048" euler="0 0 0.46" size="0.003 0.050 0.005" material="seer_red_led" />
+      <geom name="amb_vent_1" class="visual" type="box" pos="0.401 0 -0.020" size="0.002 0.065 0.004" material="seer_dark_trim" />
+      <geom name="amb_vent_2" class="visual" type="box" pos="0.401 0 -0.036" size="0.002 0.065 0.004" material="seer_dark_trim" />
+      <geom name="amb_vent_3" class="visual" type="box" pos="0.401 0 -0.052" size="0.002 0.065 0.004" material="seer_dark_trim" />
+      <geom name="seer_badge_left" class="visual" type="box" pos="0 0.281 0.005" size="0.085 0.002 0.016" material="seer_blue" />
+      <geom name="seer_badge_right" class="visual" type="box" pos="0 -0.281 0.005" size="0.085 0.002 0.016" material="seer_blue" />
+
+      <!-- AMB-150 collision envelope -->
+      <geom name="chassis_long_col" class="collision" type="box" pos="0 0 0.023" size="0.399 0.139 0.087" />
+      <geom name="chassis_cross_col" class="collision" type="box" pos="0 0 0.023" size="0.259 0.279 0.087" />
+      <geom name="chassis_corner_fl_col" class="collision" type="cylinder" pos="0.26 0.14 0.023" size="0.139 0.087" />
+      <geom name="chassis_corner_fr_col" class="collision" type="cylinder" pos="0.26 -0.14 0.023" size="0.139 0.087" />
+      <geom name="chassis_corner_rl_col" class="collision" type="cylinder" pos="-0.26 0.14 0.023" size="0.139 0.087" />
+      <geom name="chassis_corner_rr_col" class="collision" type="cylinder" pos="-0.26 -0.14 0.023" size="0.139 0.087" />
+
+      <!-- Differential drive wheels -->
+      <body name="left_wheel" pos="0 0.2305 0">
+        <joint name="left_wheel_joint" type="hinge" axis="0 1 0" damping="0.25" armature="0.02" frictionloss="0.02" />
+        <geom name="left_tire_vis" class="visual" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0" material="wheel_rubber" />
+        <geom name="left_tire" class="collision" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0"
+              mass="1.5" condim="4" friction="1.4 0.01 0.001" rgba="0.20 0.75 0.35 0.50" />
+      </body>
+      <body name="right_wheel" pos="0 -0.2305 0">
+        <joint name="right_wheel_joint" type="hinge" axis="0 1 0" damping="0.25" armature="0.02" frictionloss="0.02" />
+        <geom name="right_tire_vis" class="visual" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0" material="wheel_rubber" />
+        <geom name="right_tire" class="collision" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0"
+              mass="1.5" condim="4" friction="1.4 0.01 0.001" rgba="0.20 0.75 0.35 0.50" />
+      </body>
+
+      <!-- Passive support casters: condim=1 + priority=1 -->
+      <geom name="caster_fl" class="collision" type="sphere" pos="0.28 0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="caster_fr" class="collision" type="sphere" pos="0.28 -0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="caster_rl" class="collision" type="sphere" pos="-0.28 0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="caster_rr" class="collision" type="sphere" pos="-0.28 -0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+
+      <site name="base_frame" pos="0 0 0" group="4" size="0.02" rgba="0.95 0.25 0.25 0.40" />
+
+      <!-- Dual diagonal 2D LiDAR scanners -->
+      <geom name="front_lidar_housing" class="visual" type="cylinder" pos="0.2913 0.1929 0.132" size="0.036 0.024" material="seer_dark_trim" />
+      <geom name="front_lidar_cap" class="visual" type="cylinder" pos="0.2913 0.1929 0.158" size="0.037 0.004" material="seer_white" />
+      <site name="front_lidar_mount" pos="0.2913 0.1929 0.138" group="4" size="0.015" rgba="0.15 0.80 0.85 0.35" />
+      <geom name="rear_lidar_housing" class="visual" type="cylinder" pos="-0.288 -0.1925 0.132" size="0.036 0.024" material="seer_dark_trim" />
+      <geom name="rear_lidar_cap" class="visual" type="cylinder" pos="-0.288 -0.1925 0.158" size="0.037 0.004" material="seer_white" />
+      <site name="rear_lidar_mount" pos="-0.288 -0.1925 0.138" group="4" size="0.015" rgba="0.15 0.80 0.85 0.35" />
+
+      <!-- Rounded-stadium white upper equipment cabinet (height driven by robot_params.yaml) -->
+      <body name="equipment_cabinet" pos="0 0 0.111">
+        <inertial pos="-0.02 0 0.265" mass="22.0" diaginertia="0.82 0.96 0.88" />
+        <geom name="cabinet_plinth_vis" class="visual" type="box" pos="0 0 0.018" size="0.33 0.23 0.018" material="seer_dark_trim" />
+        <geom name="cabinet_long_vis" class="visual" type="box" pos="0 0 0.2825" size="0.375 0.125 0.2465" material="seer_white" />
+        <geom name="cabinet_cross_vis" class="visual" type="box" pos="0 0 0.2825" size="0.240 0.260 0.2465" material="seer_white" />
+        <geom name="cabinet_c_fl_vis" class="visual" type="cylinder" pos="0.240 0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="cabinet_c_fr_vis" class="visual" type="cylinder" pos="0.240 -0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="cabinet_c_rl_vis" class="visual" type="cylinder" pos="-0.240 0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="cabinet_c_rr_vis" class="visual" type="cylinder" pos="-0.240 -0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+
+        <!-- Left & right side access doors -->
+        <geom name="door_seam_r" class="visual" type="box" pos="0 -0.261 0.275" size="0.205 0.0015 0.215" material="stainless_top" />
+        <geom name="door_panel_r" class="visual" type="box" pos="0 -0.262 0.275" size="0.200 0.0015 0.210" material="seer_white" />
+        <geom name="door_hinge_r1" class="visual" type="box" pos="0.202 -0.264 0.415" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="door_hinge_r2" class="visual" type="box" pos="0.202 -0.264 0.135" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="door_latch_r" class="visual" type="box" pos="-0.175 -0.266 0.275" size="0.010 0.006 0.028" material="stainless_top" />
+
+        <geom name="door_seam_l" class="visual" type="box" pos="0 0.261 0.275" size="0.205 0.0015 0.215" material="stainless_top" />
+        <geom name="door_panel_l" class="visual" type="box" pos="0 0.262 0.275" size="0.200 0.0015 0.210" material="seer_white" />
+        <geom name="door_hinge_l1" class="visual" type="box" pos="0.202 0.264 0.415" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="door_hinge_l2" class="visual" type="box" pos="0.202 0.264 0.135" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="door_latch_l" class="visual" type="box" pos="-0.175 0.266 0.275" size="0.010 0.006 0.028" material="stainless_top" />
+
+        <!-- Brushed stainless-steel top deck + calibration checkerboard -->
+        <geom name="top_plate_long_vis" class="visual" type="box" pos="0 0 0.534" size="0.380 0.128 0.00500" material="stainless_top" />
+        <geom name="top_plate_cross_vis" class="visual" type="box" pos="0 0 0.53396" size="0.242 0.266 0.00496" material="stainless_top" />
+        <geom name="top_plate_c_fl_vis" class="visual" type="cylinder" pos="0.242 0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="top_plate_c_fr_vis" class="visual" type="cylinder" pos="0.242 -0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="top_plate_c_rl_vis" class="visual" type="cylinder" pos="-0.242 0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="top_plate_c_rr_vis" class="visual" type="cylinder" pos="-0.242 -0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="calib_paper_margin" class="visual" type="box" pos="0.155 0 0.5395" size="0.135 0.165 0.0005" material="bracket_white" />
+        <geom name="calib_checkerboard" class="visual" type="box" pos="0.155 0 0.5402" size="0.095 0.120 0.0004" material="calib_board_mat" />
+
+        <!-- Cabinet collision primitives -->
+        <geom name="cabinet_long_col" class="collision" type="box" pos="0 0 0.2685" size="0.379 0.127 0.2685" />
+        <geom name="cabinet_cross_col" class="collision" type="box" pos="0 0 0.2685" size="0.241 0.265 0.2685" />
+        <geom name="cabinet_c_fl_col" class="collision" type="cylinder" pos="0.241 0.127 0.2685" size="0.137 0.2685" />
+        <geom name="cabinet_c_fr_col" class="collision" type="cylinder" pos="0.241 -0.127 0.2685" size="0.137 0.2685" />
+        <geom name="cabinet_c_rl_col" class="collision" type="cylinder" pos="-0.241 0.127 0.2685" size="0.137 0.2685" />
+        <geom name="cabinet_c_rr_col" class="collision" type="cylinder" pos="-0.241 -0.127 0.2685" size="0.137 0.2685" />
+
+        <!-- UR5 arm mount (offset & yaw driven by robot_params.yaml) -->
+        <body name="arm_mount" pos="-0.15 0 0.539" quat="0.707106781 0 0 0.707106781">
+          <site name="arm_frame" quat="0.707106781 0 0 -0.707106781" group="4" size="0.02" rgba="0.20 0.85 0.35 0.40" />
+
+          <body name="base_link">
+            <body name="base_link_inertia" quat="0 0 0 1">
+              <inertial pos="0 0 0" mass="4.0" diaginertia="0.00443333156 0.00443333156 0.0072" />
+              <geom name="base_silver_vis" class="visual" type="mesh" mesh="ur5_base_silver" quat="0 0 0 1" material="ur5_silver" />
+              <geom name="base_seal_vis" class="visual" type="mesh" mesh="ur5_base_black" quat="0 0 0 1" material="ur5_seal_black" />
+              <geom name="base_col" class="collision" type="cylinder" pos="0 0 0.012" size="0.074 0.012" />
+
+              <body name="shoulder_link" pos="0 0 0.089159" childclass="ur5_arm">
+                <joint name="shoulder_pan_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" />
+                <inertial pos="0 -0.00193 -0.02561" mass="3.7" diaginertia="0.01497235833 0.01497235833 0.01040625" />
+                <geom name="shoulder_housing_vis" class="visual" type="mesh" mesh="ur5_shoulder_graphite" quat="0 0 0 1" material="ur5_graphite" />
+                <geom name="shoulder_cap_vis" class="visual" type="mesh" mesh="ur5_shoulder_blue" quat="0 0 0 1" material="ur5_blue_cap" />
+                <geom name="shoulder_seal_vis" class="visual" type="mesh" mesh="ur5_shoulder_black" quat="0 0 0 1" material="ur5_seal_black" />
+                <geom name="shoulder_col" class="collision" type="cylinder" pos="0 0 0" size="0.060 0.067" />
+
+                <body name="upper_arm_link" quat="0.707106781 0.707106781 0 0">
+                  <joint name="shoulder_lift_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" />
+                  <inertial pos="-0.2125 0 0.11336" mass="8.393" diaginertia="0.0151074 0.1338858354 0.1338858354" />
+                  <geom name="upper_arm_tube_vis" class="visual" type="mesh" mesh="ur5_upperarm_silver" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_silver" />
+                  <geom name="upper_arm_housing_vis" class="visual" type="mesh" mesh="ur5_upperarm_graphite" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_graphite" />
+                  <geom name="upper_arm_caps_vis" class="visual" type="mesh" mesh="ur5_upperarm_blue" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_blue_cap" />
+                  <geom name="upper_arm_seals_vis" class="visual" type="mesh" mesh="ur5_upperarm_black" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_seal_black" />
+                  <geom name="upper_arm_col" class="collision" type="capsule" fromto="0 0 0.13585 -0.425 0 0.13585" size="0.058" />
+
+                  <body name="forearm_link" pos="-0.425 0 0">
+                    <joint name="elbow_joint" type="hinge" axis="0 0 1" range="-3.141592654 3.141592654" />
+                    <inertial pos="-0.24225 0 0.0265" mass="2.33" diaginertia="0.004095 0.03121680352 0.03121680352" />
+                    <geom name="forearm_tube_vis" class="visual" type="mesh" mesh="ur5_forearm_silver" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_silver" />
+                    <geom name="forearm_housing_vis" class="visual" type="mesh" mesh="ur5_forearm_graphite" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_graphite" />
+                    <geom name="forearm_cap_vis" class="visual" type="mesh" mesh="ur5_forearm_blue" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_blue_cap" />
+                    <geom name="forearm_elbow_col" class="collision" type="cylinder" pos="0 0 0.0165" size="0.057 0.052" />
+                    <geom name="forearm_tube_col" class="collision" type="capsule" fromto="-0.04 0 0.0165 -0.39225 0 0.0165" size="0.045" />
+
+                    <body name="wrist_1_link" pos="-0.39225 0 0.10915" childclass="ur5_wrist">
+                      <joint name="wrist_1_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" />
+                      <inertial pos="0 -0.01634 -0.0018" mass="1.219" diaginertia="0.00201388958 0.00201388958 0.0021942" />
+                      <geom name="wrist_1_housing_vis" class="visual" type="mesh" mesh="ur5_wrist1_graphite" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_graphite" />
+                      <geom name="wrist_1_cap_vis" class="visual" type="mesh" mesh="ur5_wrist1_blue" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_blue_cap" />
+                      <geom name="wrist_1_seal_vis" class="visual" type="mesh" mesh="ur5_wrist1_black" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_seal_black" />
+                      <geom name="wrist_1_col" class="collision" type="cylinder" pos="0 0.005 0" euler="1.57079632679 0 0" size="0.039 0.048" />
+
+                      <body name="wrist_2_link" pos="0 -0.09465 0" quat="0.707106781 0.707106781 0 0">
+                        <joint name="wrist_2_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" />
+                        <inertial pos="0 0.01634 -0.0018" mass="1.219" diaginertia="0.00183103958 0.00183103958 0.0021942" />
+                        <geom name="wrist_2_housing_vis" class="visual" type="mesh" mesh="ur5_wrist2_graphite" pos="0 0 -0.095" material="ur5_graphite" />
+                        <geom name="wrist_2_cap_vis" class="visual" type="mesh" mesh="ur5_wrist2_blue" pos="0 0 -0.095" material="ur5_blue_cap" />
+                        <geom name="wrist_2_seal_vis" class="visual" type="mesh" mesh="ur5_wrist2_black" pos="0 0 -0.095" material="ur5_seal_black" />
+                        <geom name="wrist_2_col" class="collision" type="cylinder" pos="0 -0.005 0" euler="1.57079632679 0 0" size="0.039 0.050" />
+
+                        <camera name="legacy_wrist_camera" pos="0.042 0.060 0.065" xyaxes="0.9961947 -0.0871557 0 0.0354500 0.4051888 0.9135455" fovy="60" />
+
+                        <!-- Stationary D435 mount (mount_link, offsets, pitch, fovy, baseline driven by robot_params.yaml) -->
+                        <body name="wrist_rgbd_mount" pos="0 0.038 0">
+                          <inertial pos="0 0.006 0.065" mass="0.145" diaginertia="0.00014 0.00018 0.00012" />
+                          <geom name="rgbd_collar_vis" class="visual" type="cylinder" pos="0 0 0" euler="1.57079632679 0 0" size="0.0435 0.0085" material="bracket_white" />
+                          <geom name="rgbd_clamp_ears_vis" class="visual" type="box" pos="0 0 0.038" size="0.048 0.0085 0.009" material="bracket_white" />
+                          <geom name="rgbd_top_plate_vis" class="visual" type="box" pos="0 -0.005 0.076" size="0.052 0.004 0.040" material="bracket_white" />
+                          <geom name="rgbd_housing_vis" class="visual" type="box" pos="0 0.011 0.088" size="0.045 0.0125 0.0125" material="d435_silver" />
+                          <geom name="rgbd_bezel_vis" class="visual" type="box" pos="0 0.0235 0.088" size="0.042 0.001 0.0105" material="d435_glass" />
+                          <geom name="rgbd_lens_ir_l" class="visual" type="cylinder" pos="-0.025 0.0245 0.088" euler="1.57079632679 0 0" size="0.0035 0.0008" material="led_blue" />
+                          <geom name="rgbd_lens_ir_r" class="visual" type="cylinder" pos="0.025 0.0245 0.088" euler="1.57079632679 0 0" size="0.0035 0.0008" material="led_blue" />
+                          <geom name="rgbd_lens_rgb" class="visual" type="cylinder" pos="0.035 0.0245 0.088" euler="1.57079632679 0 0" size="0.004 0.0008" material="seer_dark_trim" />
+
+                          <geom name="rgbd_plate_col" class="collision" type="box" pos="0 -0.005 0.076" size="0.052 0.004 0.040" rgba="0.25 0.55 0.90 0.45" />
+                          <geom name="rgbd_housing_col" class="collision" type="box" pos="0 0.011 0.088" size="0.045 0.0125 0.0125" rgba="0.25 0.55 0.90 0.45" />
+
+                          <camera name="realsense_d435i" pos="0 0.025 0.088"
+                                  xyaxes="1 0 0 0 -0.2588190 0.9659258"
+                                  fovy="58" resolution="640 480" output="rgb depth" />
+                          <!-- 50 mm stereo IR camera pair ready for future stereo occlusion & visibility audits -->
+                          <camera name="d435_ir_left" pos="-0.025 0.025 0.088"
+                                  xyaxes="1 0 0 0 -0.2588190 0.9659258"
+                                  fovy="58" resolution="640 480" output="depth" />
+                          <camera name="d435_ir_right" pos="0.025 0.025 0.088"
+                                  xyaxes="1 0 0 0 -0.2588190 0.9659258"
+                                  fovy="58" resolution="640 480" output="depth" />
+                        </body>
+
+                        <body name="wrist_3_link" pos="0 0.0823 0" quat="0.707106781 -0.707106781 0 0">
+                          <joint name="wrist_3_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" />
+                          <inertial pos="0 0 -0.001159" mass="0.1879" diaginertia="0.00008062476 0.00008062476 0.0001321172" />
+                          <geom name="wrist_3_collar_vis" class="visual" type="mesh" mesh="ur5_wrist3_silver" pos="0 0 -0.0818" quat="0.707106781 0.707106781 0 0" material="ur5_silver" />
+                          <geom name="wrist_3_seal_vis" class="visual" type="mesh" mesh="ur5_wrist3_black" pos="0 0 -0.0818" quat="0.707106781 0.707106781 0 0" material="ur5_seal_black" />
+                          <geom name="wrist_3_col" class="collision" type="cylinder" pos="0 0 -0.017" size="0.0375 0.017" />
+                          <site name="flange" pos="0 0 0" quat="0.5 -0.5 -0.5 -0.5" group="4" size="0.012" rgba="0.95 0.25 0.25 0.40" />
+
+                          <!-- Black Robotiq cylindrical coupling (length driven by robot_params.yaml) -->
+                          <body name="robotiq_mount" quat="1 0 0 0">
+                            <inertial pos="0 0 0.022" mass="0.30" diaginertia="0.00016 0.00016 0.00021" />
+                            <geom name="robotiq_coupling_vis" class="visual" type="cylinder" pos="0 0 0.022" size="0.0375 0.022" material="coupling_black" />
+                            <geom name="robotiq_coupling_led" class="visual" type="box" pos="0 -0.0372 0.014" size="0.006 0.0012 0.0035" material="led_blue" />
+                            <geom name="robotiq_coupling_col" class="collision" type="cylinder" pos="0 0 0.022" size="0.0375 0.022" rgba="0.95 0.55 0.15 0.45" />
+
+                            <body name="base_mount" pos="0 0 0.051" childclass="2f85">
+                              <inertial pos="0 0 0" mass="0.12" diaginertia="0.00005 0.00005 0.00008" />
+                              <geom name="g2f85_base_mount_vis" class="2f85_visual" mesh="g2f85_base_mount_vis_mesh" material="g2f85_black" />
+                              <geom name="g2f85_base_mount_col" class="2f85_collision" mesh="g2f85_base_mount_col_mesh" />
+
+                              <body name="base" pos="0 0 0.0038" quat="1 0 0 -1">
+                                <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+                                <geom name="g2f85_base_vis" class="2f85_visual" mesh="g2f85_base_vis_mesh" material="g2f85_black" />
+                                <geom name="g2f85_base_col" class="2f85_collision" mesh="g2f85_base_col_mesh" />
+                                <site name="pinch" pos="0 0 0.139" type="sphere" group="4" rgba="0.95 0.25 0.25 0.35" size="0.005" />
+                                <site name="tcp" pos="0 0 0.139" type="sphere" group="4" rgba="0.95 0.25 0.25 0.35" size="0.005" />
+
+                                <body name="right_driver" pos="0 0.0306011 0.054904">
+                                  <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                                  <joint name="right_driver_joint" class="driver" />
+                                  <geom name="r_driver_vis" class="2f85_visual" mesh="g2f85_driver_vis_mesh" material="g2f85_gray" />
+                                  <geom name="r_driver_col" class="2f85_collision" mesh="g2f85_driver_col_mesh" />
+                                  <body name="right_coupler" pos="0 0.0315 -0.0041">
+                                    <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                    <joint name="right_coupler_joint" class="coupler" />
+                                    <geom name="r_coupler_vis" class="2f85_visual" mesh="g2f85_coupler_vis_mesh" material="g2f85_black" />
+                                    <geom name="r_coupler_col" class="2f85_collision" mesh="g2f85_coupler_col_mesh" />
+                                  </body>
+                                </body>
+
+                                <body name="right_spring_link" pos="0 0.0132 0.0609">
+                                  <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                                  <joint name="right_spring_link_joint" class="spring_link" />
+                                  <geom name="r_spring_vis" class="2f85_visual" mesh="g2f85_spring_link_vis_mesh" material="g2f85_black" />
+                                  <geom name="r_spring_col" class="2f85_collision" mesh="g2f85_spring_link_col_mesh" />
+                                  <body name="right_follower" pos="0 0.055 0.0375">
+                                    <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                    <joint name="right_follower_joint" class="follower" />
+                                    <geom name="r_follower_vis" class="2f85_visual" mesh="g2f85_follower_vis_mesh" material="g2f85_black" />
+                                    <geom name="r_follower_col" class="2f85_collision" mesh="g2f85_follower_col_mesh" />
+                                    <body name="right_pad" pos="0 -0.0189 0.01352">
+                                      <geom class="pad_box1" name="right_pad1" />
+                                      <geom class="pad_box2" name="right_pad2" />
+                                      <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                      <geom name="r_pad_vis" class="2f85_visual" mesh="g2f85_pad" material="g2f85_metal" />
+                                      <body name="right_silicone_pad">
+                                        <inertial mass="0.001" pos="0 -0.0058 0.0185" diaginertia="1e-07 1e-07 1e-07" />
+                                        <geom name="r_silicone_vis" class="2f85_visual" mesh="g2f85_silicone_pad" material="g2f85_black" />
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+
+                                <body name="left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
+                                  <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                                  <joint name="left_driver_joint" class="driver" />
+                                  <geom name="l_driver_vis" class="2f85_visual" mesh="g2f85_driver_vis_mesh" material="g2f85_gray" />
+                                  <geom name="l_driver_col" class="2f85_collision" mesh="g2f85_driver_col_mesh" />
+                                  <body name="left_coupler" pos="0 0.0315 -0.0041">
+                                    <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                    <joint name="left_coupler_joint" class="coupler" />
+                                    <geom name="l_coupler_vis" class="2f85_visual" mesh="g2f85_coupler_vis_mesh" material="g2f85_black" />
+                                    <geom name="l_coupler_col" class="2f85_collision" mesh="g2f85_coupler_col_mesh" />
+                                  </body>
+                                </body>
+
+                                <body name="left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
+                                  <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                                  <joint name="left_spring_link_joint" class="spring_link" />
+                                  <geom name="l_spring_vis" class="2f85_visual" mesh="g2f85_spring_link_vis_mesh" material="g2f85_black" />
+                                  <geom name="l_spring_col" class="2f85_collision" mesh="g2f85_spring_link_col_mesh" />
+                                  <body name="left_follower" pos="0 0.055 0.0375">
+                                    <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                    <joint name="left_follower_joint" class="follower" />
+                                    <geom name="l_follower_vis" class="2f85_visual" mesh="g2f85_follower_vis_mesh" material="g2f85_black" />
+                                    <geom name="l_follower_col" class="2f85_collision" mesh="g2f85_follower_col_mesh" />
+                                    <body name="left_pad" pos="0 -0.0189 0.01352">
+                                      <geom class="pad_box1" name="left_pad1" />
+                                      <geom class="pad_box2" name="left_pad2" />
+                                      <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                      <geom name="l_pad_vis" class="2f85_visual" mesh="g2f85_pad" material="g2f85_metal" />
+                                      <body name="left_silicone_pad">
+                                        <inertial mass="0.001" pos="0 -0.0058 0.0185" diaginertia="1e-07 1e-07 1e-07" />
+                                        <geom name="l_silicone_vis" class="2f85_visual" mesh="g2f85_silicone_pad" material="g2f85_black" />
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude name="cab_base_ex" body1="equipment_cabinet" body2="base_link_inertia" />
+    <exclude name="cab_shoulder_ex" body1="equipment_cabinet" body2="shoulder_link" />
+    <exclude name="base_shoulder_ex" body1="base_link_inertia" body2="shoulder_link" />
+    <exclude name="shoulder_upper_ex" body1="shoulder_link" body2="upper_arm_link" />
+    <exclude name="upper_forearm_ex" body1="upper_arm_link" body2="forearm_link" />
+    <exclude name="forearm_w1_ex" body1="forearm_link" body2="wrist_1_link" />
+    <exclude name="w1_w2_ex" body1="wrist_1_link" body2="wrist_2_link" />
+    <exclude name="w2_cam_ex" body1="wrist_2_link" body2="wrist_rgbd_mount" />
+    <exclude name="w3_cam_ex" body1="wrist_3_link" body2="wrist_rgbd_mount" />
+    <exclude name="coup_cam_ex" body1="robotiq_mount" body2="wrist_rgbd_mount" />
+    <exclude name="w2_w3_ex" body1="wrist_2_link" body2="wrist_3_link" />
+    <exclude name="w3_mount_ex" body1="wrist_3_link" body2="robotiq_mount" />
+    <exclude name="mount_bm_ex" body1="robotiq_mount" body2="base_mount" />
+    <exclude name="bm_base_ex" body1="base_mount" body2="base" />
+    <exclude name="base_ld_ex" body1="base" body2="left_driver" />
+    <exclude name="base_rd_ex" body1="base" body2="right_driver" />
+    <exclude name="base_ls_ex" body1="base" body2="left_spring_link" />
+    <exclude name="base_rs_ex" body1="base" body2="right_spring_link" />
+    <exclude name="rc_rf_ex" body1="right_coupler" body2="right_follower" />
+    <exclude name="lc_lf_ex" body1="left_coupler" body2="left_follower" />
+  </contact>
+
+  <equality>
+    <connect name="right_4bar" anchor="0 0 0" body1="right_follower" body2="right_coupler" solimp="0.95 0.99 0.001" solref="0.005 1" />
+    <connect name="left_4bar" anchor="0 0 0" body1="left_follower" body2="left_coupler" solimp="0.95 0.99 0.001" solref="0.005 1" />
+    <joint name="finger_sync" joint1="right_driver_joint" joint2="left_driver_joint" polycoef="0 1 0 0 0" solimp="0.95 0.99 0.001" solref="0.005 1" />
+  </equality>
+
+  <tendon>
+    <fixed name="split">
+      <joint joint="right_driver_joint" coef="0.5" />
+      <joint joint="left_driver_joint" coef="0.5" />
+    </fixed>
+  </tendon>
+
+  <actuator>
+    <motor name="left_wheel_motor" joint="left_wheel_joint" ctrlrange="-35 35" />
+    <motor name="right_wheel_motor" joint="right_wheel_joint" ctrlrange="-35 35" />
+
+    <position name="shoulder_pan_servo" joint="shoulder_pan_joint" kp="2000" kv="100" forcelimited="true" forcerange="-150 150" ctrlrange="-6.283185307 6.283185307" ctrllimited="true" />
+    <position name="shoulder_lift_servo" joint="shoulder_lift_joint" kp="2000" kv="100" forcelimited="true" forcerange="-150 150" ctrlrange="-6.283185307 6.283185307" ctrllimited="true" />
+    <position name="elbow_servo" joint="elbow_joint" kp="2000" kv="100" forcelimited="true" forcerange="-150 150" ctrlrange="-3.141592654 3.141592654" ctrllimited="true" />
+    <position name="wrist_1_servo" joint="wrist_1_joint" kp="500" kv="28" forcelimited="true" forcerange="-28 28" ctrlrange="-6.283185307 6.283185307" ctrllimited="true" />
+    <position name="wrist_2_servo" joint="wrist_2_joint" kp="500" kv="28" forcelimited="true" forcerange="-28 28" ctrlrange="-6.283185307 6.283185307" ctrllimited="true" />
+    <position name="wrist_3_servo" joint="wrist_3_joint" kp="350" kv="20" forcelimited="true" forcerange="-28 28" ctrlrange="-6.283185307 6.283185307" ctrllimited="true" />
+
+    <general class="2f85" name="fingers_actuator" tendon="split" forcerange="-5 5" ctrlrange="0 255" gainprm="0.3137255 0 0" biasprm="0 -100 -10" />
+  </actuator>
+
+  <sensor>
+    <framepos name="tcp_world_position" objtype="site" objname="tcp" />
+    <framequat name="tcp_world_orientation" objtype="site" objname="tcp" />
+    <jointvel name="left_wheel_speed" joint="left_wheel_joint" />
+    <jointvel name="right_wheel_speed" joint="right_wheel_joint" />
+  </sensor>
+</mujoco>
