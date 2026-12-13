@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>卫星动态捕获 · 对照演示与仿真大纲</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#172c40;background:#f7f9fa;font:16px/1.85 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.hero{background:#08121c;color:#edf6fb;padding:0 3vw 20px}.player{width:min(100%,1200px,max(830px,120svh));margin:auto}
+header,.bar,.group,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0 13px;border-bottom:1px solid #2c4053}h1{margin:0;font:600 21px/1.45 system-ui;letter-spacing:1px}.group{justify-content:flex-start;gap:7px}
+button{font:inherit;font-size:14px;letter-spacing:.02em;line-height:1.5;color:#dfebf5;padding:7px 14px;cursor:pointer;border:1px solid #415567;border-radius:6px;background:transparent}
+button:hover{border-color:#83d5cb}button[aria-pressed=true],#play{background:#82e6d3;color:#102534;border-color:#82e6d3;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid #e6a55c;outline-offset:3px}
+#stage{position:relative;aspect-ratio:16/9}video{height:100%;width:100%;display:block;position:absolute;inset:0}[hidden]{display:none!important}
+#stage:fullscreen{background:#08121c;width:100%;height:100%}#stage:fullscreen video{object-fit:contain}
+.bar{margin:10px 0 0}.line{flex-wrap:nowrap;border-top:1px solid #2c4053;padding-top:12px}input{min-width:40px;flex:1;accent-color:#7de1cc;cursor:pointer}#play{min-width:82px}output{font:14px ui-monospace,monospace;color:#d4e4f2}small{font-size:13px;color:#afc3d5}
+#fail{color:#ffbd7b}article,nav,footer{max-width:970px;margin:0 auto;padding:0 24px}nav{justify-content:flex-start;gap:8px 28px;padding-block:17px;border-bottom:1px solid #d7e1e8}a{color:#006965;text-underline-offset:.22em}
+nav a{font-size:15px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}h2{line-height:1.5;letter-spacing:.01em;font-size:24px;margin:42px 0 18px;color:#113f49}h3{margin:26px 0 10px;font-size:18px}p{margin:12px 0}
+li{margin:9px 0}ol,ul{padding-left:24px}strong{color:#0b4b50}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;background:white}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #dae4e9;vertical-align:top}th{background:#dee9ed;font-weight:600;color:#173947}td:first-child{width:22%;font-weight:550}td:nth-child(2){width:30%}.scroll{margin:20px 0;overflow-x:auto}
+footer{margin:36px auto 65px}footer a{font-size:15px}
+@media(max-width:700px){body{font-size:15px}header{padding:12px 0 8px;gap:8px}h1{font-size:17px}button{font-size:13px;padding:7px 9px}#play{min-width:56px}.bar{gap:8px}output{font-size:12px}small{font-size:12px}.bar .group{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.bar .group button{padding-inline:3px}article,nav,footer{padding-inline:16px}nav{gap:7px 18px}nav a{font-size:14px}h2{font-size:20px;margin:30px 0 12px}table{font-size:13px;line-height:1.65}th,td{padding:8px 6px;overflow-wrap:anywhere}td:first-child{width:23%}td:nth-child(2){width:28%}}
+@media print{.hero,nav,footer{display:none}body{font-size:11pt;background:white}h2{break-after:avoid}tr{break-inside:avoid}.scroll{overflow:visible}}
+</style></head>
+<body id="top"><div class="hero"><div class="player">
+<header><h1>固定基座机械臂捕获运动卫星</h1>
+<div class="group" role="group" aria-label="试验条件"><button id="grip" aria-pressed="true">闭爪捕获</button><button id="open" aria-pressed="false">开爪对照</button></div></header>
+<div id="stage">
+<video id="a" muted playsinline preload="auto" aria-label="闭爪捕获仿真，半速回放" data-src="__A__"></video>
+<video id="b" muted playsinline preload="auto" hidden aria-label="开爪对照仿真，半速回放" data-src="__B__"></video>
+</div>
+<small id="loading" role="status">正在载入两段视频…</small>
+<div id="fail" role="alert" hidden>视频载入失败。请检查媒体文件是否完整，或用支持 H.264 的浏览器打开。<button onclick="location.reload()">重新载入</button></div>
+<div class="bar line"><button id="play">播放</button><input id="seek" aria-label="仿真时刻，毫秒" type="range" min="0" max="6400" step="20" value="0"><output for="seek" id="time">0.00 s</output><button id="full">全屏</button></div>
+<div class="bar"><small>半速回放 · 切换试验保留进度 · 视频每帧对应 20 ms 仿真时间</small>
+<div class="group"><button data-t="0">起点</button><button data-t="2500">闭爪时刻</button><button data-t="3300">开始减速</button><button data-t="6400">看终态</button></div></div>
+</div></div>
+<nav aria-label="仿真大纲"><a href="#s01">演示目标</a><a href="#s02">位姿序列</a><a href="#s03">分段控制</a><a href="#s04">验收与失败</a><a href="#s05">资料与选型</a></nav>
+<article>__REPORT__</article><footer><a href="#top">回到演示 ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id), films=[$('a'),$('b')], buttons=[$('grip'),$('open')];
+let current=films[0];
+const controls=document.querySelectorAll('.player button:not(#fail button),.player input');
+controls.forEach(control=>control.disabled=true);
+async function loadFilm(video){
+ let src=video.dataset.src;
+ // Static HTTP hosts may ignore byte ranges. Read these small clips once to allow seeking.
+ if(/^https?:$/.test(location.protocol) && !src.startsWith('data:')){
+  const res=await fetch(src);
+  if(!res.ok)throw Error('Video unavailable');
+  src=URL.createObjectURL(await res.blob());
+ }
+ await new Promise((resolve,reject)=>{
+  video.onloadedmetadata=resolve;
+  video.onerror=reject;
+  video.src=src;
+ });
+ video.onerror=()=>{$('fail').hidden=false};
+ video.onclick=toggle;
+}
+Promise.all(films.map(loadFilm)).then(()=>{
+ controls.forEach(control=>control.disabled=false);
+}).catch(()=>{$('fail').hidden=false}).finally(()=>{$('loading').hidden=true});
+
+function showTime(){
+ const t=Math.max(0,Math.min(6400,Math.floor(current.currentTime*25+1e-6)*20));
+ $('seek').value=t;
+ $('time').value=(t/1000).toFixed(2)+' s';
+ $('play').textContent=!current.paused?'暂停':t>=6400?'重播':'播放';
+}
+function jump(t){
+ current.pause();
+ current.currentTime=t/500;
+ showTime();
+}
+async function start(){
+ if(current.currentTime>=12.8)current.currentTime=0;
+ try{await current.play()}catch(e){if(e.name!=='AbortError')$('fail').hidden=false}
+}
+function toggle(){current.paused?start():current.pause()}
+for(const [i,video] of films.entries()){
+ video.ontimeupdate=video.onseeked=video.onended=video.onpause=video.onplay=showTime;
+ video.onfullscreenchange=()=>{video.controls=!!document.fullscreenElement};
+ buttons[i].onclick=()=>{
+  if(current===video)return;
+  const time=current.currentTime, playing=!current.paused;
+  current.pause();current.hidden=true;
+  current=video;current.hidden=false;
+  current.currentTime=Math.min(time,12.8);
+  buttons.forEach((button,k)=>button.setAttribute('aria-pressed',String(i===k)));
+  showTime();if(playing)start();
+ };
+}
+$('play').onclick=toggle;
+$('seek').oninput=e=>jump(Number(e.target.value));
+for(const button of document.querySelectorAll('[data-t]'))button.onclick=()=>jump(Number(button.dataset.t));
+$('full').onclick=async()=>{
+ if(current.requestFullscreen)await current.requestFullscreen();
+ else if(current.webkitEnterFullscreen)current.webkitEnterFullscreen();
+};
+if(!current.requestFullscreen&&!current.webkitEnterFullscreen)$('full').hidden=true;
+</script></body></html>

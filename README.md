@@ -2,6 +2,12 @@
 
 硬件原型：**SEER AMB-150 两轮差速底盘 + UR5（6 轴）+ Robotiq 2F-85 夹爪 + 腕部 RealSense D435 + 外置第三方 RGB-D**。
 
+## 卫星动态捕获 V1
+
+固定基座 UR5 追踪自旋卫星的抓取销，闭爪后继续随动并平滑减速。开爪对照使用相同初态和手臂控制律。该实验独立于移动操作沙盒。
+
+[实验与运行说明](sim/orbital_capture/) · [闭爪视频](sim/orbital_capture/media/capture.mp4) · [开爪视频](sim/orbital_capture/media/open.mp4) · [仿真大纲与调研](sim/orbital_capture/RESEARCH.md)
+
 ## 目录结构
 
 ```text

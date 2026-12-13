@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>卫星动态捕获 · 对照演示与仿真大纲</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:22px}body{margin:0;color:#172c40;background:#f7f9fa;font:16px/1.85 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.hero{background:#08121c;color:#edf6fb;padding:0 3vw 20px}.player{width:min(100%,1200px,max(830px,120svh));margin:auto}
+header,.bar,.group,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0 13px;border-bottom:1px solid #2c4053}h1{margin:0;font:600 21px/1.45 system-ui;letter-spacing:1px}.group{justify-content:flex-start;gap:7px}
+button{font:inherit;font-size:14px;letter-spacing:.02em;line-height:1.5;color:#dfebf5;padding:7px 14px;cursor:pointer;border:1px solid #415567;border-radius:6px;background:transparent}
+button:hover{border-color:#83d5cb}button[aria-pressed=true],#play{background:#82e6d3;color:#102534;border-color:#82e6d3;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid #e6a55c;outline-offset:3px}
+#stage{position:relative;aspect-ratio:16/9}video{height:100%;width:100%;display:block;position:absolute;inset:0}[hidden]{display:none!important}
+#stage:fullscreen{background:#08121c;width:100%;height:100%}#stage:fullscreen video{object-fit:contain}
+.bar{margin:10px 0 0}.line{flex-wrap:nowrap;border-top:1px solid #2c4053;padding-top:12px}input{min-width:40px;flex:1;accent-color:#7de1cc;cursor:pointer}#play{min-width:82px}output{font:14px ui-monospace,monospace;color:#d4e4f2}small{font-size:13px;color:#afc3d5}
+#fail{color:#ffbd7b}article,nav,footer{max-width:970px;margin:0 auto;padding:0 24px}nav{justify-content:flex-start;gap:8px 28px;padding-block:17px;border-bottom:1px solid #d7e1e8}a{color:#006965;text-underline-offset:.22em}
+nav a{font-size:15px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}h2{line-height:1.5;letter-spacing:.01em;font-size:24px;margin:42px 0 18px;color:#113f49}h3{margin:26px 0 10px;font-size:18px}p{margin:12px 0}
+li{margin:9px 0}ol,ul{padding-left:24px}strong{color:#0b4b50}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;background:white}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #dae4e9;vertical-align:top}th{background:#dee9ed;font-weight:600;color:#173947}td:first-child{width:22%;font-weight:550}td:nth-child(2){width:30%}.scroll{margin:20px 0;overflow-x:auto}
+footer{margin:36px auto 65px}footer a{font-size:15px}
+@media(max-width:700px){body{font-size:15px}header{padding:12px 0 8px;gap:8px}h1{font-size:17px}button{font-size:13px;padding:7px 9px}#play{min-width:56px}.bar{gap:8px}output{font-size:12px}small{font-size:12px}.bar .group{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.bar .group button{padding-inline:3px}article,nav,footer{padding-inline:16px}nav{gap:7px 18px}nav a{font-size:14px}h2{font-size:20px;margin:30px 0 12px}table{font-size:13px;line-height:1.65}th,td{padding:8px 6px;overflow-wrap:anywhere}td:first-child{width:23%}td:nth-child(2){width:28%}}
+@media print{.hero,nav,footer{display:none}body{font-size:11pt;background:white}h2{break-after:avoid}tr{break-inside:avoid}.scroll{overflow:visible}}
+</style></head>
+<body id="top"><div class="hero"><div class="player">
+<header><h1>固定基座机械臂捕获运动卫星</h1>
+<div class="group" role="group" aria-label="试验条件"><button id="grip" aria-pressed="true">闭爪捕获</button><button id="open" aria-pressed="false">开爪对照</button></div></header>
+<div id="stage">
+<video id="a" muted playsinline preload="auto" aria-label="闭爪捕获仿真，半速回放" data-src="media/capture.mp4"></video>
+<video id="b" muted playsinline preload="auto" hidden aria-label="开爪对照仿真，半速回放" data-src="media/open.mp4"></video>
+</div>
+<small id="loading" role="status">正在载入两段视频…</small>
+<div id="fail" role="alert" hidden>视频载入失败。请检查媒体文件是否完整，或用支持 H.264 的浏览器打开。<button onclick="location.reload()">重新载入</button></div>
+<div class="bar line"><button id="play">播放</button><input id="seek" aria-label="仿真时刻，毫秒" type="range" min="0" max="6400" step="20" value="0"><output for="seek" id="time">0.00 s</output><button id="full">全屏</button></div>
+<div class="bar"><small>半速回放 · 切换试验保留进度 · 视频每帧对应 20 ms 仿真时间</small>
+<div class="group"><button data-t="0">起点</button><button data-t="2500">闭爪时刻</button><button data-t="3300">开始减速</button><button data-t="6400">看终态</button></div></div>
+</div></div>
+<nav aria-label="仿真大纲"><a href="#s01">演示目标</a><a href="#s02">位姿序列</a><a href="#s03">分段控制</a><a href="#s04">验收与失败</a><a href="#s05">资料与选型</a></nav>
+<article><h2 id="s01">01　任务与对照设计</h2>
+<p>目标卫星沿直线漂移，同时绕一根主轴自旋。固定基座机械臂需要匹配抓取销的位姿和速度，用双指夹住抓取销，随后带动卫星共同减速。</p>
+<p><strong>对照试验采用相同初态和手臂控制律，唯一干预是是否发出闭爪指令。</strong> 闭爪时，双指从 2.605 秒开始持续受力，抓取销和夹爪又一起上移约 55.6 毫米才开始减速。开爪时，机械臂同样减速，卫星仍以 80 毫米/秒漂走。到 6.4 秒，开爪组的卫星比闭爪组高出 183.9 毫米。</p>
+<p><strong>演示范围</strong>　从近距离相对运动开始，以自由刚体模拟卫星，省去远距离交会段。固定安装座承受反力。控制器直接读取仿真状态，闭爪时刻预先设定。演示没有验证视觉自主捕获、自由飞行基座、任意翻滚或真机性能。</p>
+<h2 id="s02">02　位姿序列与动力学</h2>
+<p><strong>卫星只在初始化时赋予位姿和速度。</strong> 两次独立积分分别记录自由漂移和抓取后的轨迹。如果逐帧改写卫星位姿，预设运动会覆盖接触产生的响应，无法由终态判断夹爪是否抓稳。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>生成方式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公开样例 SPADES RT000</td>
+<td>保留前 65 帧原始相对位姿，时间戳原样保留</td>
+<td>核对公开序列格式与速度量级</td>
+</tr>
+<tr>
+<td>自由运动 open.csv</td>
+<td>卫星只初始化一次，夹爪始终张开。全程检查无接触，并与解析解比对</td>
+<td>提供无接触基准</td>
+</tr>
+<tr>
+<td>抓取仿真 capture.csv</td>
+<td>同一初态，2.5 秒闭爪。全程由 MuJoCo 求解刚体与接触</td>
+<td>测量接触、减速和相对滑移</td>
+</tr>
+<tr>
+<td>固定腕向 fixed_wrist.csv</td>
+<td>同一自旋初态，跟踪销的位置，保持手腕朝向不变</td>
+<td>复现抓取销与连杆的意外接触</td>
+</tr>
+</tbody>
+</table></div>
+<h3>坐标与运动假设</h3>
+<p>本地世界系 W 固定在安装平台，卫星系 B 原点位于质心，工具中心点 TCP 位于两指之间。初态让 B 与工具朝向一致。卫星沿 W 的 +Z 方向以 0.080 m/s 匀速漂移，绕 B 的 +X 主轴以 1°/s 自旋。局部零重力模型忽略轨道摄动和差分重力，时长 6.4 秒。这里的速度是相对平台的速度。</p>
+<ul>
+<li><strong>自由段</strong>　质心位置为 p(t) = p₀ + v₀ t，姿态为 R(t) = R₀ Rₓ(ωt)。R 把卫星系向量转到世界系。数值仿真从同样的初态积分，解析式用于独立核验。</li>
+<li><strong>夹持位置</strong>　夹持截面在卫星系的 r = (0, 0, −0.205) m 处。模型内的标记点距质心 185 mm，为避免销端和夹具底座干涉，沿销选用 205 mm 截面。抓取点位置 p₍销₎ = p + Rr。</li>
+<li><strong>夹持点速度</strong>　抓取点速度 v₍销₎ = v + ωᵂ × (Rr)。本例旋转项约 3.58 mm/s。若只追质心，末端会漏掉销绕质心转动的分量。手腕还要匹配销的朝向和角速度。</li>
+<li><strong>接触段</strong>　卫星始终保留六自由度，既不焊接也不把速度清零。控制器只向机械臂六个关节和夹爪发指令。接触后不再假定卫星满足自由段解析式。</li>
+</ul>
+<p>仿真日志含 0 至 6400 ms 的 6401 个样本。位置用米，四元数按 wxyz，线速度在世界系，角速度在本体系，遵循 <a href="https://mujoco.readthedocs.io/en/stable/overview.html#floating-objects">MuJoCo 自由关节约定</a>。SPADES 原始四元数按 xyzw。接入外部轨迹前还需核实变换方向、相机外参和物体坐标原点，不能只重排分量。</p>
+<h2 id="s03">03　分段控制方法</h2>
+<p>场景沿用固定滑座上的 UR5、Robotiq 2F-85、12 kg 刚性目标及直径 30 mm 的圆柱销。目标主惯量为 (0.22, 0.24, 0.24) kg·m²。这些值来自现有模型，没有对应某颗实星的标定。主体和抓取销参加碰撞，太阳翼、线束和销端球形装饰只用于显示。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>仿真时间</th>
+<th>机械臂任务</th>
+<th>技术与检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–0.60 s</td>
+<td>打开夹爪，在预备位等待</td>
+<td>固定基座，目标用 freejoint，初态不得有穿插。重力为零，积分步长 1 ms</td>
+</tr>
+<tr>
+<td>0.60–2.10 s</td>
+<td>主动接近转动中的销</td>
+<td>用五次多项式 10u³−15u⁴+6u⁵ 从初始工具位姿过渡到当前销位姿。用 6×6 雅可比矩阵求关节修正和速度前馈，位置伺服执行</td>
+</tr>
+<tr>
+<td>2.10–2.50 s</td>
+<td>跟住销，同时转动手腕</td>
+<td>每个仿真步读取当前真值。发令前 200 ms 的最大截面位置误差 0.055 mm、三维速度差 0.018 mm/s，均满足本例暂定的 2 mm 和 5 mm/s 检查值</td>
+</tr>
+<tr>
+<td>2.50–2.605 s</td>
+<td>发令闭爪，继续追踪</td>
+<td>在 2.50 s 保存最后一次观测，按匀速和单轴旋转外推工具参考。2.604 s 首侧指垫受力，2.605 s 双侧均受力。受力门槛各 0.5 N</td>
+</tr>
+<tr>
+<td>2.605–3.30 s</td>
+<td>夹持并随动</td>
+<td>双侧连续受力 695 ms，夹爪上移 55.598 mm，抓取销上移 55.599 mm。该时段结束后仍保持夹持</td>
+</tr>
+<tr>
+<td>3.30–4.90 s</td>
+<td>平滑减速</td>
+<td>将平移和角速度参考乘以 1−3u²+2u³，积分得到连续的位置与姿态参考。u 是该阶段从 0 到 1 的归一化时间</td>
+</tr>
+<tr>
+<td>4.90–6.40 s</td>
+<td>保持末端目标位姿</td>
+<td>允许接触后有小幅残余运动。在最后 1 s 同时核验双指法向力、相对位置和姿态、相对速率</td>
+</tr>
+</tbody>
+</table></div>
+<p>闭爪与减速的时序来自手工设计。闭爪后的参考沿最后一次观测继续外推，工具仍有伺服反馈。即使夹空，机械臂也会按时减速。接触事件只用于事后判分。本轮未实现根据力反馈重新规划、自动选择闭爪时刻或阻抗控制。</p>
+<p><strong>减速行程预算</strong>　 按本例的 80 mm/s，闭爪发令后 0.8 s 匀速行程为 64 mm。再按 1.6 s 的对称速度曲线减速，预计还要 64 mm。末端需要约 128 mm 的沿程余量，实际还要核对姿态、关节范围和接触造成的偏差。这是本例的轨迹设计量，不能用作真机限值。</p>
+<h2 id="s04">04　稳定夹持的验收条件</h2>
+<p>沿用项目接触试验的末段判据。最后 1 秒从 5.40 s 到 6.40 s，每 10 ms 取一次，共 101 个样本。全程逐毫秒检查卫星主体接触，以及抓取销碰到指垫以外部件的情况，任一出现即判失败。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>末段指标</th>
+<th>暂定通过条件</th>
+<th>自旋跟随结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两指中较小的法向力</td>
+<td>每次 ≥ 0.5 N</td>
+<td>最小 36.41 N</td>
+</tr>
+<tr>
+<td>指垫参考点间距相对初态缩短</td>
+<td>每次 ≥ 2 mm</td>
+<td>最小 54.98 mm</td>
+</tr>
+<tr>
+<td>质心在工具系内相对末段起点的最大位移</td>
+<td>≤ 10 mm</td>
+<td>0.507 mm</td>
+</tr>
+<tr>
+<td>相对姿态最大变化</td>
+<td>≤ 0.1 rad</td>
+<td>0.00199 rad</td>
+</tr>
+<tr>
+<td>采样间最大相对线速度与角速度</td>
+<td>≤ 20 mm/s 和 0.2 rad/s</td>
+<td>6.515 mm/s 和 0.0388 rad/s</td>
+</tr>
+<tr>
+<td>非预期接触</td>
+<td>全程无</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>末时刻卫星质心相对世界系速率约 0.039 mm/s。<strong>保持允许少量滑动。</strong> 到 6.4 秒，指定抓取截面与 TCP 相距 6.30 mm，和末秒内的相对位移 0.507 mm 是不同指标。闭爪前亚毫米级的跟踪误差只描述理想真值控制。仿真力取决于摩擦与接触参数。</p>
+<h3>固定腕向的失败样例</h3>
+<p>同一 +1°/s 初态下，固定腕向基线跟踪销的位置，手腕保持初始朝向。它通过了发令前的位置和速度检查，仍在 5.118 秒出现抓取销与右侧弹簧连杆接触。这个反例说明只看接近误差或最终两指有力会漏判。</p>
+<p>随后增加抓取点速度补偿、腕部姿态和角速度跟随，并在减速时同步降低两者。改动后的整体方案在该样例中通过。另用 +1.5°/s 复核一次也通过。纯平移、指垫摩擦系数改为 0.9 的纯平移案例均通过，两次开爪对照均未接触。以上是指定工况，包含调试用例，不能据此估算真实抓取成功率。</p>
+<h2 id="s05">05　公开运动序列与仿真资产调研</h2>
+<h3>运动数据</h3>
+<p><strong><a href="https://huggingface.co/datasets/CVI2-UniLU/SPADES">卢森堡大学 SPADES</a></strong> 提供 300 条合成 Proba-2 轨迹。实查 <a href="https://huggingface.co/datasets/CVI2-UniLU/SPADES/blob/main/Synthetic/RT000.h5">RT000.h5</a> 得到 599 个位姿，目标距离约 3.41–7.91 m，相邻帧位移中位数 8.958 mm。若按数据卡给出的 10 Hz 换算，速度约 89.6 mm/s、角速率约 1.79°/s。但标签时间戳实际间隔 100000，与页面所写每计数 100 µs 无法同时成立。只能条件性估算。项目先按工作空间选了 80 mm/s，后用这个数据作量级对照。<a href="https://arxiv.org/pdf/2311.05310#page=3">论文第 III 节</a>说明合成运动由插值得到，未含夹持接触。</p>
+<p><strong><a href="https://taehajeffpark.com/shirt/">Stanford SHIRT</a></strong> 的 ROE1 是单主轴自旋，ROE2 是双轴翻滚加接近。有渲染图、实验室实拍、位姿标签和元数据，许可为 CC BY-NC-SA 4.0。<a href="https://arxiv.org/pdf/2206.03796#page=13">论文第 V 节</a>给出 ROE1 初始角速度为本体系 (1, 0, 0)°/s。本文只借用这个初始量级。轨道传播步长 1 秒、图像间隔 5 秒，无法直接观测本例 104 毫秒的闭爪延迟。</p>
+<h3>模型与控制依据</h3>
+<ul>
+<li><a href="https://slab.stanford.edu/projects/datasets">Stanford SPE3R</a> 包含 64 个卫星网格，适合挑选外形。<a href="https://science.nasa.gov/3d-resources/cubesat-2-ru-generic/">NASA 通用 2 RU CubeSat</a> 可下载 GLB，署名 NASA / Christopher R. Meaney。若替换目标，需另核验使用条款、比例、质量、惯量、碰撞体与抓取接口。当前保留项目内的带销模型。</li>
+<li><a href="https://johnzhang3.github.io/mjorbit/">mjorbit 示例 d</a> 展示了通过平行夹爪与把手的摩擦耦合捕获漂浮载荷。<a href="https://github.com/johnzhang3/mjorbit">仓库</a> 的原创代码和文档采用 Apache 2.0，第三方资产单列。本次没有引入其训练策略或轨道传播器。</li>
+<li><a href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2019.00014/full">Virgili-Llop 与 Romano，2019</a> 讨论了末端和抓取接口在接触时匹配位置与速度，以及捕获后逐步减速。论文的自由飞行器动量约束无法直接套用到本例固定基座。</li>
+</ul>
+<h3>后续验证顺序</h3>
+<ol>
+<li>先把固定时刻改为位置、姿态和相对速度连续满足条件才闭爪。超出工作区或错过窗口就放弃，保留失败记录。</li>
+<li>再给控制器提供有采样间隔、噪声和延迟的位姿，仍用仿真真值评分。用独立初态比较成功、误碰和漏抓，之后接入相机。</li>
+<li>最后增加多轴翻滚、太阳翼碰撞和自由基座反作用。真机试验需另行验证硬件、控制接口与可用行程。</li>
+</ol>
+<p>公开数据节选来自 Arunkumar Rathinam、Haytam Qadadri、Djamila Aouada 的 SPADES，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 从 RT000 转为前 65 帧 CSV，保留原值。地球背景来自 <a href="https://www.nasa.gov/image-article/earths-horizon-clouds-over-south-pacific-ocean/">NASA ISS036-E-036601</a>，经原场景重映射。</p></article><footer><a href="#top">回到演示 ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id), films=[$('a'),$('b')], buttons=[$('grip'),$('open')];
+let current=films[0];
+const controls=document.querySelectorAll('.player button:not(#fail button),.player input');
+controls.forEach(control=>control.disabled=true);
+async function loadFilm(video){
+ let src=video.dataset.src;
+ // Static HTTP hosts may ignore byte ranges. Read these small clips once to allow seeking.
+ if(/^https?:$/.test(location.protocol) && !src.startsWith('data:')){
+  const res=await fetch(src);
+  if(!res.ok)throw Error('Video unavailable');
+  src=URL.createObjectURL(await res.blob());
+ }
+ await new Promise((resolve,reject)=>{
+  video.onloadedmetadata=resolve;
+  video.onerror=reject;
+  video.src=src;
+ });
+ video.onerror=()=>{$('fail').hidden=false};
+ video.onclick=toggle;
+}
+Promise.all(films.map(loadFilm)).then(()=>{
+ controls.forEach(control=>control.disabled=false);
+}).catch(()=>{$('fail').hidden=false}).finally(()=>{$('loading').hidden=true});
+
+function showTime(){
+ const t=Math.max(0,Math.min(6400,Math.floor(current.currentTime*25+1e-6)*20));
+ $('seek').value=t;
+ $('time').value=(t/1000).toFixed(2)+' s';
+ $('play').textContent=!current.paused?'暂停':t>=6400?'重播':'播放';
+}
+function jump(t){
+ current.pause();
+ current.currentTime=t/500;
+ showTime();
+}
+async function start(){
+ if(current.currentTime>=12.8)current.currentTime=0;
+ try{await current.play()}catch(e){if(e.name!=='AbortError')$('fail').hidden=false}
+}
+function toggle(){current.paused?start():current.pause()}
+for(const [i,video] of films.entries()){
+ video.ontimeupdate=video.onseeked=video.onended=video.onpause=video.onplay=showTime;
+ video.onfullscreenchange=()=>{video.controls=!!document.fullscreenElement};
+ buttons[i].onclick=()=>{
+  if(current===video)return;
+  const time=current.currentTime, playing=!current.paused;
+  current.pause();current.hidden=true;
+  current=video;current.hidden=false;
+  current.currentTime=Math.min(time,12.8);
+  buttons.forEach((button,k)=>button.setAttribute('aria-pressed',String(i===k)));
+  showTime();if(playing)start();
+ };
+}
+$('play').onclick=toggle;
+$('seek').oninput=e=>jump(Number(e.target.value));
+for(const button of document.querySelectorAll('[data-t]'))button.onclick=()=>jump(Number(button.dataset.t));
+$('full').onclick=async()=>{
+ if(current.requestFullscreen)await current.requestFullscreen();
+ else if(current.webkitEnterFullscreen)current.webkitEnterFullscreen();
+};
+if(!current.requestFullscreen&&!current.webkitEnterFullscreen)$('full').hidden=true;
+</script></body></html>

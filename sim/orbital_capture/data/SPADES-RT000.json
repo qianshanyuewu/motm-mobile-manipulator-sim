@@ -1,0 +1,132 @@
+{
+  "source": {
+    "title": "SPADES: A Realistic Spacecraft Pose Estimation Dataset using Event Sensing",
+    "authors": [
+      "Arunkumar Rathinam",
+      "Haytam Qadadri",
+      "Djamila Aouada"
+    ],
+    "publisher": "CVI2-UniLU, University of Luxembourg",
+    "paper": "https://doi.org/10.1109/ICRA57147.2024.10611231",
+    "generation_method": "https://arxiv.org/pdf/2311.05310#page=3",
+    "card": "https://huggingface.co/datasets/CVI2-UniLU/SPADES",
+    "revision": "1d8902947a37d688385d20a2f9830f3d19427aa3",
+    "download": "https://huggingface.co/datasets/CVI2-UniLU/SPADES/resolve/1d8902947a37d688385d20a2f9830f3d19427aa3/Synthetic/RT000.h5",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "309d0e4a79a55be8ddf2e4ad8436748167d27ed9147155017658f206b1d63af0",
+    "bytes": 35366684
+  },
+  "scope": "仅核查合成的 Proba-2 序列 RT000。固定相机下的插值运动，未包含机械臂接触。速度为逐帧弦长和最短姿态角差除以假定帧间隔。",
+  "fields": "原文件 /labels/data，目标相对相机的平移 Tx Ty Tz（米），姿态四元数 Qx Qy Qz Qw（标量在末位）。",
+  "raw_timestamps": {
+    "first": 0,
+    "last": 59800000,
+    "interval": 100000,
+    "intervals": 598,
+    "event_ts": {
+      "count": 11403892,
+      "first": 0,
+      "last": 60791700
+    }
+  },
+  "timebase": {
+    "warning": "数据卡称帧率为 10 Hz，又称每个时间戳计数对应 100 µs。两者与样本的原始间隔无法同时成立。按 10 Hz 推算的速度仅供量级参考，未独立标定时钟。",
+    "frame_interval_s_if_100us_per_tick": 10.0,
+    "frame_interval_s_if_10Hz": 0.1,
+    "us_per_tick_if_10Hz": 1.0
+  },
+  "full": {
+    "poses": 599,
+    "intervals": 598,
+    "range_m": {
+      "min": 3.4069528022722575,
+      "median": 5.997021950686137,
+      "max": 7.9066780992083725
+    },
+    "quaternion_norm": {
+      "min": 0.9999999603195426,
+      "median": 0.9999999996747789,
+      "max": 1.0000000399914832
+    },
+    "opposite_sign_pairs": 1,
+    "step_mm": {
+      "min": 8.957708433481434,
+      "median": 8.958154679736996,
+      "max": 8.958616037241628
+    },
+    "step_deg": {
+      "min": 0.17863665747994809,
+      "median": 0.17864143051813147,
+      "max": 0.17864525558938732
+    },
+    "assuming_10Hz": {
+      "duration_s": 59.8,
+      "speed_m_s": {
+        "min": 0.08957708433481434,
+        "median": 0.08958154679736996,
+        "max": 0.08958616037241628
+      },
+      "angular_speed_rad_s": {
+        "min": 0.031177978377824503,
+        "median": 0.031178811430140736,
+        "max": 0.03117947903101612
+      },
+      "angular_speed_deg_s": {
+        "min": 1.7863665747994808,
+        "median": 1.7864143051813146,
+        "max": 1.7864525558938733
+      }
+    }
+  },
+  "excerpt": {
+    "file": "SPADES-RT000-excerpt.csv",
+    "changes": "从原始文件截取前 65 帧并转为 CSV，保留原始数值及字段顺序，不变换坐标，不归一化。按 10 Hz 对应 0 至 6.4 s，含两端。请随附本 JSON 中的署名和许可。",
+    "poses": 65,
+    "intervals": 64,
+    "range_m": {
+      "min": 3.4069528022722575,
+      "median": 3.671008245014385,
+      "max": 3.9465845404399738
+    },
+    "quaternion_norm": {
+      "min": 0.9999999685961289,
+      "median": 0.9999999988616978,
+      "max": 1.0000000271640541
+    },
+    "opposite_sign_pairs": 0,
+    "step_mm": {
+      "min": 8.957979630116268,
+      "median": 8.958163586523327,
+      "max": 8.958303524699174
+    },
+    "step_deg": {
+      "min": 0.17863858770047378,
+      "median": 0.17864139831963738,
+      "max": 0.1786438150593941
+    },
+    "assuming_10Hz": {
+      "duration_s": 6.4,
+      "speed_m_s": {
+        "min": 0.08957979630116268,
+        "median": 0.08958163586523325,
+        "max": 0.08958303524699174
+      },
+      "angular_speed_rad_s": {
+        "min": 0.031178315264859133,
+        "median": 0.031178805810443376,
+        "max": 0.031179227611102568
+      },
+      "angular_speed_deg_s": {
+        "min": 1.7863858770047378,
+        "median": 1.7864139831963741,
+        "max": 1.786438150593941
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.3",
+    "numpy": "2.2.6",
+    "h5py": "3.15.1"
+  }
+}
