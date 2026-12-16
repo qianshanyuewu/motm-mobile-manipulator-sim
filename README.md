@@ -2,6 +2,12 @@
 
 硬件原型：**SEER AMB-150 两轮差速底盘 + UR5（6 轴）+ Robotiq 2F-85 夹爪 + 腕部 RealSense D435 + 外置第三方 RGB-D**。
 
+## 北斗卫星双臂实验室
+
+双 UR5 静态场景。固定车体上的右臂托举卫星，左臂夹爪靠近星体。提供四个机位、太空光照与实验室日光，可在 MuJoCo 中交互查看。
+
+[场景与运行说明](sim/beidou_lab/) · [MuJoCo 全景](sim/beidou_lab/media/overview.png) · [Cycles 渲染](sim/beidou_lab/media/cycles_photo.png) · [Blender 工程](sim/beidou_lab/blender/Beidou_Lab.blend)
+
 ## 卫星动态捕获 V1
 
 固定基座 UR5 追踪自旋卫星的抓取销，闭爪后继续随动并平滑减速。开爪对照使用相同初态和手臂控制律。该实验独立于移动操作沙盒。

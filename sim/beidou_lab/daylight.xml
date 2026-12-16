@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Beidou | UR5 lab">
+  <compiler angle="radian" autolimits="true" meshdir="assets/meshes" texturedir="assets/textures" />
+  <!-- Shared robot poses, meshes, satellite and room are in lab.xml. -->
+  <option gravity="0 0 0" timestep="0.002" integrator="implicitfast" />
+  <statistic extent="1.1" center="0 1.5937798033 1.0217734892" />
+  <visual>
+    <global cameraid="0" azimuth="90" elevation="-14.999706188" fovy="58.391225254" offwidth="1920" offheight="1080" />
+    <quality shadowsize="4096" offsamples="4" numslices="48" numstacks="18" />
+    <map znear="0.008" zfar="25" fogstart="9" fogend="17" shadowclip="4" shadowscale="1.1" />
+    <headlight ambient="0.38 0.38 0.39" diffuse="0.25 0.25 0.26" specular="0.17 0.17 0.17" />
+  </visual>
+  <asset>
+    <material name="wall" rgba="0.92156862745 0.90196078431 0.85490196078 1" specular="0.06" shininess="0.35" />
+    <material name="grout" rgba="0.53333333333 0.47450980392 0.37647058824 1" specular="0.06" shininess="0.35" />
+    <material name="tile" rgba="0.89019607843 0.81176470588 0.68235294118 1" specular="0.06" shininess="0.35" texture="lab_floor" />
+    <material name="plaster" rgba="0.89411764706 0.8862745098 0.86666666667 1" specular="0.06" shininess="0.35" />
+    <material name="shade" rgba="0.72156862745 0.72549019608 0.71764705882 1" specular="0.06" shininess="0.35" />
+    <material name="birch" rgba="0.90588235294 0.78823529412 0.58431372549 1" specular="0.06" shininess="0.35" />
+  </asset>
+  <worldbody>
+    <light name="softbox" type="spot" pos="-0.73 0.425 2.96" dir="0.94 1.19 -2.6" diffuse="0.334 0.32 0.28" specular="0.45 0.43 0.41" cutoff="68" exponent="2" attenuation="0.8 0 0.022" castshadow="true" />
+    <light name="fill" type="directional" pos="1.7 2.35 2.9" dir="-0.6 -0.45 -1" diffuse="0.27 0.29 0.31" specular="0.31 0.32 0.33" castshadow="false" />
+    <light name="sky" type="directional" pos="1.7 1.86 2.1" dir="-0.96 0.17 -0.27" diffuse="0.21 0.205 0.2" specular="0.17 0.18 0.19" castshadow="false" />
+  </worldbody>
+  <include file="lab.xml" />
+</mujoco>

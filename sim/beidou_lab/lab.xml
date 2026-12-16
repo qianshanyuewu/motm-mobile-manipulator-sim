@@ -1,0 +1,1323 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <default>
+    <joint damping="1.2" armature="0.03" frictionloss="0.05" />
+    <geom condim="3" friction="0.9 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    <motor ctrllimited="true" ctrlrange="-80 80" />
+    <default class="visual">
+      <geom group="2" contype="0" conaffinity="0" density="0" mass="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" mass="0" rgba="0.20 0.75 0.35 0.45" />
+    </default>
+    <default class="ur5_arm">
+      <joint damping="2.0" armature="0.05" frictionloss="0.1" />
+    </default>
+    <default class="ur5_wrist">
+      <joint damping="0.5" armature="0.01" frictionloss="0.02" />
+    </default>
+    <default class="2f85">
+      <mesh scale="0.001 0.001 0.001" />
+      <general biastype="affine" />
+      <joint axis="1 0 0" />
+      <default class="driver">
+        <joint range="0 0.8" armature="0.005" damping="0.1" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="follower">
+        <joint range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="spring_link">
+        <joint range="-0.29670597283 0.8" armature="0.001" stiffness="0.05" springref="2.62" damping="0.00125" />
+      </default>
+      <default class="coupler">
+        <joint range="-1.57 0" armature="0.001" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+      </default>
+      <default class="2f85_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mass="0" />
+      </default>
+      <default class="2f85_collision">
+        <geom type="mesh" group="3" contype="1" conaffinity="1" density="0" mass="0" rgba="0.95 0.55 0.15 0.45" />
+        <default class="pad_box1">
+          <geom mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" condim="4" friction="1.8 0.04 0.003" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.90 0.80 0.15 0.55" />
+        </default>
+        <default class="pad_box2">
+          <geom mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" condim="4" friction="1.8 0.04 0.003" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.85 0.72 0.12 0.55" />
+        </default>
+      </default>
+    </default>
+    <default class="beidou_satellite_model">
+      <joint damping="0.008" armature="0.0005" frictionloss="0.005" solreflimit="0.005 1" />
+      <default class="bd_visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" mass="0" />
+      </default>
+      <default class="bd_collision">
+        <geom group="3" contype="1" conaffinity="1" condim="4" friction="0.65 0.02 0.005" solref="0.004 1" solimp="0.95 0.99 0.001" margin="0" rgba="0.20 0.75 0.35 0.50" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture name="calib_checker" type="2d" builtin="checker" rgb1="0.08 0.08 0.09" rgb2="0.96 0.96 0.96" width="256" height="256" />
+    <material name="calib_board_mat" texture="calib_checker" texrepeat="5 4" shininess="0.1" />
+    <material name="seer_white" rgba="0.93 0.94 0.95 1" shininess="0.35" specular="0.25" />
+    <material name="seer_dark_trim" rgba="0.16 0.18 0.20 1" shininess="0.2" />
+    <material name="seer_blue" rgba="0.08 0.40 0.78 1" shininess="0.3" />
+    <material name="seer_red_led" rgba="0.98 0.25 0.14 1" emission="0.65" />
+    <material name="stainless_top" rgba="0.72 0.74 0.76 1" shininess="0.6" specular="0.5" />
+    <material name="wheel_rubber" rgba="0.11 0.11 0.12 1" shininess="0.1" />
+    <material name="ur5_graphite" rgba="0.6431372549 0.66274509804 0.68235294118 1" shininess="0.38" specular="0.28" />
+    <material name="ur5_silver" rgba="0.82 0.84 0.87 1" shininess="0.68" specular="0.55" />
+    <material name="ur5_blue_cap" rgba="0.52941176471 0.72941176471 0.8431372549 1" shininess="0.48" specular="0.35" />
+    <material name="ur5_seal_black" rgba="0.09 0.09 0.10 1" shininess="0.12" specular="0.08" />
+    <material name="bracket_white" rgba="0.95 0.95 0.96 1" shininess="0.2" />
+    <material name="d435_silver" rgba="0.76 0.78 0.81 1" shininess="0.55" specular="0.45" />
+    <material name="d435_glass" rgba="0.09 0.10 0.12 1" shininess="0.8" specular="0.7" />
+    <material name="coupling_black" rgba="0.13 0.14 0.16 1" shininess="0.4" />
+    <material name="led_blue" rgba="0.12 0.58 0.98 1" emission="0.7" />
+    <material name="g2f85_metal" rgba="0.58 0.58 0.60 1" shininess="0.5" />
+    <material name="g2f85_gray" rgba="0.46 0.46 0.48 1" shininess="0.3" />
+    <material name="g2f85_black" rgba="0.15 0.15 0.16 1" shininess="0.25" />
+    <mesh name="ur5_base_silver" file="ur5_visual/base_silver.obj" inertia="shell" />
+    <mesh name="ur5_base_black" file="ur5_visual/base_black.obj" inertia="shell" />
+    <mesh name="ur5_shoulder_graphite" file="ur5_visual/shoulder_graphite.obj" inertia="shell" />
+    <mesh name="ur5_shoulder_blue" file="ur5_visual/shoulder_blue.obj" inertia="shell" />
+    <mesh name="ur5_shoulder_black" file="ur5_visual/shoulder_black.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_silver" file="ur5_visual/upperarm_silver.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_graphite" file="ur5_visual/upperarm_graphite.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_blue" file="ur5_visual/upperarm_blue.obj" inertia="shell" />
+    <mesh name="ur5_upperarm_black" file="ur5_visual/upperarm_black.obj" inertia="shell" />
+    <mesh name="ur5_forearm_silver" file="ur5_visual/forearm_silver.obj" inertia="shell" />
+    <mesh name="ur5_forearm_graphite" file="ur5_visual/forearm_graphite.obj" inertia="shell" />
+    <mesh name="ur5_forearm_blue" file="ur5_visual/forearm_blue.obj" inertia="shell" />
+    <mesh name="ur5_wrist1_graphite" file="ur5_visual/wrist1_graphite.obj" inertia="shell" />
+    <mesh name="ur5_wrist1_blue" file="ur5_visual/wrist1_blue.obj" inertia="shell" />
+    <mesh name="ur5_wrist1_black" file="ur5_visual/wrist1_black.obj" inertia="shell" />
+    <mesh name="ur5_wrist2_graphite" file="ur5_visual/wrist2_graphite.obj" inertia="shell" />
+    <mesh name="ur5_wrist2_blue" file="ur5_visual/wrist2_blue.obj" inertia="shell" />
+    <mesh name="ur5_wrist2_black" file="ur5_visual/wrist2_black.obj" inertia="shell" />
+    <mesh name="ur5_wrist3_silver" file="ur5_visual/wrist3_silver.obj" inertia="shell" />
+    <mesh name="ur5_wrist3_black" file="ur5_visual/wrist3_black.obj" inertia="shell" />
+    <mesh class="2f85" file="2f85/base_mount.stl" name="g2f85_base_mount_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/base.stl" name="g2f85_base_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/driver.stl" name="g2f85_driver_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/coupler.stl" name="g2f85_coupler_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/follower.stl" name="g2f85_follower_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/pad.stl" name="g2f85_pad" inertia="shell" />
+    <mesh class="2f85" file="2f85/silicone_pad.stl" name="g2f85_silicone_pad" inertia="shell" />
+    <mesh class="2f85" file="2f85/spring_link.stl" name="g2f85_spring_link_vis_mesh" inertia="shell" />
+    <mesh class="2f85" file="2f85/base_mount.stl" name="g2f85_base_mount_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/base.stl" name="g2f85_base_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/driver.stl" name="g2f85_driver_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/coupler.stl" name="g2f85_coupler_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/follower.stl" name="g2f85_follower_col_mesh" maxhullvert="64" />
+    <mesh class="2f85" file="2f85/spring_link.stl" name="g2f85_spring_link_col_mesh" maxhullvert="64" />
+    <texture name="stand_black_basecolor" type="2d" file="beidou/stand_black_basecolor.png" colorspace="linear" />
+    <texture name="stand_black_roughness" type="2d" file="beidou/stand_black_roughness.png" colorspace="linear" />
+    <texture name="stand_black_normal" type="2d" file="beidou/stand_black_normal.png" colorspace="linear" />
+    <texture name="stand_black_metallic" type="2d" file="beidou/stand_black_metallic.png" colorspace="linear" />
+    <texture name="bus_gold_basecolor" type="2d" file="beidou/bus_gold_basecolor.png" colorspace="linear" />
+    <texture name="bus_gold_roughness" type="2d" file="beidou/bus_gold_roughness.png" colorspace="linear" />
+    <texture name="bus_gold_normal" type="2d" file="beidou/bus_gold_normal.png" colorspace="linear" />
+    <texture name="bus_gold_metallic" type="2d" file="beidou/bus_gold_metallic.png" colorspace="linear" />
+    <texture name="antenna_white_basecolor" type="2d" file="beidou/antenna_white_basecolor.png" colorspace="linear" />
+    <texture name="antenna_white_roughness" type="2d" file="beidou/antenna_white_roughness.png" colorspace="linear" />
+    <texture name="antenna_white_normal" type="2d" file="beidou/antenna_white_normal.png" colorspace="linear" />
+    <texture name="antenna_white_metallic" type="2d" file="beidou/antenna_white_metallic.png" colorspace="linear" />
+    <texture name="radiator_dark_basecolor" type="2d" file="beidou/radiator_dark_basecolor.png" colorspace="linear" />
+    <texture name="radiator_dark_roughness" type="2d" file="beidou/radiator_dark_roughness.png" colorspace="linear" />
+    <texture name="radiator_dark_normal" type="2d" file="beidou/radiator_dark_normal.png" colorspace="linear" />
+    <texture name="radiator_dark_metallic" type="2d" file="beidou/radiator_dark_metallic.png" colorspace="linear" />
+    <texture name="dome_black_basecolor" type="2d" file="beidou/dome_black_basecolor.png" colorspace="linear" />
+    <texture name="dome_black_roughness" type="2d" file="beidou/dome_black_roughness.png" colorspace="linear" />
+    <texture name="dome_black_normal" type="2d" file="beidou/dome_black_normal.png" colorspace="linear" />
+    <texture name="dome_black_metallic" type="2d" file="beidou/dome_black_metallic.png" colorspace="linear" />
+    <texture name="dome_underside_basecolor" type="2d" file="beidou/dome_underside_basecolor.png" colorspace="linear" />
+    <texture name="dome_underside_roughness" type="2d" file="beidou/dome_underside_roughness.png" colorspace="linear" />
+    <texture name="dome_underside_normal" type="2d" file="beidou/dome_underside_normal.png" colorspace="linear" />
+    <texture name="dome_underside_metallic" type="2d" file="beidou/dome_underside_metallic.png" colorspace="linear" />
+    <texture name="wing_frame_silver_basecolor" type="2d" file="beidou/wing_frame_silver_basecolor.png" colorspace="linear" />
+    <texture name="wing_frame_silver_roughness" type="2d" file="beidou/wing_frame_silver_roughness.png" colorspace="linear" />
+    <texture name="wing_frame_silver_normal" type="2d" file="beidou/wing_frame_silver_normal.png" colorspace="linear" />
+    <texture name="wing_frame_silver_metallic" type="2d" file="beidou/wing_frame_silver_metallic.png" colorspace="linear" />
+    <texture name="solar_cell_blue_basecolor" type="2d" file="beidou/solar_cell_blue_basecolor.png" colorspace="linear" />
+    <texture name="solar_cell_blue_roughness" type="2d" file="beidou/solar_cell_blue_roughness.png" colorspace="linear" />
+    <texture name="solar_cell_blue_normal" type="2d" file="beidou/solar_cell_blue_normal.png" colorspace="linear" />
+    <texture name="solar_cell_blue_metallic" type="2d" file="beidou/solar_cell_blue_metallic.png" colorspace="linear" />
+    <material name="stand_black_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="stand_black_basecolor" role="rgb" />
+      <layer texture="stand_black_roughness" role="roughness" />
+      <layer texture="stand_black_normal" role="normal" />
+      <layer texture="stand_black_metallic" role="metallic" />
+    </material>
+    <material name="bus_gold_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="bus_gold_basecolor" role="rgb" />
+      <layer texture="bus_gold_roughness" role="roughness" />
+      <layer texture="bus_gold_normal" role="normal" />
+      <layer texture="bus_gold_metallic" role="metallic" />
+    </material>
+    <material name="antenna_white_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="antenna_white_basecolor" role="rgb" />
+      <layer texture="antenna_white_roughness" role="roughness" />
+      <layer texture="antenna_white_normal" role="normal" />
+      <layer texture="antenna_white_metallic" role="metallic" />
+    </material>
+    <material name="radiator_dark_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="radiator_dark_basecolor" role="rgb" />
+      <layer texture="radiator_dark_roughness" role="roughness" />
+      <layer texture="radiator_dark_normal" role="normal" />
+      <layer texture="radiator_dark_metallic" role="metallic" />
+    </material>
+    <material name="dome_black_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="dome_black_basecolor" role="rgb" />
+      <layer texture="dome_black_roughness" role="roughness" />
+      <layer texture="dome_black_normal" role="normal" />
+      <layer texture="dome_black_metallic" role="metallic" />
+    </material>
+    <material name="dome_underside_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="dome_underside_basecolor" role="rgb" />
+      <layer texture="dome_underside_roughness" role="roughness" />
+      <layer texture="dome_underside_normal" role="normal" />
+      <layer texture="dome_underside_metallic" role="metallic" />
+    </material>
+    <material name="wing_frame_silver_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="wing_frame_silver_basecolor" role="rgb" />
+      <layer texture="wing_frame_silver_roughness" role="roughness" />
+      <layer texture="wing_frame_silver_normal" role="normal" />
+      <layer texture="wing_frame_silver_metallic" role="metallic" />
+    </material>
+    <material name="solar_cell_blue_mat" rgba="1 1 1 1" metallic="1.0" roughness="1.0">
+      <layer texture="solar_cell_blue_basecolor" role="rgb" />
+      <layer texture="solar_cell_blue_roughness" role="roughness" />
+      <layer texture="solar_cell_blue_normal" role="normal" />
+      <layer texture="solar_cell_blue_metallic" role="metallic" />
+    </material>
+    <mesh name="stand_black_vis" file="beidou/stand_black_vis.obj" inertia="shell" />
+    <mesh name="bus_gold_vis" file="beidou/bus_gold_vis.obj" inertia="shell" />
+    <mesh name="antenna_white_vis" file="beidou/antenna_white_vis.obj" inertia="shell" />
+    <mesh name="radiator_dark_vis" file="beidou/radiator_dark_vis.obj" inertia="shell" />
+    <mesh name="dome_black_vis" file="beidou/dome_black_vis.obj" inertia="shell" />
+    <mesh name="dome_underside_vis" file="beidou/dome_underside_vis.obj" inertia="shell" />
+    <mesh name="wing_left_frame_vis" file="beidou/wing_left_frame_vis.obj" inertia="shell" />
+    <mesh name="wing_left_cells_vis" file="beidou/wing_left_cells_vis.obj" inertia="shell" />
+    <mesh name="wing_right_frame_vis" file="beidou/wing_right_frame_vis.obj" inertia="shell" />
+    <mesh name="wing_right_cells_vis" file="beidou/wing_right_cells_vis.obj" inertia="shell" />
+    <mesh name="stand_taper_col" file="beidou/stand_taper_col.obj" maxhullvert="64" />
+    <mesh name="top_deck_col" file="beidou/top_deck_col.obj" maxhullvert="64" />
+    <mesh name="dome_col" file="beidou/dome_col.obj" maxhullvert="64" />
+    <material name="alum" rgba="0.83529411765 0.8431372549 0.83921568627 1" specular="0.38" shininess="0.35" />
+    <material name="brushed" rgba="0.67843137255 0.6862745098 0.68235294118 1" specular="0.38" shininess="0.35" />
+    <material name="groove" rgba="0.25490196078 0.27058823529 0.29019607843 1" specular="0.06" shininess="0.35" />
+    <material name="bolt" rgba="0.45098039216 0.47450980392 0.50980392157 1" specular="0.06" shininess="0.35" />
+    <material name="rubber" rgba="0.20392156863 0.21568627451 0.22745098039 1" specular="0.06" shininess="0.35" />
+    <material name="trim" rgba="0.72549019608 0.70588235294 0.65490196078 1" specular="0.06" shininess="0.35" />
+    <material name="dark" rgba="0.13725490196 0.13725490196 0.1568627451 1" specular="0.06" shininess="0.35" />
+    <material name="edge" rgba="0.38431372549 0.39607843137 0.41176470588 1" specular="0.06" shininess="0.35" />
+    <material name="gun" rgba="0.23529411765 0.25882352941 0.30196078431 1" specular="0.06" shininess="0.35" />
+    <material name="glass" rgba="0.11764705882 0.14509803922 0.18823529412 1" specular="0.06" shininess="0.35" />
+    <material name="paper" rgba="0.97647058824 0.97254901961 0.95294117647 1" specular="0.06" shininess="0.35" />
+    <material name="tape" rgba="0.72941176471 0.74509803922 0.35294117647 1" specular="0.06" shininess="0.35" />
+    <material name="navy" rgba="0.21568627451 0.30980392157 0.43137254902 1" specular="0.06" shininess="0.35" />
+    <material name="window" rgba="0.33725490196 0.40392156863 0.46274509804 1" specular="0.06" shininess="0.35" />
+    <material name="diffuser" rgba="0.9568627451 0.96862745098 0.98039215686 1" specular="0.06" shininess="0.35" />
+    <material name="cloth" rgba="0.19607843137 0.23137254902 0.26666666667 1" specular="0.06" shininess="0.35" />
+    <material name="cable" rgba="0.11764705882 0.13333333333 0.14901960784 1" specular="0.06" shininess="0.35" />
+    <material name="status" rgba="0.23137254902 0.67450980392 0.82352941176 1" specular="0.12" shininess="0.35" emission="0.83" />
+    <material name="lens" rgba="0.14117647059 0.22745098039 0.33333333333 1" specular="0.71" shininess="0.77" />
+    <mesh name="tiles" file="lab_floor.obj" inertia="shell" />
+    <texture name="lab_floor" type="2d" file="lab_floor.png" colorspace="linear" />
+  </asset>
+  <worldbody>
+    <camera name="photo" pos="0 0 1.4488167408" xyaxes="1 0 -0 0 0.25881409185 0.9659271535" fovy="58.391225254" />
+    <camera name="overview" pos="-0.26 -1.7 1.82" xyaxes="0.99170250666 -0.12855402864 0 0.038653001121 0.29818029436 0.95372661573" fovy="40" />
+    <camera name="detail" pos="0.417 0.624 1.748" xyaxes="0.97265692411 0.23224665331 -0 -0.064647700003 0.27074677779 0.96047741108" fovy="28.35" />
+    <camera name="side" pos="-0.17 0.36 1.632" xyaxes="0.96971849261 -0.24422539814 0 0.046315068602 0.18389806651 0.98185356116" fovy="31" />
+    <body name="extrusion_cart" pos="-0.38166109266 1.9604384303 0" quat="0.99549089276 0 0 0.094857168635">
+      <geom class="visual" type="box" pos="0 0 0.8496356915" size="0.093 0.093 0.012" material="alum" />
+      <geom class="visual" type="cylinder" pos="0 0 0.8316356915" size="0.081 0.0065" material="groove" />
+      <geom class="visual" type="box" pos="0 0 0.45631784575" size="0.044 0.044 0.37331784575" material="alum" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="-0.044 -0.021648 0.45631784575" size="0.0004 0.0025 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="-0.02156 -0.044 0.45631784575" size="0.0025 0.0004 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="-0.044 0.021648 0.45631784575" size="0.0004 0.0025 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="0.02156 -0.044 0.45631784575" size="0.0025 0.0004 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="0.044 -0.021648 0.45631784575" size="0.0004 0.0025 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="-0.02156 0.044 0.45631784575" size="0.0025 0.0004 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="0.044 0.021648 0.45631784575" size="0.0004 0.0025 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="0.02156 0.044 0.45631784575" size="0.0025 0.0004 0.37231784575" material="groove" quat="1 0 0 0" />
+      <geom class="visual" type="box" pos="0 0 0.124" size="0.0775 0.0775 0.053" material="brushed" />
+      <geom class="visual" type="box" pos="0 0 0.182" size="0.0515 0.0515 0.011" material="brushed" />
+      <geom class="visual" type="box" pos="0 0 0.7966356915" size="0.0515 0.0515 0.011" material="brushed" />
+      <body name="cross_member_0" pos="0 0 0">
+        <geom class="visual" type="box" pos="0.28 0 0.133" size="0.0325 0.024 0.22" material="alum" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 -0.0325 0.121192" size="0.0004 0.0025 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 -0.015925 0.109" size="0.0025 0.0004 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 -0.0325 0.144808" size="0.0004 0.0025 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 0.015925 0.109" size="0.0025 0.0004 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 0.0325 0.121192" size="0.0004 0.0025 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 -0.015925 0.157" size="0.0025 0.0004 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 0.0325 0.144808" size="0.0004 0.0025 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.28 0.015925 0.157" size="0.0025 0.0004 0.219" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.246 0 0.3465" size="0.0175 0.017 0.27337931524" material="brushed" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.24023287018 -0.0175 0.34044221908" size="0.0004 0.0025 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.23427819143 -0.008575 0.33418743715" size="0.0025 0.0004 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.25176712982 -0.0175 0.35255778092" size="0.0004 0.0025 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.23427819143 0.008575 0.33418743715" size="0.0025 0.0004 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.24023287018 0.0175 0.34044221908" size="0.0004 0.0025 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.25772180857 -0.008575 0.35881256285" size="0.0025 0.0004 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.25176712982 0.0175 0.35255778092" size="0.0004 0.0025 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.25772180857 0.008575 0.35881256285" size="0.0025 0.0004 0.27237931524" material="groove" quat="0.27860449066 0.64990733015 0.64990733015 0.27860449066" />
+        <geom class="visual" type="box" pos="0.5 0 0.133" size="0.0015 0.0325 0.024" material="groove" />
+        <geom class="visual" type="box" pos="0.078 -0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.441 -0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.442 -0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.078 0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.441 0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.442 0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.075 0.075 0.8636356915" size="0.006 0.002" material="bolt" />
+        <geom class="visual" type="box" pos="0.452 0 0.102" size="0.044 0.0345 0.007" material="brushed" />
+        <body name="caster_0" pos="0.45 0 0" quat="0.9847265389 0 0 0.17410813759">
+          <geom class="visual" type="cylinder" pos="0 0 0.087" size="0.028 0.008" material="bolt" />
+          <geom class="visual" type="cylinder" pos="0.016 0 0.036" size="0.036 0.0135" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 -0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+      </body>
+      <body name="cross_member_1" pos="0 0 0" quat="0.70710678119 0 0 0.70710678119">
+        <geom class="visual" type="box" pos="0.2375 0 0.133" size="0.0325 0.024 0.1775" material="alum" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 -0.0325 0.121192" size="0.0004 0.0025 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 -0.015925 0.109" size="0.0025 0.0004 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 -0.0325 0.144808" size="0.0004 0.0025 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 0.015925 0.109" size="0.0025 0.0004 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 0.0325 0.121192" size="0.0004 0.0025 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 -0.015925 0.157" size="0.0025 0.0004 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 0.0325 0.144808" size="0.0004 0.0025 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2375 0.015925 0.157" size="0.0025 0.0004 0.1765" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2035 0 0.3465" size="0.0175 0.017 0.24436141267" material="brushed" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.19704802388 -0.0175 0.34117754755" size="0.0004 0.0025 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.19038622739 -0.008575 0.33568200721" size="0.0025 0.0004 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.20995197612 -0.0175 0.35182245245" size="0.0004 0.0025 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.19038622739 0.008575 0.33568200721" size="0.0025 0.0004 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.19704802388 0.0175 0.34117754755" size="0.0004 0.0025 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.21661377261 -0.008575 0.35731799279" size="0.0025 0.0004 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.20995197612 0.0175 0.35182245245" size="0.0004 0.0025 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.21661377261 0.008575 0.35731799279" size="0.0025 0.0004 0.24336141267" material="groove" quat="0.23906150425 0.66546945624 0.66546945624 0.23906150425" />
+        <geom class="visual" type="box" pos="0.415 0 0.133" size="0.0015 0.0325 0.024" material="groove" />
+        <geom class="visual" type="box" pos="0.078 -0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.356 -0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.357 -0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.078 0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.356 0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.357 0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.075 0.075 0.8636356915" size="0.006 0.002" material="bolt" />
+        <geom class="visual" type="box" pos="0.367 0 0.102" size="0.044 0.0345 0.007" material="brushed" />
+        <body name="caster_1" pos="0.365 0 0" quat="0.93937271285 0 0 0.34289780746">
+          <geom class="visual" type="cylinder" pos="0 0 0.087" size="0.028 0.008" material="bolt" />
+          <geom class="visual" type="cylinder" pos="0.016 0 0.036" size="0.036 0.0135" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 -0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+      </body>
+      <body name="cross_member_2" pos="0 0 0" quat="6.1232339957e-17 0 0 1">
+        <geom class="visual" type="box" pos="0.2825 0 0.133" size="0.0325 0.024 0.2225" material="alum" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 -0.0325 0.121192" size="0.0004 0.0025 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 -0.015925 0.109" size="0.0025 0.0004 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 -0.0325 0.144808" size="0.0004 0.0025 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 0.015925 0.109" size="0.0025 0.0004 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 0.0325 0.121192" size="0.0004 0.0025 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 -0.015925 0.157" size="0.0025 0.0004 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 0.0325 0.144808" size="0.0004 0.0025 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2825 0.015925 0.157" size="0.0025 0.0004 0.2215" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.2485 0 0.3465" size="0.0175 0.017 0.27519538514" material="brushed" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.24277092864 -0.0175 0.34040621322" size="0.0004 0.0025 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.23685554601 -0.008575 0.33411425451" size="0.0025 0.0004 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.25422907136 -0.0175 0.35259378678" size="0.0004 0.0025 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.23685554601 0.008575 0.33411425451" size="0.0025 0.0004 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.24277092864 0.0175 0.34040621322" size="0.0004 0.0025 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.26014445399 -0.008575 0.35888574549" size="0.0025 0.0004 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.25422907136 0.0175 0.35259378678" size="0.0004 0.0025 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.26014445399 0.008575 0.35888574549" size="0.0025 0.0004 0.27419538514" material="groove" quat="0.28063861029 0.6490315635 0.6490315635 0.28063861029" />
+        <geom class="visual" type="box" pos="0.505 0 0.133" size="0.0015 0.0325 0.024" material="groove" />
+        <geom class="visual" type="box" pos="0.078 -0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.446 -0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.447 -0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.078 0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.446 0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.447 0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.075 0.075 0.8636356915" size="0.006 0.002" material="bolt" />
+        <geom class="visual" type="box" pos="0.457 0 0.102" size="0.044 0.0345 0.007" material="brushed" />
+        <body name="caster_2" pos="0.455 0 0" quat="0.73168886887 0 0 0.68163876002">
+          <geom class="visual" type="cylinder" pos="0 0 0.087" size="0.028 0.008" material="bolt" />
+          <geom class="visual" type="cylinder" pos="0.016 0 0.036" size="0.036 0.0135" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 -0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+      </body>
+      <body name="cross_member_3" pos="0 0 0" quat="-0.70710678119 0 0 0.70710678119">
+        <geom class="visual" type="box" pos="0.27 0 0.133" size="0.0325 0.024 0.21" material="alum" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 -0.0325 0.121192" size="0.0004 0.0025 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 -0.015925 0.109" size="0.0025 0.0004 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 -0.0325 0.144808" size="0.0004 0.0025 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 0.015925 0.109" size="0.0025 0.0004 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 0.0325 0.121192" size="0.0004 0.0025 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 -0.015925 0.157" size="0.0025 0.0004 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 0.0325 0.144808" size="0.0004 0.0025 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.27 0.015925 0.157" size="0.0025 0.0004 0.209" material="groove" quat="0.5 0.5 0.5 0.5" />
+        <geom class="visual" type="box" pos="0.236 0 0.3465" size="0.0175 0.017 0.26622593788" material="brushed" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.23007790987 -0.0175 0.34059361833" size="0.0004 0.0025 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.22396323144 -0.008575 0.3344951592" size="0.0025 0.0004 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.24192209013 -0.0175 0.35240638167" size="0.0004 0.0025 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.22396323144 0.008575 0.3344951592" size="0.0025 0.0004 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.23007790987 0.0175 0.34059361833" size="0.0004 0.0025 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.24803676856 -0.008575 0.3585048408" size="0.0025 0.0004 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.24192209013 0.0175 0.35240638167" size="0.0004 0.0025 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.24803676856 0.008575 0.3585048408" size="0.0025 0.0004 0.26522593788" material="groove" quat="0.27016420486 0.65346101828 0.65346101828 0.27016420486" />
+        <geom class="visual" type="box" pos="0.48 0 0.133" size="0.0015 0.0325 0.024" material="groove" />
+        <geom class="visual" type="box" pos="0.078 -0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 -0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.421 -0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.422 -0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.078 0.035 0.15" size="0.046 0.003 0.033" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.055 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.101 0.039 0.137" size="0.006 0.0015" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0.421 0.02 0.168" size="0.029 0.0015 0.012" material="brushed" />
+        <geom class="visual" type="cylinder" pos="0.422 0.022 0.17" size="0.005 0.002" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.075 0.075 0.8636356915" size="0.006 0.002" material="bolt" />
+        <geom class="visual" type="box" pos="0.432 0 0.102" size="0.044 0.0345 0.007" material="brushed" />
+        <body name="caster_3" pos="0.43 0 0" quat="0.78070695113 0 0 0.62489731673">
+          <geom class="visual" type="cylinder" pos="0 0 0.087" size="0.028 0.008" material="bolt" />
+          <geom class="visual" type="cylinder" pos="0.016 0 0.036" size="0.036 0.0135" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 -0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 -0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="cylinder" pos="0.016 0.014 0.036" size="0.026 0.0015" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+          <geom class="visual" type="box" pos="0.008 0.019 0.0565" size="0.003 0.0165 0.025773047938" material="alum" quat="0.11112441621 0.69832038788 0.69832038788 0.11112441621" />
+          <geom class="visual" type="cylinder" pos="0.016 0.023 0.036" size="0.008 0.0025" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+      </body>
+    </body>
+    <body name="capture_arm_mount" pos="-0.38166109266 1.9604384303 0.8616356915" quat="1 0 0 0">
+      <site name="capture_arm_frame" quat="0.707106781 0 0 -0.707106781" group="4" size="0.02" rgba="0 0 0 0" />
+      <body name="capture_base_link">
+        <body name="capture_base_link_inertia" quat="0 0 0 1">
+          <inertial pos="0 0 0" mass="4.0" diaginertia="0.00443333156 0.00443333156 0.0072" />
+          <geom name="capture_base_silver_vis" class="visual" type="mesh" mesh="ur5_base_silver" quat="0 0 0 1" material="ur5_silver" />
+          <geom name="capture_base_seal_vis" class="visual" type="mesh" mesh="ur5_base_black" quat="0 0 0 1" material="ur5_seal_black" />
+          <geom name="capture_base_col" class="collision" type="cylinder" pos="0 0 0.012" size="0.074 0.012" />
+          <body name="capture_shoulder_link" pos="0 0 0.089159" childclass="ur5_arm" quat="0.032647668796 0 0 -0.99946692278">
+            <joint name="capture_shoulder_pan_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="-3.076285711" />
+            <inertial pos="0 -0.00193 -0.02561" mass="3.7" diaginertia="0.01497235833 0.01497235833 0.01040625" />
+            <geom name="capture_shoulder_housing_vis" class="visual" type="mesh" mesh="ur5_shoulder_graphite" quat="0 0 0 1" material="ur5_graphite" />
+            <geom name="capture_shoulder_cap_vis" class="visual" type="mesh" mesh="ur5_shoulder_blue" quat="0 0 0 1" material="ur5_blue_cap" />
+            <geom name="capture_shoulder_seal_vis" class="visual" type="mesh" mesh="ur5_shoulder_black" quat="0 0 0 1" material="ur5_seal_black" />
+            <geom name="capture_shoulder_col" class="collision" type="cylinder" pos="0 0 0" size="0.060 0.067" />
+            <body name="capture_upper_arm_link" quat="0.51931115665 0.51931115665 0.47991241136 -0.47991241136">
+              <joint name="capture_shoulder_lift_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="-1.4919784362" />
+              <inertial pos="-0.2125 0 0.11336" mass="8.393" diaginertia="0.0151074 0.1338858354 0.1338858354" />
+              <geom name="capture_upper_arm_tube_vis" class="visual" type="mesh" mesh="ur5_upperarm_silver" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_silver" />
+              <geom name="capture_upper_arm_housing_vis" class="visual" type="mesh" mesh="ur5_upperarm_graphite" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_graphite" />
+              <geom name="capture_upper_arm_caps_vis" class="visual" type="mesh" mesh="ur5_upperarm_blue" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_blue_cap" />
+              <geom name="capture_upper_arm_seals_vis" class="visual" type="mesh" mesh="ur5_upperarm_black" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_seal_black" />
+              <geom name="capture_upper_arm_col" class="collision" type="capsule" fromto="0 0 0.13585 -0.425 0 0.13585" size="0.058" />
+              <body name="capture_forearm_link" pos="-0.425 0 0" quat="0.80355251667 0 0 -0.59523386409">
+                <joint name="capture_elbow_joint" type="hinge" axis="0 0 1" range="-3.141592654 3.141592654" ref="-1.2751133101" />
+                <inertial pos="-0.24225 0 0.0265" mass="2.33" diaginertia="0.004095 0.03121680352 0.03121680352" />
+                <geom name="capture_forearm_tube_vis" class="visual" type="mesh" mesh="ur5_forearm_silver" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_silver" />
+                <geom name="capture_forearm_housing_vis" class="visual" type="mesh" mesh="ur5_forearm_graphite" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_graphite" />
+                <geom name="capture_forearm_cap_vis" class="visual" type="mesh" mesh="ur5_forearm_blue" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_blue_cap" />
+                <geom name="capture_forearm_elbow_col" class="collision" type="cylinder" pos="0 0 0.0165" size="0.057 0.052" />
+                <geom name="capture_forearm_tube_col" class="collision" type="capsule" fromto="-0.04 0 0.0165 -0.39225 0 0.0165" size="0.045" />
+                <body name="capture_wrist_1_link" pos="-0.39225 0 0.10915" childclass="ur5_wrist" quat="0.81671720714 0 0 -0.57703813008">
+                  <joint name="capture_wrist_1_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="-1.2301949391" />
+                  <inertial pos="0 -0.01634 -0.0018" mass="1.219" diaginertia="0.00201388958 0.00201388958 0.0021942" />
+                  <geom name="capture_wrist_1_housing_vis" class="visual" type="mesh" mesh="ur5_wrist1_graphite" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_graphite" />
+                  <geom name="capture_wrist_1_cap_vis" class="visual" type="mesh" mesh="ur5_wrist1_blue" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_blue_cap" />
+                  <geom name="capture_wrist_1_seal_vis" class="visual" type="mesh" mesh="ur5_wrist1_black" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_seal_black" />
+                  <geom name="capture_wrist_1_col" class="collision" type="cylinder" pos="0 0.005 0" euler="1.57079632679 0 0" size="0.039 0.048" />
+                  <body name="capture_wrist_2_link" pos="0 -0.09465 0" quat="0.66422126114 0.66422126114 -0.24250797153 0.24250797153">
+                    <joint name="capture_wrist_2_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="0.70012828895" />
+                    <inertial pos="0 0.01634 -0.0018" mass="1.219" diaginertia="0.00183103958 0.00183103958 0.0021942" />
+                    <geom name="capture_wrist_2_housing_vis" class="visual" type="mesh" mesh="ur5_wrist2_graphite" pos="0 0 -0.095" material="ur5_graphite" />
+                    <geom name="capture_wrist_2_cap_vis" class="visual" type="mesh" mesh="ur5_wrist2_blue" pos="0 0 -0.095" material="ur5_blue_cap" />
+                    <geom name="capture_wrist_2_seal_vis" class="visual" type="mesh" mesh="ur5_wrist2_black" pos="0 0 -0.095" material="ur5_seal_black" />
+                    <geom name="capture_wrist_2_col" class="collision" type="cylinder" pos="0 -0.005 0" euler="1.57079632679 0 0" size="0.039 0.050" />
+                    <camera name="capture_legacy_wrist_camera" pos="0.042 0.060 0.065" xyaxes="0.9961947 -0.0871557 0 0.0354500 0.4051888 0.9135455" fovy="60" />
+                    <body name="capture_wrist_rgbd_mount" pos="0 0.038 0">
+                      <inertial pos="0 0.006 0.065" mass="0.145" diaginertia="0.00014 0.00018 0.00012" />
+                      <geom name="capture_rgbd_collar_vis" class="visual" type="cylinder" pos="0 0 0" euler="1.57079632679 0 0" size="0.0435 0.0085" material="bracket_white" />
+                      <geom name="capture_rgbd_clamp_ears_vis" class="visual" type="box" pos="0 0 0.038" size="0.048 0.0085 0.009" material="bracket_white" />
+                      <geom name="capture_rgbd_top_plate_vis" class="visual" type="box" pos="0 -0.005 0.076" size="0.052 0.004 0.040" material="bracket_white" />
+                      <geom name="capture_rgbd_housing_vis" class="visual" type="box" pos="0 0.011 0.088" size="0.045 0.0125 0.0125" material="d435_silver" />
+                      <geom name="capture_rgbd_bezel_vis" class="visual" type="box" pos="0 0.0235 0.088" size="0.042 0.001 0.0105" material="d435_glass" />
+                      <geom name="capture_rgbd_lens_ir_l" class="visual" type="cylinder" pos="-0.025 0.0245 0.088" euler="1.57079632679 0 0" size="0.0035 0.0008" material="led_blue" />
+                      <geom name="capture_rgbd_lens_ir_r" class="visual" type="cylinder" pos="0.025 0.0245 0.088" euler="1.57079632679 0 0" size="0.0035 0.0008" material="led_blue" />
+                      <geom name="capture_rgbd_lens_rgb" class="visual" type="cylinder" pos="0.035 0.0245 0.088" euler="1.57079632679 0 0" size="0.004 0.0008" material="seer_dark_trim" />
+                      <geom name="capture_rgbd_plate_col" class="collision" type="box" pos="0 -0.005 0.076" size="0.052 0.004 0.040" rgba="0.25 0.55 0.90 0.45" />
+                      <geom name="capture_rgbd_housing_col" class="collision" type="box" pos="0 0.011 0.088" size="0.045 0.0125 0.0125" rgba="0.25 0.55 0.90 0.45" />
+                      <camera name="capture_realsense_d435i" pos="0 0.025 0.088" xyaxes="1 0 0 0 -0.2588190 0.9659258" fovy="58" resolution="640 480" output="rgb depth" />
+                      <camera name="capture_d435_ir_left" pos="-0.025 0.025 0.088" xyaxes="1 0 0 0 -0.2588190 0.9659258" fovy="58" resolution="640 480" output="depth" />
+                      <camera name="capture_d435_ir_right" pos="0.025 0.025 0.088" xyaxes="1 0 0 0 -0.2588190 0.9659258" fovy="58" resolution="640 480" output="depth" />
+                      <geom class="visual" type="cylinder" pos="-0.043 -0.01 0.05" size="0.003 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.043 -0.01 0.107" size="0.003 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.043 -0.01 0.05" size="0.003 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.043 -0.01 0.107" size="0.003 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.025 0.02565 0.088" size="0.00342 0.00055" material="d435_glass" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.025 0.02624 0.088" size="0.00266 0.00013" material="lens" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.025 0.02639 0.088" size="0.0018 8e-05" material="d435_glass" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.02569 0.02655 0.0885" size="0.00043 0.000115" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.025 0.02565 0.088" size="0.00342 0.00055" material="d435_glass" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.025 0.02624 0.088" size="0.00266 0.00013" material="lens" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.025 0.02639 0.088" size="0.0018 8e-05" material="d435_glass" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.02431 0.02655 0.0885" size="0.00043 0.000115" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.035 0.02565 0.088" size="0.00342 0.00055" material="d435_glass" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.035 0.02624 0.088" size="0.00266 0.00013" material="lens" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.035 0.02639 0.088" size="0.0018 8e-05" material="d435_glass" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.03431 0.02655 0.0885" size="0.00043 0.000115" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.009 0.0256 0.088" size="0.00087 0.000425" material="status" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.04 0.0251 0.088" size="0.0014 0.00075" material="groove" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="-0.04 0.026 0.088" size="0.00094 0.0002" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.04 0.0251 0.088" size="0.0014 0.00075" material="groove" quat="0.70710678 -0.70710678 0 0" />
+                      <geom class="visual" type="cylinder" pos="0.04 0.026 0.088" size="0.00094 0.0002" material="brushed" quat="0.70710678 -0.70710678 0 0" />
+                    </body>
+                    <body name="capture_wrist_3_link" pos="0 0.0823 0" quat="0.6434397708 -0.6434397708 0.29323243571 0.29323243571">
+                      <joint name="capture_wrist_3_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="0.85521143205" />
+                      <inertial pos="0 0 -0.001159" mass="0.1879" diaginertia="0.00008062476 0.00008062476 0.0001321172" />
+                      <geom name="capture_wrist_3_collar_vis" class="visual" type="mesh" mesh="ur5_wrist3_silver" pos="0 0 -0.0818" quat="0.707106781 0.707106781 0 0" material="ur5_silver" />
+                      <geom name="capture_wrist_3_seal_vis" class="visual" type="mesh" mesh="ur5_wrist3_black" pos="0 0 -0.0818" quat="0.707106781 0.707106781 0 0" material="ur5_seal_black" />
+                      <geom name="capture_wrist_3_col" class="collision" type="cylinder" pos="0 0 -0.017" size="0.0375 0.017" />
+                      <site name="capture_flange" pos="0 0 0" quat="0.5 -0.5 -0.5 -0.5" group="4" size="0.012" rgba="0 0 0 0" />
+                      <body name="capture_robotiq_mount" quat="1 0 0 0">
+                        <inertial pos="0 0 0.022" mass="0.30" diaginertia="0.00016 0.00016 0.00021" />
+                        <geom name="capture_robotiq_coupling_vis" class="visual" type="cylinder" pos="0 0 0.022" size="0.0375 0.022" material="coupling_black" />
+                        <geom name="capture_robotiq_coupling_led" class="visual" type="box" pos="0 -0.0372 0.014" size="0.006 0.0012 0.0035" material="led_blue" />
+                        <geom name="capture_robotiq_coupling_col" class="collision" type="cylinder" pos="0 0 0.022" size="0.0375 0.022" rgba="0.95 0.55 0.15 0.45" />
+                        <body name="capture_base_mount" pos="0 0 0.051" childclass="2f85">
+                          <inertial pos="0 0 0" mass="0.12" diaginertia="0.00005 0.00005 0.00008" />
+                          <geom name="capture_g2f85_base_mount_vis" class="2f85_visual" mesh="g2f85_base_mount_vis_mesh" material="g2f85_black" />
+                          <geom name="capture_g2f85_base_mount_col" class="2f85_collision" mesh="g2f85_base_mount_col_mesh" />
+                          <body name="capture_base" pos="0 0 0.0038" quat="1 0 0 -1">
+                            <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+                            <geom name="capture_g2f85_base_vis" class="2f85_visual" mesh="g2f85_base_vis_mesh" material="g2f85_black" />
+                            <geom name="capture_g2f85_base_col" class="2f85_collision" mesh="g2f85_base_col_mesh" />
+                            <site name="capture_pinch" pos="0 0 0.139" type="sphere" group="4" rgba="0 0 0 0" size="0.005" />
+                            <site name="capture_tcp" pos="0 0 0.139" type="sphere" group="4" rgba="0 0 0 0" size="0.005" />
+                            <body name="capture_right_driver" pos="0 0.0306011 0.054904">
+                              <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                              <geom name="capture_r_driver_vis" class="2f85_visual" mesh="g2f85_driver_vis_mesh" material="g2f85_gray" />
+                              <geom name="capture_r_driver_col" class="2f85_collision" mesh="g2f85_driver_col_mesh" />
+                              <body name="capture_right_coupler" pos="0 0.0315 -0.0041">
+                                <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                <geom name="capture_r_coupler_vis" class="2f85_visual" mesh="g2f85_coupler_vis_mesh" material="g2f85_black" />
+                                <geom name="capture_r_coupler_col" class="2f85_collision" mesh="g2f85_coupler_col_mesh" />
+                              </body>
+                            </body>
+                            <body name="capture_right_spring_link" pos="0 0.0132 0.0609">
+                              <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                              <geom name="capture_r_spring_vis" class="2f85_visual" mesh="g2f85_spring_link_vis_mesh" material="g2f85_black" />
+                              <geom name="capture_r_spring_col" class="2f85_collision" mesh="g2f85_spring_link_col_mesh" />
+                              <body name="capture_right_follower" pos="0 0.055 0.0375">
+                                <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                <geom name="capture_r_follower_vis" class="2f85_visual" mesh="g2f85_follower_vis_mesh" material="g2f85_black" />
+                                <geom name="capture_r_follower_col" class="2f85_collision" mesh="g2f85_follower_col_mesh" />
+                                <body name="capture_right_pad" pos="0 -0.0189 0.01352">
+                                  <geom class="pad_box1" name="capture_right_pad1" />
+                                  <geom class="pad_box2" name="capture_right_pad2" />
+                                  <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                  <geom name="capture_r_pad_vis" class="2f85_visual" mesh="g2f85_pad" material="g2f85_metal" />
+                                  <body name="capture_right_silicone_pad">
+                                    <inertial mass="0.001" pos="0 -0.0058 0.0185" diaginertia="1e-07 1e-07 1e-07" />
+                                    <geom name="capture_r_silicone_vis" class="2f85_visual" mesh="g2f85_silicone_pad" material="g2f85_black" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="capture_left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
+                              <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                              <geom name="capture_l_driver_vis" class="2f85_visual" mesh="g2f85_driver_vis_mesh" material="g2f85_gray" />
+                              <geom name="capture_l_driver_col" class="2f85_collision" mesh="g2f85_driver_col_mesh" />
+                              <body name="capture_left_coupler" pos="0 0.0315 -0.0041">
+                                <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                <geom name="capture_l_coupler_vis" class="2f85_visual" mesh="g2f85_coupler_vis_mesh" material="g2f85_black" />
+                                <geom name="capture_l_coupler_col" class="2f85_collision" mesh="g2f85_coupler_col_mesh" />
+                              </body>
+                            </body>
+                            <body name="capture_left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
+                              <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                              <geom name="capture_l_spring_vis" class="2f85_visual" mesh="g2f85_spring_link_vis_mesh" material="g2f85_black" />
+                              <geom name="capture_l_spring_col" class="2f85_collision" mesh="g2f85_spring_link_col_mesh" />
+                              <body name="capture_left_follower" pos="0 0.055 0.0375">
+                                <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                <geom name="capture_l_follower_vis" class="2f85_visual" mesh="g2f85_follower_vis_mesh" material="g2f85_black" />
+                                <geom name="capture_l_follower_col" class="2f85_collision" mesh="g2f85_follower_col_mesh" />
+                                <body name="capture_left_pad" pos="0 -0.0189 0.01352">
+                                  <geom class="pad_box1" name="capture_left_pad1" />
+                                  <geom class="pad_box2" name="capture_left_pad2" />
+                                  <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                  <geom name="capture_l_pad_vis" class="2f85_visual" mesh="g2f85_pad" material="g2f85_metal" />
+                                  <body name="capture_left_silicone_pad">
+                                    <inertial mass="0.001" pos="0 -0.0058 0.0185" diaginertia="1e-07 1e-07 1e-07" />
+                                    <geom name="capture_l_silicone_vis" class="2f85_visual" mesh="g2f85_silicone_pad" material="g2f85_black" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <site name="jaw_tip_mid" pos="0 0 0.204" group="4" size="0.003" rgba="0 0 0 0" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <geom class="visual" type="cylinder" pos="-0.092 0 0.13585" size="0.046 0.003" material="brushed" quat="0.70710678 0 0.70710678 0" />
+              <geom class="visual" type="cylinder" pos="-0.333 0 0.13585" size="0.046 0.003" material="brushed" quat="0.70710678 0 0.70710678 0" />
+              <body name="capture_joint_cover_1" pos="0 0 0.19743" euler="0 0.13089 0">
+                <geom class="visual" type="cylinder" pos="0.03575358847 0.014280438072 -0.00045" size="0.0035 0.0008" material="groove" />
+                <geom class="visual" type="cylinder" pos="0.03575358847 0.014280438072 0.00029" size="0.00298 0.000345" material="brushed" />
+                <geom class="visual" type="cylinder" pos="0.03575358847 0.014280438072 0.00068" size="0.00145 8e-05" material="gun" />
+                <geom class="visual" type="cylinder" pos="-0.030244016383 0.023823296855 -0.00045" size="0.0035 0.0008" material="groove" />
+                <geom class="visual" type="cylinder" pos="-0.030244016383 0.023823296855 0.00029" size="0.00298 0.000345" material="brushed" />
+                <geom class="visual" type="cylinder" pos="-0.030244016383 0.023823296855 0.00068" size="0.00145 8e-05" material="gun" />
+                <geom class="visual" type="cylinder" pos="-0.005509572087 -0.038103734927 -0.00045" size="0.0035 0.0008" material="groove" />
+                <geom class="visual" type="cylinder" pos="-0.005509572087 -0.038103734927 0.00029" size="0.00298 0.000345" material="brushed" />
+                <geom class="visual" type="cylinder" pos="-0.005509572087 -0.038103734927 0.00068" size="0.00145 8e-05" material="gun" />
+              </body>
+              <body name="capture_joint_cover_2" pos="-0.425 0 0.19743" euler="0 -0.13089 0">
+                <geom class="visual" type="cylinder" pos="0.020476637773 0.032603026018 -0.00045" size="0.0035 0.0008" material="groove" />
+                <geom class="visual" type="cylinder" pos="0.020476637773 0.032603026018 0.00029" size="0.00298 0.000345" material="brushed" />
+                <geom class="visual" type="cylinder" pos="0.020476637773 0.032603026018 0.00068" size="0.00145 8e-05" material="gun" />
+                <geom class="visual" type="cylinder" pos="-0.038473367658 0.0014317754865 -0.00045" size="0.0035 0.0008" material="groove" />
+                <geom class="visual" type="cylinder" pos="-0.038473367658 0.0014317754865 0.00029" size="0.00298 0.000345" material="brushed" />
+                <geom class="visual" type="cylinder" pos="-0.038473367658 0.0014317754865 0.00068" size="0.00145 8e-05" material="gun" />
+                <geom class="visual" type="cylinder" pos="0.017996729885 -0.034034801504 -0.00045" size="0.0035 0.0008" material="groove" />
+                <geom class="visual" type="cylinder" pos="0.017996729885 -0.034034801504 0.00029" size="0.00298 0.000345" material="brushed" />
+                <geom class="visual" type="cylinder" pos="0.017996729885 -0.034034801504 0.00068" size="0.00145 8e-05" material="gun" />
+              </body>
+            </body>
+          </body>
+          <geom class="visual" type="cylinder" pos="0.044547727215 0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+          <geom class="visual" type="cylinder" pos="0.044547727215 0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+          <geom class="visual" type="cylinder" pos="-0.044547727215 0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+          <geom class="visual" type="cylinder" pos="-0.044547727215 0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+          <geom class="visual" type="cylinder" pos="-0.044547727215 -0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+          <geom class="visual" type="cylinder" pos="-0.044547727215 -0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+          <geom class="visual" type="cylinder" pos="0.044547727215 -0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+          <geom class="visual" type="cylinder" pos="0.044547727215 -0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+        </body>
+      </body>
+    </body>
+    <body name="carrier_mobile_base" pos="0.7763156091 1.0132439171 0.09" quat="0.93937271285 0 0 -0.34289780746">
+      <inertial pos="-0.02 0 0.02" mass="63.0" diaginertia="1.8087 3.5208 5.0052" />
+      <geom name="carrier_amb_shell_long_vis" class="visual" type="box" pos="0 0 0.023" size="0.40 0.14 0.088" material="seer_white" />
+      <geom name="carrier_amb_shell_cross_vis" class="visual" type="box" pos="0 0 0.023" size="0.26 0.28 0.088" material="seer_white" />
+      <geom name="carrier_amb_corner_fl_vis" class="visual" type="cylinder" pos="0.26 0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="carrier_amb_corner_fr_vis" class="visual" type="cylinder" pos="0.26 -0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="carrier_amb_corner_rl_vis" class="visual" type="cylinder" pos="-0.26 0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="carrier_amb_corner_rr_vis" class="visual" type="cylinder" pos="-0.26 -0.14 0.023" size="0.14 0.088" material="seer_white" />
+      <geom name="carrier_amb_front_led" class="visual" type="box" pos="0.401 0 0.048" size="0.003 0.145 0.005" material="seer_red_led" />
+      <geom name="carrier_amb_front_led_l" class="visual" type="box" pos="0.382 0.185 0.048" euler="0 0 -0.46" size="0.003 0.050 0.005" material="seer_red_led" />
+      <geom name="carrier_amb_front_led_r" class="visual" type="box" pos="0.382 -0.185 0.048" euler="0 0 0.46" size="0.003 0.050 0.005" material="seer_red_led" />
+      <geom name="carrier_amb_vent_1" class="visual" type="box" pos="0.401 0 -0.020" size="0.002 0.065 0.004" material="seer_dark_trim" />
+      <geom name="carrier_amb_vent_2" class="visual" type="box" pos="0.401 0 -0.036" size="0.002 0.065 0.004" material="seer_dark_trim" />
+      <geom name="carrier_amb_vent_3" class="visual" type="box" pos="0.401 0 -0.052" size="0.002 0.065 0.004" material="seer_dark_trim" />
+      <geom name="carrier_seer_badge_left" class="visual" type="box" pos="0 0.281 0.005" size="0.085 0.002 0.016" material="seer_blue" />
+      <geom name="carrier_seer_badge_right" class="visual" type="box" pos="0 -0.281 0.005" size="0.085 0.002 0.016" material="seer_blue" />
+      <geom name="carrier_chassis_long_col" class="collision" type="box" pos="0 0 0.023" size="0.399 0.139 0.087" />
+      <geom name="carrier_chassis_cross_col" class="collision" type="box" pos="0 0 0.023" size="0.259 0.279 0.087" />
+      <geom name="carrier_chassis_corner_fl_col" class="collision" type="cylinder" pos="0.26 0.14 0.023" size="0.139 0.087" />
+      <geom name="carrier_chassis_corner_fr_col" class="collision" type="cylinder" pos="0.26 -0.14 0.023" size="0.139 0.087" />
+      <geom name="carrier_chassis_corner_rl_col" class="collision" type="cylinder" pos="-0.26 0.14 0.023" size="0.139 0.087" />
+      <geom name="carrier_chassis_corner_rr_col" class="collision" type="cylinder" pos="-0.26 -0.14 0.023" size="0.139 0.087" />
+      <body name="carrier_left_wheel" pos="0 0.2305 0">
+        <geom name="carrier_left_tire_vis" class="visual" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0" material="wheel_rubber" />
+        <geom name="carrier_left_tire" class="collision" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0" mass="1.5" condim="4" friction="1.4 0.01 0.001" rgba="0.20 0.75 0.35 0.50" />
+      </body>
+      <body name="carrier_right_wheel" pos="0 -0.2305 0">
+        <geom name="carrier_right_tire_vis" class="visual" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0" material="wheel_rubber" />
+        <geom name="carrier_right_tire" class="collision" type="cylinder" size="0.09 0.022" euler="1.57079632679 0 0" mass="1.5" condim="4" friction="1.4 0.01 0.001" rgba="0.20 0.75 0.35 0.50" />
+      </body>
+      <geom name="carrier_caster_fl" class="collision" type="sphere" pos="0.28 0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="carrier_caster_fr" class="collision" type="sphere" pos="0.28 -0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="carrier_caster_rl" class="collision" type="sphere" pos="-0.28 0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <geom name="carrier_caster_rr" class="collision" type="sphere" pos="-0.28 -0.16 -0.065" size="0.025" condim="1" priority="1" rgba="0.25 0.55 0.90 0.45" />
+      <site name="carrier_base_frame" pos="0 0 0" group="4" size="0.02" rgba="0 0 0 0" />
+      <geom name="carrier_front_lidar_housing" class="visual" type="cylinder" pos="0.2913 0.1929 0.132" size="0.036 0.024" material="seer_dark_trim" />
+      <geom name="carrier_front_lidar_cap" class="visual" type="cylinder" pos="0.2913 0.1929 0.158" size="0.037 0.004" material="seer_white" />
+      <site name="carrier_front_lidar_mount" pos="0.2913 0.1929 0.138" group="4" size="0.015" rgba="0 0 0 0" />
+      <geom name="carrier_rear_lidar_housing" class="visual" type="cylinder" pos="-0.288 -0.1925 0.132" size="0.036 0.024" material="seer_dark_trim" />
+      <geom name="carrier_rear_lidar_cap" class="visual" type="cylinder" pos="-0.288 -0.1925 0.158" size="0.037 0.004" material="seer_white" />
+      <site name="carrier_rear_lidar_mount" pos="-0.288 -0.1925 0.138" group="4" size="0.015" rgba="0 0 0 0" />
+      <body name="carrier_equipment_cabinet" pos="0 0 0.111">
+        <inertial pos="-0.02 0 0.265" mass="22.0" diaginertia="0.82 0.96 0.88" />
+        <geom name="carrier_cabinet_plinth_vis" class="visual" type="box" pos="0 0 0.018" size="0.33 0.23 0.018" material="seer_dark_trim" />
+        <geom name="carrier_cabinet_long_vis" class="visual" type="box" pos="0 0 0.2825" size="0.375 0.125 0.2465" material="seer_white" />
+        <geom name="carrier_cabinet_cross_vis" class="visual" type="box" pos="0 0 0.2825" size="0.240 0.260 0.2465" material="seer_white" />
+        <geom name="carrier_cabinet_c_fl_vis" class="visual" type="cylinder" pos="0.240 0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="carrier_cabinet_c_fr_vis" class="visual" type="cylinder" pos="0.240 -0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="carrier_cabinet_c_rl_vis" class="visual" type="cylinder" pos="-0.240 0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="carrier_cabinet_c_rr_vis" class="visual" type="cylinder" pos="-0.240 -0.125 0.2825" size="0.135 0.2465" material="seer_white" />
+        <geom name="carrier_door_seam_r" class="visual" type="box" pos="0 -0.261 0.275" size="0.205 0.0015 0.215" material="stainless_top" />
+        <geom name="carrier_door_panel_r" class="visual" type="box" pos="0 -0.262 0.275" size="0.200 0.0015 0.210" material="seer_white" />
+        <geom name="carrier_door_hinge_r1" class="visual" type="box" pos="0.202 -0.264 0.415" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="carrier_door_hinge_r2" class="visual" type="box" pos="0.202 -0.264 0.135" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="carrier_door_latch_r" class="visual" type="box" pos="-0.175 -0.266 0.275" size="0.010 0.006 0.028" material="stainless_top" />
+        <geom name="carrier_door_seam_l" class="visual" type="box" pos="0 0.261 0.275" size="0.205 0.0015 0.215" material="stainless_top" />
+        <geom name="carrier_door_panel_l" class="visual" type="box" pos="0 0.262 0.275" size="0.200 0.0015 0.210" material="seer_white" />
+        <geom name="carrier_door_hinge_l1" class="visual" type="box" pos="0.202 0.264 0.415" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="carrier_door_hinge_l2" class="visual" type="box" pos="0.202 0.264 0.135" size="0.010 0.005 0.018" material="seer_dark_trim" />
+        <geom name="carrier_door_latch_l" class="visual" type="box" pos="-0.175 0.266 0.275" size="0.010 0.006 0.028" material="stainless_top" />
+        <geom name="carrier_top_plate_long_vis" class="visual" type="box" pos="0 0 0.534" size="0.380 0.128 0.00500" material="stainless_top" />
+        <geom name="carrier_top_plate_cross_vis" class="visual" type="box" pos="0 0 0.53396" size="0.242 0.266 0.00496" material="stainless_top" />
+        <geom name="carrier_top_plate_c_fl_vis" class="visual" type="cylinder" pos="0.242 0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="carrier_top_plate_c_fr_vis" class="visual" type="cylinder" pos="0.242 -0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="carrier_top_plate_c_rl_vis" class="visual" type="cylinder" pos="-0.242 0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="carrier_top_plate_c_rr_vis" class="visual" type="cylinder" pos="-0.242 -0.128 0.53398" size="0.138 0.00498" material="stainless_top" />
+        <geom name="carrier_calib_paper_margin" class="visual" type="box" pos="0.155 0 0.5395" size="0.135 0.165 0.0005" material="bracket_white" />
+        <geom name="carrier_calib_checkerboard" class="visual" type="box" pos="0.155 0 0.5402" size="0.095 0.120 0.0004" material="calib_board_mat" />
+        <geom name="carrier_cabinet_long_col" class="collision" type="box" pos="0 0 0.2685" size="0.379 0.127 0.2685" />
+        <geom name="carrier_cabinet_cross_col" class="collision" type="box" pos="0 0 0.2685" size="0.241 0.265 0.2685" />
+        <geom name="carrier_cabinet_c_fl_col" class="collision" type="cylinder" pos="0.241 0.127 0.2685" size="0.137 0.2685" />
+        <geom name="carrier_cabinet_c_fr_col" class="collision" type="cylinder" pos="0.241 -0.127 0.2685" size="0.137 0.2685" />
+        <geom name="carrier_cabinet_c_rl_col" class="collision" type="cylinder" pos="-0.241 0.127 0.2685" size="0.137 0.2685" />
+        <geom name="carrier_cabinet_c_rr_col" class="collision" type="cylinder" pos="-0.241 -0.127 0.2685" size="0.137 0.2685" />
+        <body name="carrier_arm_mount" pos="-0.15 0 0.539" quat="0.707106781 0 0 0.707106781">
+          <site name="carrier_arm_frame" quat="0.707106781 0 0 -0.707106781" group="4" size="0.02" rgba="0 0 0 0" />
+          <body name="carrier_base_link">
+            <body name="carrier_base_link_inertia" quat="0 0 0 1">
+              <inertial pos="0 0 0" mass="4.0" diaginertia="0.00443333156 0.00443333156 0.0072" />
+              <geom name="carrier_base_silver_vis" class="visual" type="mesh" mesh="ur5_base_silver" quat="0 0 0 1" material="ur5_silver" />
+              <geom name="carrier_base_seal_vis" class="visual" type="mesh" mesh="ur5_base_black" quat="0 0 0 1" material="ur5_seal_black" />
+              <geom name="carrier_base_col" class="collision" type="cylinder" pos="0 0 0.012" size="0.074 0.012" />
+              <body name="carrier_shoulder_link" pos="0 0 0.089159" childclass="ur5_arm" quat="0.77766597987 0 0 0.62867767875">
+                <joint name="carrier_shoulder_pan_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="1.3597033374" />
+                <inertial pos="0 -0.00193 -0.02561" mass="3.7" diaginertia="0.01497235833 0.01497235833 0.01040625" />
+                <geom name="carrier_shoulder_housing_vis" class="visual" type="mesh" mesh="ur5_shoulder_graphite" quat="0 0 0 1" material="ur5_graphite" />
+                <geom name="carrier_shoulder_cap_vis" class="visual" type="mesh" mesh="ur5_shoulder_blue" quat="0 0 0 1" material="ur5_blue_cap" />
+                <geom name="carrier_shoulder_seal_vis" class="visual" type="mesh" mesh="ur5_shoulder_black" quat="0 0 0 1" material="ur5_seal_black" />
+                <geom name="carrier_shoulder_col" class="collision" type="cylinder" pos="0 0 0" size="0.060 0.067" />
+                <body name="carrier_upper_arm_link" quat="0.51335242588 0.51335242588 0.48628107802 -0.48628107802">
+                  <joint name="carrier_shoulder_lift_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="-1.5166470157" />
+                  <inertial pos="-0.2125 0 0.11336" mass="8.393" diaginertia="0.0151074 0.1338858354 0.1338858354" />
+                  <geom name="carrier_upper_arm_tube_vis" class="visual" type="mesh" mesh="ur5_upperarm_silver" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_silver" />
+                  <geom name="carrier_upper_arm_housing_vis" class="visual" type="mesh" mesh="ur5_upperarm_graphite" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_graphite" />
+                  <geom name="carrier_upper_arm_caps_vis" class="visual" type="mesh" mesh="ur5_upperarm_blue" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_blue_cap" />
+                  <geom name="carrier_upper_arm_seals_vis" class="visual" type="mesh" mesh="ur5_upperarm_black" pos="0 0 0.13585" quat="0.5 0.5 -0.5 -0.5" material="ur5_seal_black" />
+                  <geom name="carrier_upper_arm_col" class="collision" type="capsule" fromto="0 0 0.13585 -0.425 0 0.13585" size="0.058" />
+                  <body name="carrier_forearm_link" pos="-0.425 0 0" quat="0.71272286786 0 0 0.70144573106">
+                    <joint name="carrier_elbow_joint" type="hinge" axis="0 0 1" range="-3.141592654 3.141592654" ref="1.554847878" />
+                    <inertial pos="-0.24225 0 0.0265" mass="2.33" diaginertia="0.004095 0.03121680352 0.03121680352" />
+                    <geom name="carrier_forearm_tube_vis" class="visual" type="mesh" mesh="ur5_forearm_silver" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_silver" />
+                    <geom name="carrier_forearm_housing_vis" class="visual" type="mesh" mesh="ur5_forearm_graphite" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_graphite" />
+                    <geom name="carrier_forearm_cap_vis" class="visual" type="mesh" mesh="ur5_forearm_blue" pos="0 0 0.0165" quat="0.5 0.5 -0.5 -0.5" material="ur5_blue_cap" />
+                    <geom name="carrier_forearm_elbow_col" class="collision" type="cylinder" pos="0 0 0.0165" size="0.057 0.052" />
+                    <geom name="carrier_forearm_tube_col" class="collision" type="capsule" fromto="-0.04 0 0.0165 -0.39225 0 0.0165" size="0.045" />
+                    <body name="carrier_wrist_1_link" pos="-0.39225 0 0.10915" childclass="ur5_wrist" quat="0.080794745789 0 0 0.99673076056">
+                      <joint name="carrier_wrist_1_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="2.9798268398" />
+                      <inertial pos="0 -0.01634 -0.0018" mass="1.219" diaginertia="0.00201388958 0.00201388958 0.0021942" />
+                      <geom name="carrier_wrist_1_housing_vis" class="visual" type="mesh" mesh="ur5_wrist1_graphite" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_graphite" />
+                      <geom name="carrier_wrist_1_cap_vis" class="visual" type="mesh" mesh="ur5_wrist1_blue" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_blue_cap" />
+                      <geom name="carrier_wrist_1_seal_vis" class="visual" type="mesh" mesh="ur5_wrist1_black" pos="0 0 -0.093" quat="0.707106781 0.707106781 0 0" material="ur5_seal_black" />
+                      <geom name="carrier_wrist_1_col" class="collision" type="cylinder" pos="0 0.005 0" euler="1.57079632679 0 0" size="0.039 0.048" />
+                      <body name="carrier_wrist_2_link" pos="0 -0.09465 0" quat="0.45343887239 0.45343887239 0.5425801222 -0.5425801222">
+                        <joint name="carrier_wrist_2_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="-1.749315785" />
+                        <inertial pos="0 0.01634 -0.0018" mass="1.219" diaginertia="0.00183103958 0.00183103958 0.0021942" />
+                        <geom name="carrier_wrist_2_housing_vis" class="visual" type="mesh" mesh="ur5_wrist2_graphite" pos="0 0 -0.095" material="ur5_graphite" />
+                        <geom name="carrier_wrist_2_cap_vis" class="visual" type="mesh" mesh="ur5_wrist2_blue" pos="0 0 -0.095" material="ur5_blue_cap" />
+                        <geom name="carrier_wrist_2_seal_vis" class="visual" type="mesh" mesh="ur5_wrist2_black" pos="0 0 -0.095" material="ur5_seal_black" />
+                        <geom name="carrier_wrist_2_col" class="collision" type="cylinder" pos="0 -0.005 0" euler="1.57079632679 0 0" size="0.039 0.050" />
+                        <body name="carrier_wrist_3_link" pos="0 0.0823 0" quat="0.4776069322 -0.4776069322 -0.52143227587 -0.52143227587">
+                          <joint name="carrier_wrist_3_joint" type="hinge" axis="0 0 1" range="-6.283185307 6.283185307" ref="-1.6584750963" />
+                          <inertial pos="0 0 -0.001159" mass="0.1879" diaginertia="0.00008062476 0.00008062476 0.0001321172" />
+                          <geom name="carrier_wrist_3_collar_vis" class="visual" type="mesh" mesh="ur5_wrist3_silver" pos="0 0 -0.0818" quat="0.707106781 0.707106781 0 0" material="ur5_silver" />
+                          <geom name="carrier_wrist_3_seal_vis" class="visual" type="mesh" mesh="ur5_wrist3_black" pos="0 0 -0.0818" quat="0.707106781 0.707106781 0 0" material="ur5_seal_black" />
+                          <geom name="carrier_wrist_3_col" class="collision" type="cylinder" pos="0 0 -0.017" size="0.0375 0.017" />
+                          <site name="carrier_flange" pos="0 0 0" quat="0.5 -0.5 -0.5 -0.5" group="4" size="0.012" rgba="0 0 0 0" />
+                          <body name="beidou_satellite_model" pos="0 0 0" quat="1 0 0 0" childclass="beidou_satellite_model">
+                            <geom name="stand_black_visual" class="bd_visual" mesh="stand_black_vis" material="stand_black_mat" />
+                            <geom name="bus_gold_visual" class="bd_visual" mesh="bus_gold_vis" material="bus_gold_mat" />
+                            <geom name="antenna_white_visual" class="bd_visual" mesh="antenna_white_vis" material="antenna_white_mat" />
+                            <geom name="radiator_dark_visual" class="bd_visual" mesh="radiator_dark_vis" material="radiator_dark_mat" />
+                            <geom name="dome_black_visual" class="bd_visual" mesh="dome_black_vis" material="dome_black_mat" />
+                            <geom name="dome_underside_visual" class="bd_visual" mesh="dome_underside_vis" material="dome_underside_mat" />
+                            <geom name="stand_base_col" class="bd_collision" type="cylinder" pos="0 0 0.008" size="0.043 0.008" mass="0.220" rgba="0.20 0.75 0.35 0.50" />
+                            <geom name="stand_column_col" class="bd_collision" type="cylinder" pos="0 0 0.054" size="0.017 0.039" mass="0.085" rgba="0.20 0.75 0.35 0.50" />
+                            <geom name="stand_taper_mesh_col" class="bd_collision" type="mesh" mesh="stand_taper_col" mass="0.035" rgba="0.20 0.75 0.35 0.50" />
+                            <geom name="bus_main_col" class="bd_collision" type="box" pos="0.001 0 0.2225" size="0.0410 0.0418 0.0545" mass="0.115" rgba="0.25 0.55 0.90 0.45" />
+                            <geom name="top_deck_mesh_col" class="bd_collision" type="mesh" mesh="top_deck_col" mass="0.020" rgba="0.25 0.55 0.90 0.45" />
+                            <geom name="dome_mesh_col" class="bd_collision" type="mesh" mesh="dome_col" mass="0.025" rgba="0.25 0.55 0.90 0.45" />
+                            <body name="solar_wing_left" pos="0 0.040 0.214" quat="0.88701083318 0 -0.46174861324 0">
+                              <joint name="solar_wing_left_hinge" type="hinge" axis="0 1 0" range="-1.5708 1.5708" ref="-0.9599310886" />
+                              <geom name="wing_left_frame_visual" class="bd_visual" mesh="wing_left_frame_vis" material="wing_frame_silver_mat" />
+                              <geom name="wing_left_cells_visual" class="bd_visual" mesh="wing_left_cells_vis" material="solar_cell_blue_mat" />
+                              <geom name="wing_left_hinge_col" class="bd_collision" type="cylinder" pos="0 0 0" quat="0.707107 0.707107 0 0" size="0.0042 0.0055" mass="0.001" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_left_yoke_front_col" class="bd_collision" type="box" pos="0.0180 0.0200 0" quat="0.872196 0 0 0.489157" size="0.0225 0.0028 0.0020" mass="0.002" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_left_yoke_back_col" class="bd_collision" type="box" pos="-0.0180 0.0200 0" quat="0.489157 0 0 0.872196" size="0.0225 0.0028 0.0020" mass="0.002" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_left_yoke_mid_col" class="bd_collision" type="box" pos="0 0.0235 0" size="0.0195 0.0075 0.0020" mass="0.002" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_left_panels_col" class="bd_collision" type="box" pos="0 0.1430 0" size="0.0315 0.1060 0.0020" mass="0.023" rgba="0.95 0.55 0.15 0.50" />
+                            </body>
+                            <body name="solar_wing_right" pos="0 -0.040 0.214" quat="0.99691733373 0 0.078459095728 0">
+                              <joint name="solar_wing_right_hinge" type="hinge" axis="0 -1 0" range="-1.5708 1.5708" ref="-0.15707963268" />
+                              <geom name="wing_right_frame_visual" class="bd_visual" mesh="wing_right_frame_vis" material="wing_frame_silver_mat" />
+                              <geom name="wing_right_cells_visual" class="bd_visual" mesh="wing_right_cells_vis" material="solar_cell_blue_mat" />
+                              <geom name="wing_right_hinge_col" class="bd_collision" type="cylinder" pos="0 0 0" quat="0.707107 0.707107 0 0" size="0.0042 0.0055" mass="0.001" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_right_yoke_front_col" class="bd_collision" type="box" pos="0.0180 -0.0200 0" quat="0.872196 0 0 -0.489157" size="0.0225 0.0028 0.0020" mass="0.002" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_right_yoke_back_col" class="bd_collision" type="box" pos="-0.0180 -0.0200 0" quat="0.489157 0 0 -0.872196" size="0.0225 0.0028 0.0020" mass="0.002" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_right_yoke_mid_col" class="bd_collision" type="box" pos="0 -0.0235 0" size="0.0195 0.0075 0.0020" mass="0.002" rgba="0.95 0.55 0.15 0.50" />
+                              <geom name="wing_right_panels_col" class="bd_collision" type="box" pos="0 -0.1430 0" size="0.0315 0.1060 0.0020" mass="0.023" rgba="0.95 0.55 0.15 0.50" />
+                            </body>
+                            <site name="sat_center" pos="0 0 0.218" group="4" size="0.003" rgba="0 0 0 0" />
+                            <geom class="visual" type="cylinder" pos="0.029444863729 0.017 0.0164" size="0.0032 0.00095" material="bolt" />
+                            <geom class="visual" type="cylinder" pos="0.029444863729 0.017 0.0174" size="0.0015 0.0002" material="dark" />
+                            <geom class="visual" type="cylinder" pos="2.0818995586e-18 0.034 0.0164" size="0.0032 0.00095" material="bolt" />
+                            <geom class="visual" type="cylinder" pos="2.0818995586e-18 0.034 0.0174" size="0.0015 0.0002" material="dark" />
+                            <geom class="visual" type="cylinder" pos="-0.029444863729 0.017 0.0164" size="0.0032 0.00095" material="bolt" />
+                            <geom class="visual" type="cylinder" pos="-0.029444863729 0.017 0.0174" size="0.0015 0.0002" material="dark" />
+                            <geom class="visual" type="cylinder" pos="-0.029444863729 -0.017 0.0164" size="0.0032 0.00095" material="bolt" />
+                            <geom class="visual" type="cylinder" pos="-0.029444863729 -0.017 0.0174" size="0.0015 0.0002" material="dark" />
+                            <geom class="visual" type="cylinder" pos="-6.2456986757e-18 -0.034 0.0164" size="0.0032 0.00095" material="bolt" />
+                            <geom class="visual" type="cylinder" pos="-6.2456986757e-18 -0.034 0.0174" size="0.0015 0.0002" material="dark" />
+                            <geom class="visual" type="cylinder" pos="0.029444863729 -0.017 0.0164" size="0.0032 0.00095" material="bolt" />
+                            <geom class="visual" type="cylinder" pos="0.029444863729 -0.017 0.0174" size="0.0015 0.0002" material="dark" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <geom class="visual" type="cylinder" pos="-0.092 0 0.13585" size="0.046 0.003" material="brushed" quat="0.70710678 0 0.70710678 0" />
+                  <geom class="visual" type="cylinder" pos="-0.333 0 0.13585" size="0.046 0.003" material="brushed" quat="0.70710678 0 0.70710678 0" />
+                  <body name="carrier_joint_cover_1" pos="0 0 0.19743" euler="0 0.13089 0">
+                    <geom class="visual" type="cylinder" pos="0.03575358847 0.014280438072 -0.00045" size="0.0035 0.0008" material="groove" />
+                    <geom class="visual" type="cylinder" pos="0.03575358847 0.014280438072 0.00029" size="0.00298 0.000345" material="brushed" />
+                    <geom class="visual" type="cylinder" pos="0.03575358847 0.014280438072 0.00068" size="0.00145 8e-05" material="gun" />
+                    <geom class="visual" type="cylinder" pos="-0.030244016383 0.023823296855 -0.00045" size="0.0035 0.0008" material="groove" />
+                    <geom class="visual" type="cylinder" pos="-0.030244016383 0.023823296855 0.00029" size="0.00298 0.000345" material="brushed" />
+                    <geom class="visual" type="cylinder" pos="-0.030244016383 0.023823296855 0.00068" size="0.00145 8e-05" material="gun" />
+                    <geom class="visual" type="cylinder" pos="-0.005509572087 -0.038103734927 -0.00045" size="0.0035 0.0008" material="groove" />
+                    <geom class="visual" type="cylinder" pos="-0.005509572087 -0.038103734927 0.00029" size="0.00298 0.000345" material="brushed" />
+                    <geom class="visual" type="cylinder" pos="-0.005509572087 -0.038103734927 0.00068" size="0.00145 8e-05" material="gun" />
+                  </body>
+                  <body name="carrier_joint_cover_2" pos="-0.425 0 0.19743" euler="0 -0.13089 0">
+                    <geom class="visual" type="cylinder" pos="0.020476637773 0.032603026018 -0.00045" size="0.0035 0.0008" material="groove" />
+                    <geom class="visual" type="cylinder" pos="0.020476637773 0.032603026018 0.00029" size="0.00298 0.000345" material="brushed" />
+                    <geom class="visual" type="cylinder" pos="0.020476637773 0.032603026018 0.00068" size="0.00145 8e-05" material="gun" />
+                    <geom class="visual" type="cylinder" pos="-0.038473367658 0.0014317754865 -0.00045" size="0.0035 0.0008" material="groove" />
+                    <geom class="visual" type="cylinder" pos="-0.038473367658 0.0014317754865 0.00029" size="0.00298 0.000345" material="brushed" />
+                    <geom class="visual" type="cylinder" pos="-0.038473367658 0.0014317754865 0.00068" size="0.00145 8e-05" material="gun" />
+                    <geom class="visual" type="cylinder" pos="0.017996729885 -0.034034801504 -0.00045" size="0.0035 0.0008" material="groove" />
+                    <geom class="visual" type="cylinder" pos="0.017996729885 -0.034034801504 0.00029" size="0.00298 0.000345" material="brushed" />
+                    <geom class="visual" type="cylinder" pos="0.017996729885 -0.034034801504 0.00068" size="0.00145 8e-05" material="gun" />
+                  </body>
+                </body>
+              </body>
+              <geom class="visual" type="cylinder" pos="0.044547727215 0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+              <geom class="visual" type="cylinder" pos="0.044547727215 0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+              <geom class="visual" type="cylinder" pos="-0.044547727215 0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+              <geom class="visual" type="cylinder" pos="-0.044547727215 0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+              <geom class="visual" type="cylinder" pos="-0.044547727215 -0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+              <geom class="visual" type="cylinder" pos="-0.044547727215 -0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+              <geom class="visual" type="cylinder" pos="0.044547727215 -0.044547727215 0.008" size="0.0065 0.0075" material="bolt" />
+              <geom class="visual" type="cylinder" pos="0.044547727215 -0.044547727215 0.016" size="0.003 0.0005" material="groove" />
+            </body>
+          </body>
+        </body>
+        <geom class="visual" type="cylinder" pos="-0.184 -0.264 0.085" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 -0.2652 0.085" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 -0.264 0.465" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 -0.2652 0.465" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 -0.264 0.085" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 -0.2652 0.085" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 -0.264 0.465" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 -0.2652 0.465" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 0.264 0.085" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 0.2652 0.085" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 0.264 0.465" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.184 0.2652 0.465" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 0.264 0.085" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 0.2652 0.085" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 0.264 0.465" size="0.004 0.001" material="bolt" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.184 0.2652 0.465" size="0.0015 0.00025" material="dark" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="-0.302 -0.202 0.5393" size="0.0055 0.0007" material="bolt" />
+        <geom class="visual" type="cylinder" pos="-0.302 -0.202 0.54" size="0.0024 0.00016" material="gun" />
+        <geom class="visual" type="cylinder" pos="-0.302 0.202 0.5393" size="0.0055 0.0007" material="bolt" />
+        <geom class="visual" type="cylinder" pos="-0.302 0.202 0.54" size="0.0024 0.00016" material="gun" />
+        <geom class="visual" type="cylinder" pos="0.302 -0.202 0.5393" size="0.0055 0.0007" material="bolt" />
+        <geom class="visual" type="cylinder" pos="0.302 -0.202 0.54" size="0.0024 0.00016" material="gun" />
+        <geom class="visual" type="cylinder" pos="0.302 0.202 0.5393" size="0.0055 0.0007" material="bolt" />
+        <geom class="visual" type="cylinder" pos="0.302 0.202 0.54" size="0.0024 0.00016" material="gun" />
+        <geom class="visual" type="box" pos="0.35 -0.049 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 -0.035 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 -0.021 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 -0.007 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 0.007 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 0.021 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 0.035 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+        <geom class="visual" type="box" pos="0.35 0.049 0.5395" size="0.0125 0.003 0.0006" material="groove" />
+      </body>
+    </body>
+    <geom name="floor" type="plane" size="8 8 0.05" rgba="0 0 0 0" />
+    <body name="room" pos="0 1.5 0" quat="0.94275466553 0 0 -0.33348709214">
+      <geom class="visual" type="box" pos="-3.45 0 1.6" size="0.05 4 1.6" material="wall" />
+      <geom class="visual" type="box" pos="-3.39 0 0.052" size="0.0125 4 0.052" material="trim" />
+      <geom class="visual" type="box" pos="3.45 0 1.6" size="0.05 4 1.6" material="wall" />
+      <geom class="visual" type="box" pos="3.39 0 0.052" size="0.0125 4 0.052" material="trim" />
+      <geom class="visual" type="box" pos="0 3.1 1.6" size="3.5 0.05 1.6" material="wall" />
+      <geom class="visual" type="box" pos="0 3.04 0.052" size="3.5 0.0125 0.052" material="trim" />
+      <body name="instrument_rack" pos="-2.925 1.08 0" quat="0.70738826917 0 0 0.70682518111">
+        <geom class="visual" type="box" pos="0 0 0.925" size="0.405 0.39 0.875" material="gun" />
+        <geom class="visual" type="box" pos="0 0 1.812" size="0.418 0.4 0.0155" material="edge" />
+        <geom class="visual" type="box" pos="0 -0.397 0.928" size="0.3685 0.01 0.84" material="dark" />
+        <geom class="visual" type="box" pos="0 -0.412 0.928" size="0.3425 0.0065 0.8055" material="glass" />
+        <geom class="visual" type="box" pos="-0.353 -0.425 0.93" size="0.009 0.006 0.845" material="edge" />
+        <geom class="visual" type="cylinder" pos="-0.31 -0.285 0.026" size="0.031 0.026" material="rubber" />
+        <geom class="visual" type="cylinder" pos="-0.31 0.285 0.026" size="0.031 0.026" material="rubber" />
+        <geom class="visual" type="box" pos="0.353 -0.425 0.93" size="0.009 0.006 0.845" material="edge" />
+        <geom class="visual" type="cylinder" pos="0.31 -0.285 0.026" size="0.031 0.026" material="rubber" />
+        <geom class="visual" type="cylinder" pos="0.31 0.285 0.026" size="0.031 0.026" material="rubber" />
+        <geom class="visual" type="box" pos="-0.3 -0.436 1" size="0.0115 0.0145 0.1" material="bolt" />
+        <geom class="visual" type="box" pos="-0.24 -0.427 1.674" size="0.052 0.001 0.022" material="paper" />
+        <geom class="visual" type="box" pos="0 -0.425 0.22" size="0.3015 0.0035 0.037" material="gun" />
+        <geom class="visual" type="box" pos="-0.24 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.203 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.166 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.129 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.092 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.055 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.018 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.019 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.056 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.093 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.13 -0.43 0.22" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="cylinder" pos="0.2 -0.43 0.22" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.224 -0.43 0.22" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.248 -0.43 0.22" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0 -0.425 0.305" size="0.3015 0.0035 0.037" material="gun" />
+        <geom class="visual" type="box" pos="-0.24 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.203 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.166 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.129 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.092 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.055 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.018 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.019 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.056 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.093 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.13 -0.43 0.305" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="cylinder" pos="0.2 -0.43 0.305" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.224 -0.43 0.305" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.248 -0.43 0.305" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0 -0.425 0.39" size="0.3015 0.0035 0.037" material="gun" />
+        <geom class="visual" type="box" pos="-0.24 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.203 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.166 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.129 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.092 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.055 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.018 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.019 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.056 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.093 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.13 -0.43 0.39" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="cylinder" pos="0.2 -0.43 0.39" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.224 -0.43 0.39" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.248 -0.43 0.39" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="0 -0.425 0.475" size="0.3015 0.0035 0.037" material="gun" />
+        <geom class="visual" type="box" pos="-0.24 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.203 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.166 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.129 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.092 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.055 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="-0.018 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.019 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.056 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.093 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="box" pos="0.13 -0.43 0.475" size="0.0075 0.002 0.021" material="dark" />
+        <geom class="visual" type="cylinder" pos="0.2 -0.43 0.475" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.224 -0.43 0.475" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.248 -0.43 0.475" size="0.004 0.0015" material="status" quat="0.70710678 -0.70710678 0 0" />
+      </body>
+      <geom class="visual" type="box" pos="-3.39 0.02 0.94" size="0.018 2.98 0.025" material="plaster" />
+      <geom class="visual" type="box" pos="-3.36 -1.8 0.83" size="0.01 0.093 0.044" material="plaster" />
+      <geom class="visual" type="box" pos="-3.349 -1.857 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -1.833 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -1.767 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -1.743 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.36 -1.15 0.83" size="0.01 0.093 0.044" material="plaster" />
+      <geom class="visual" type="box" pos="-3.349 -1.207 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -1.183 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -1.117 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -1.093 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.36 -0.45 0.83" size="0.01 0.093 0.044" material="plaster" />
+      <geom class="visual" type="box" pos="-3.349 -0.507 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -0.483 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -0.417 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 -0.393 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.36 0.08 0.83" size="0.01 0.093 0.044" material="plaster" />
+      <geom class="visual" type="box" pos="-3.349 0.023 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 0.047 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 0.113 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 0.137 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.36 2.12 0.83" size="0.01 0.093 0.044" material="plaster" />
+      <geom class="visual" type="box" pos="-3.349 2.063 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 2.087 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 2.153 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <geom class="visual" type="box" pos="-3.349 2.177 0.837" size="0.002 0.0035 0.0075" material="edge" />
+      <body name="calibration_bench" pos="-1.87 0.122 0" quat="0.70710678119 0 0 0.70710678119">
+        <geom class="visual" type="box" pos="0 0 0.746" size="0.57 0.28 0.014" material="birch" />
+        <geom class="visual" type="box" pos="0 0 0.72" size="0.54 0.25 0.011" material="dark" />
+        <geom class="visual" type="box" pos="-0.5 -0.23 0.36" size="0.019 0.019 0.358" material="dark" />
+        <geom class="visual" type="box" pos="-0.5 -0.23 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="-0.5 0.23 0.36" size="0.019 0.019 0.358" material="dark" />
+        <geom class="visual" type="box" pos="-0.5 0.23 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="-0.5 0 0.56" size="0.013 0.23 0.014" material="dark" />
+        <geom class="visual" type="box" pos="-0.5 0.165 0.6515" size="0.0105 0.012 0.092990590922" material="dark" quat="0 0 0.92604700605 0.37740819095" />
+        <geom class="visual" type="box" pos="-0.5 -0.165 0.6515" size="0.0105 0.012 0.092990590922" material="dark" quat="0.37740819095 0.92604700605 0 0" />
+        <geom class="visual" type="box" pos="0.5 -0.23 0.36" size="0.019 0.019 0.358" material="dark" />
+        <geom class="visual" type="box" pos="0.5 -0.23 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="0.5 0.23 0.36" size="0.019 0.019 0.358" material="dark" />
+        <geom class="visual" type="box" pos="0.5 0.23 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="0.5 0 0.56" size="0.013 0.23 0.014" material="dark" />
+        <geom class="visual" type="box" pos="0.5 0.165 0.6515" size="0.0105 0.012 0.092990590922" material="dark" quat="0 0 0.92604700605 0.37740819095" />
+        <geom class="visual" type="box" pos="0.5 -0.165 0.6515" size="0.0105 0.012 0.092990590922" material="dark" quat="0.37740819095 0.92604700605 0 0" />
+        <geom class="visual" type="box" pos="0 0.22 0.638" size="0.5 0.013 0.024" material="dark" />
+        <body pos="-0.067 0.01 0.761" quat="0.99820053994 0 0 0.059964006479">
+          <geom class="visual" type="box" pos="0 0 0.001" size="0.1525 0.106 0.001" material="paper" />
+          <geom class="visual" type="box" pos="0 0 0.0024" size="0.097 0.076 0.00025" material="calib_board_mat" />
+        </body>
+        <geom class="visual" type="cylinder" pos="0.3 0.1 0.778" size="0.049 0.018" material="tape" />
+        <geom class="visual" type="cylinder" pos="0.3 0.1 0.796" size="0.035 0.001" material="paper" />
+        <geom class="visual" type="cylinder" pos="0.3 0.1 0.797" size="0.029 0.001" material="edge" />
+      </body>
+      <body pos="-1.69 1.02 0" quat="0.87758256189 0 0 0.4794255386">
+        <geom class="visual" type="cylinder" pos="0 0 0.24" size="0.023 0.17" material="gun" />
+        <geom class="visual" type="cylinder" pos="0 0 0.16" size="0.037 0.1" material="dark" />
+        <body pos="0 0 0">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="0.80901699437 0 0 0.58778525229">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="0.30901699437 0 0 0.9510565163">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="-0.30901699437 0 0 0.9510565163">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="0.80901699437 0 0 -0.58778525229">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <geom class="visual" type="box" pos="0 0 0.44" size="0.22 0.205 0.031" material="cloth" />
+        <geom class="visual" type="box" pos="-0.215 0 0.53" size="0.01 0.014 0.11" material="dark" />
+        <geom class="visual" type="box" pos="-0.222 0 0.65" size="0.021 0.13 0.013" material="rubber" />
+        <geom class="visual" type="box" pos="-0.195 0.217 0.6915" size="0.016 0.014 0.27896460349" material="dark" quat="0 0 0.066463618358 0.99778884912" />
+        <geom class="visual" type="box" pos="0.215 0 0.53" size="0.01 0.014 0.11" material="dark" />
+        <geom class="visual" type="box" pos="0.222 0 0.65" size="0.021 0.13 0.013" material="rubber" />
+        <geom class="visual" type="box" pos="0.195 0.217 0.6915" size="0.016 0.014 0.27896460349" material="dark" quat="0 0 0.066463618358 0.99778884912" />
+        <geom class="visual" type="box" pos="0 0.202 0.566" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2097 0.622" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2174 0.678" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2251 0.734" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2328 0.79" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2405 0.846" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2482 0.902" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2559 0.958" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.257 0.98" size="0.2155 0.021 0.0255" material="dark" />
+      </body>
+      <body name="side_cart" pos="-1.66 -0.925 0" quat="0.70710678119 0 0 0.70710678119">
+        <geom class="visual" type="box" pos="0 0 0.746" size="0.435 0.27 0.014" material="birch" />
+        <geom class="visual" type="box" pos="0 0 0.72" size="0.405 0.24 0.011" material="plaster" />
+        <geom class="visual" type="box" pos="-0.365 -0.22 0.36" size="0.019 0.019 0.358" material="plaster" />
+        <geom class="visual" type="box" pos="-0.365 -0.22 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="-0.365 0.22 0.36" size="0.019 0.019 0.358" material="plaster" />
+        <geom class="visual" type="box" pos="-0.365 0.22 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="-0.365 0 0.56" size="0.013 0.22 0.014" material="plaster" />
+        <geom class="visual" type="box" pos="-0.365 0.16 0.6515" size="0.0105 0.012 0.089567014017" material="plaster" quat="0 0 0.93339724523 0.35884478899" />
+        <geom class="visual" type="box" pos="-0.365 -0.16 0.6515" size="0.0105 0.012 0.089567014017" material="plaster" quat="0.35884478899 0.93339724523 0 0" />
+        <geom class="visual" type="box" pos="0.365 -0.22 0.36" size="0.019 0.019 0.358" material="plaster" />
+        <geom class="visual" type="box" pos="0.365 -0.22 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="0.365 0.22 0.36" size="0.019 0.019 0.358" material="plaster" />
+        <geom class="visual" type="box" pos="0.365 0.22 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="0.365 0 0.56" size="0.013 0.22 0.014" material="plaster" />
+        <geom class="visual" type="box" pos="0.365 0.16 0.6515" size="0.0105 0.012 0.089567014017" material="plaster" quat="0 0 0.93339724523 0.35884478899" />
+        <geom class="visual" type="box" pos="0.365 -0.16 0.6515" size="0.0105 0.012 0.089567014017" material="plaster" quat="0.35884478899 0.93339724523 0 0" />
+        <geom class="visual" type="box" pos="0 0.21 0.638" size="0.365 0.013 0.024" material="plaster" />
+        <geom class="visual" type="box" pos="0.1 0 0.842" size="0.156 0.149 0.082" material="trim" />
+        <geom class="visual" type="box" pos="0.1 -0.155 0.842" size="0.15 0.007 0.075" material="gun" />
+        <geom class="visual" type="box" pos="0.054 -0.165 0.842" size="0.0875 0.0035 0.0515" material="glass" />
+        <geom class="visual" type="cylinder" pos="0.196 -0.178 0.8" size="0.014 0.012" material="alum" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.196 -0.178 0.846" size="0.014 0.012" material="alum" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.196 -0.178 0.892" size="0.014 0.012" material="alum" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.242 -0.178 0.8" size="0.014 0.012" material="alum" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.242 -0.178 0.846" size="0.014 0.012" material="alum" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="cylinder" pos="0.242 -0.178 0.892" size="0.014 0.012" material="alum" quat="0.70710678 -0.70710678 0 0" />
+        <geom class="visual" type="box" pos="-0.228 0.015 0.775" size="0.103 0.1535 0.011" material="navy" />
+        <geom class="visual" type="box" pos="-0.228 0.015 0.798" size="0.103 0.1535 0.011" material="paper" />
+        <geom class="visual" type="box" pos="-0.228 0.015 0.821" size="0.103 0.1535 0.011" material="trim" />
+      </body>
+      <body name="computer_bench" pos="1.23 2.57 0">
+        <geom class="visual" type="box" pos="0 0 0.746" size="0.805 0.3695 0.014" material="plaster" />
+        <geom class="visual" type="box" pos="0 0 0.72" size="0.775 0.3395 0.011" material="edge" />
+        <geom class="visual" type="box" pos="-0.735 -0.3195 0.36" size="0.019 0.019 0.358" material="edge" />
+        <geom class="visual" type="box" pos="-0.735 -0.3195 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="-0.735 0.3195 0.36" size="0.019 0.019 0.358" material="edge" />
+        <geom class="visual" type="box" pos="-0.735 0.3195 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="-0.735 0 0.56" size="0.013 0.3195 0.014" material="edge" />
+        <geom class="visual" type="box" pos="-0.735 0.20975 0.6515" size="0.0105 0.012 0.12832502679" material="edge" quat="0 0 0.87126785788 0.49080782371" />
+        <geom class="visual" type="box" pos="-0.735 -0.20975 0.6515" size="0.0105 0.012 0.12832502679" material="edge" quat="0.49080782371 0.87126785788 0 0" />
+        <geom class="visual" type="box" pos="0.735 -0.3195 0.36" size="0.019 0.019 0.358" material="edge" />
+        <geom class="visual" type="box" pos="0.735 -0.3195 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="0.735 0.3195 0.36" size="0.019 0.019 0.358" material="edge" />
+        <geom class="visual" type="box" pos="0.735 0.3195 0.018" size="0.02 0.02 0.018" material="rubber" />
+        <geom class="visual" type="box" pos="0.735 0 0.56" size="0.013 0.3195 0.014" material="edge" />
+        <geom class="visual" type="box" pos="0.735 0.20975 0.6515" size="0.0105 0.012 0.12832502679" material="edge" quat="0 0 0.87126785788 0.49080782371" />
+        <geom class="visual" type="box" pos="0.735 -0.20975 0.6515" size="0.0105 0.012 0.12832502679" material="edge" quat="0.49080782371 0.87126785788 0 0" />
+        <geom class="visual" type="box" pos="0 0.3095 0.638" size="0.735 0.013 0.024" material="edge" />
+        <body pos="-0.29 0.071 0.76" quat="0.99848788124 0 0 0.054972275027">
+          <geom class="visual" type="box" pos="0 0 0.01" size="0.1085 0.081 0.01" material="edge" />
+          <geom class="visual" type="box" pos="0 0.06 0.144" size="0.0215 0.018 0.1325" material="gun" />
+          <geom class="visual" type="box" pos="0 0 0.287" size="0.283 0.017 0.1685" material="dark" />
+          <geom class="visual" type="box" pos="0 -0.019 0.29" size="0.276 0.002 0.155" material="glass" />
+          <geom class="visual" type="cylinder" pos="0.236 -0.021 0.131" size="0.002 0.001" material="status" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0.297 0.071 0.76" quat="0.99848788124 0 0 -0.054972275027">
+          <geom class="visual" type="box" pos="0 0 0.01" size="0.1085 0.081 0.01" material="edge" />
+          <geom class="visual" type="box" pos="0 0.06 0.144" size="0.0215 0.018 0.1325" material="gun" />
+          <geom class="visual" type="box" pos="0 0 0.287" size="0.283 0.017 0.1685" material="dark" />
+          <geom class="visual" type="box" pos="0 -0.019 0.29" size="0.276 0.002 0.155" material="glass" />
+          <geom class="visual" type="cylinder" pos="0.236 -0.021 0.131" size="0.002 0.001" material="status" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <geom class="visual" type="box" pos="-0.275 -0.202 0.772" size="0.21 0.072 0.012" material="dark" />
+        <geom class="visual" type="box" pos="-0.275 -0.255 0.786" size="0.199 0.01 0.0025" material="gun" />
+        <geom class="visual" type="box" pos="-0.275 -0.229 0.786" size="0.199 0.01 0.0025" material="gun" />
+        <geom class="visual" type="box" pos="-0.275 -0.203 0.786" size="0.199 0.01 0.0025" material="gun" />
+        <geom class="visual" type="box" pos="-0.275 -0.177 0.786" size="0.199 0.01 0.0025" material="gun" />
+        <geom class="visual" type="box" pos="-0.275 -0.151 0.786" size="0.199 0.01 0.0025" material="gun" />
+        <geom class="visual" type="ellipsoid" pos="0.08 -0.184 0.767" size="0.035 0.058 0.021" material="dark" />
+      </body>
+      <body pos="0.97 1.715 0" quat="0.14528035388 0 0 0.98939052895">
+        <geom class="visual" type="cylinder" pos="0 0 0.24" size="0.023 0.17" material="gun" />
+        <geom class="visual" type="cylinder" pos="0 0 0.16" size="0.037 0.1" material="dark" />
+        <body pos="0 0 0">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="0.80901699437 0 0 0.58778525229">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="0.30901699437 0 0 0.9510565163">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="-0.30901699437 0 0 0.9510565163">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <body pos="0 0 0" quat="0.80901699437 0 0 -0.58778525229">
+          <geom class="visual" type="box" pos="0.1465 0 0.0765" size="0.02 0.0125 0.14766346874" material="dark" quat="0.4676310297 0.53039722856 0.53039722856 0.4676310297" />
+          <geom class="visual" type="cylinder" pos="0.292 0 0.027" size="0.027 0.023" material="rubber" quat="0.70710678 -0.70710678 0 0" />
+        </body>
+        <geom class="visual" type="box" pos="0 0 0.44" size="0.22 0.205 0.031" material="cloth" />
+        <geom class="visual" type="box" pos="-0.215 0 0.53" size="0.01 0.014 0.11" material="dark" />
+        <geom class="visual" type="box" pos="-0.222 0 0.65" size="0.021 0.13 0.013" material="rubber" />
+        <geom class="visual" type="box" pos="-0.195 0.217 0.6915" size="0.016 0.014 0.27896460349" material="dark" quat="0 0 0.066463618358 0.99778884912" />
+        <geom class="visual" type="box" pos="0.215 0 0.53" size="0.01 0.014 0.11" material="dark" />
+        <geom class="visual" type="box" pos="0.222 0 0.65" size="0.021 0.13 0.013" material="rubber" />
+        <geom class="visual" type="box" pos="0.195 0.217 0.6915" size="0.016 0.014 0.27896460349" material="dark" quat="0 0 0.066463618358 0.99778884912" />
+        <geom class="visual" type="box" pos="0 0.202 0.566" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2097 0.622" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2174 0.678" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2251 0.734" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2328 0.79" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2405 0.846" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2482 0.902" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.2559 0.958" size="0.195 0.012 0.017" material="cloth" euler="-0.12 0 0" />
+        <geom class="visual" type="box" pos="0 0.257 0.98" size="0.2155 0.021 0.0255" material="dark" />
+      </body>
+      <geom class="visual" type="box" pos="1.58 3.023 1.65" size="1.325 0.027 0.84" material="edge" />
+      <geom class="visual" type="box" pos="1.58 2.99 1.65" size="1.285 0.0115 0.795" material="window" />
+      <geom class="visual" type="box" pos="1.14 2.954 1.65" size="0.022 0.03 0.815" material="trim" />
+      <geom class="visual" type="box" pos="2.02 2.954 1.65" size="0.022 0.03 0.815" material="trim" />
+      <geom class="visual" type="box" pos="1.58 2.938 0.82" size="1.345 0.105 0.028" material="plaster" />
+      <geom class="visual" type="box" pos="1.58 2.89 2.023" size="1.3465 0.007 0.515" material="shade" />
+      <geom class="visual" type="box" pos="1.58 2.883 1.51" size="1.352 0.013 0.0125" material="plaster" />
+      <geom class="visual" type="box" pos="0.24 2.865 2.027" size="0.003 0.002 0.52" material="alum" />
+      <geom class="visual" type="box" pos="2.92 2.865 2.027" size="0.003 0.002 0.52" material="alum" />
+      <geom class="visual" type="box" pos="0 0 3.095" size="3.41 3.2 0.05" material="plaster" />
+      <geom class="visual" type="box" pos="0 -3 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="-3 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 -2.4 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="-2.4 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 -1.8 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="-1.8 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 -1.2 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="-1.2 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 -0.6 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="-0.6 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 0 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 0.6 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0.6 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 1.2 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="1.2 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 1.8 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="1.8 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 2.4 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="2.4 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="0 3 3.04" size="3.4 0.006 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="3 0 3.04" size="0.006 3.2 0.0045" material="trim" />
+      <geom class="visual" type="box" pos="-2.1 -1.5 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="-2.1 0.9 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="-2.1 2.1 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="-0.3 -1.5 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="-0.3 0.9 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="-0.3 2.1 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="1.5 -1.5 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="1.5 0.9 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom class="visual" type="box" pos="1.5 2.1 3.036" size="0.273 0.273 0.0085" material="diffuser" />
+      <geom name="tile_surface" type="mesh" mesh="tiles" material="tile" class="visual" />
+    </body>
+    <body name="camera_lead" pos="0 0 0">
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.128 1.863 1.602 0.13059316307 1.8732569046 1.5999951893" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.13059316307 1.8732569046 1.5999951893 0.13160471468 1.8819887019 1.598527602" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.13160471468 1.8819887019 1.598527602 0.13104413598 1.8894469353 1.5973421164" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.13104413598 1.8894469353 1.5973421164 0.1289209081 1.8958831483 1.596183611" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.1289209081 1.8958831483 1.596183611 0.1252445122 1.9015488843 1.5947969639" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.1252445122 1.9015488843 1.5947969639 0.12002442942 1.9066956866 1.5929270536" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.12002442942 1.9066956866 1.5929270536 0.11327014091 1.9115750988 1.5903187583" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.11327014091 1.9115750988 1.5903187583 0.10499112781 1.9164386641 1.5867169565" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.10499112781 1.9164386641 1.5867169565 0.095196871276 1.921537926 1.5818665263" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.095196871276 1.921537926 1.5818665263 0.083896852441 1.927124428 1.5755123462" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.083896852441 1.927124428 1.5755123462 0.071100584107 1.9334496878 1.567399312" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.071100584107 1.9334496878 1.567399312 0.056947092979 1.9406606225 1.5573441511" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.056947092979 1.9406606225 1.5573441511 0.041999934125 1.9485612824 1.5453990447" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.041999934125 1.9485612824 1.5453990447 0.026909511628 1.9568855749 1.5316643427" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.026909511628 1.9568855749 1.5316643427 0.01232622957 1.9653674075 1.5162403946" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.01232622957 1.9653674075 1.5162403946 -0.001099507966 1.9737406875 1.4992275503" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.001099507966 1.9737406875 1.4992275503 -0.012732904175 1.9817437871 1.48066175" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.012732904175 1.9817437871 1.48066175 -0.022172693365 1.989181885 1.4596151762" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.022172693365 1.989181885 1.4596151762 -0.029197382556 1.9959115877 1.434418109" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.029197382556 1.9959115877 1.434418109 -0.033590103145 2.0017908242 1.4033817442" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.033590103145 2.0017908242 1.4033817442 -0.035133986532 2.006677524 1.3648172774" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.035133986532 2.006677524 1.3648172774 -0.033612776901 2.0104297699 1.3170377642" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.033612776901 2.0104297699 1.3170377642 -0.0291840941 2.0129993641 1.259490994" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.0291840941 2.0129993641 1.259490994 -0.023013896277 2.0145908685 1.1946851195" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.023013896277 2.0145908685 1.1946851195 -0.016436427762 2.0154510292 1.1256390519" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.016436427762 2.0154510292 1.1256390519 -0.010785932881 2.0158265924 1.0553717018" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.010785932881 2.0158265924 1.0553717018 -0.007396655962 2.0159643044 0.98690198039" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.007396655962 2.0159643044 0.98690198039 -0.0074672885921 2.0160987165 0.92297672529" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.0074672885921 2.0160987165 0.92297672529 -0.010620721755 2.0163226166 0.86317992384" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.010620721755 2.0163226166 0.86317992384 -0.015463200885 2.0166373323 0.80505501469" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.015463200885 2.0166373323 0.80505501469 -0.020584027321 2.0170426668 0.74611142734" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.020584027321 2.0170426668 0.74611142734 -0.024572502405 2.0175384233 0.68385859129" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.024572502405 2.0175384233 0.68385859129 -0.026020999016 2.0181245669 0.61581415637" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.026020999016 2.0181245669 0.61581415637 -0.02417305611 2.0188354087 0.54123848408" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.02417305611 2.0188354087 0.54123848408 -0.019725050166 2.0197818894 0.46328015582" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.019725050166 2.0197818894 0.46328015582 -0.013569936102 2.0210853185 0.3856138546" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.013569936102 2.0210853185 0.3856138546 -0.006600668837 2.0228670053 0.31191426345" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="-0.006600668837 2.0228670053 0.31191426345 0.0002897967118 2.0252482591 0.24585606539" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.0002897967118 2.0252482591 0.24585606539 0.0062861313532 2.0283298469 0.19076280634" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.0062861313532 2.0283298469 0.19076280634 0.011287559168 2.0320234401 0.14672577686" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.011287559168 2.0320234401 0.14672577686 0.015578400163 2.0361388005 0.11209430033" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.015578400163 2.0361388005 0.11209430033 0.019446706907 2.0404847021 0.085200815965" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.019446706907 2.0404847021 0.085200815965 0.023180531974 2.0448699189 0.064377763025" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.023180531974 2.0448699189 0.064377763025 0.027070028645 2.0491043545 0.047961871766" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.027070028645 2.0491043545 0.047961871766 0.031622084308 2.053114442 0.034732585137" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.031622084308 2.053114442 0.034732585137 0.037745740867 2.0570428376 0.024290808429" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.037745740867 2.0570428376 0.024290808429 0.046393728416 2.0610556871 0.016326686763" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.046393728416 2.0610556871 0.016326686763 0.058518777046 2.0653191363 0.01053036526" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.058518777046 2.0653191363 0.01053036526 0.07507361685 2.0699993308 0.0065919890396" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.07507361685 2.0699993308 0.0065919890396 0.096915239724 2.0750668146 0.0042004124638" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.096915239724 2.0750668146 0.0042004124638 0.12419307245 2.0790465108 0.0033" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.12419307245 2.0790465108 0.0033 0.15673940905 2.0798154112 0.0033" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.15673940905 2.0798154112 0.0033 0.19438504762 2.0752474515 0.0033" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.19438504762 2.0752474515 0.0033 0.23696078625 2.0632165672 0.0036455626152" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.23696078625 2.0632165672 0.0036455626152 0.28427681391 2.0416263743 0.0041372508622" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.28427681391 2.0416263743 0.0041372508622 0.33490677073 2.0101613201 0.004380282758" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.33490677073 2.0101613201 0.004380282758 0.38550764614 1.9712661404 0.0044225405252" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.38550764614 1.9712661404 0.0044225405252 0.43257155643 1.9276230151 0.0043312759021" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.43257155643 1.9276230151 0.0043312759021 0.47259061785 1.8819141242 0.0041737406267" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.47259061785 1.8819141242 0.0041737406267 0.50205694669 1.8368216475 0.0040171864374" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.50205694669 1.8368216475 0.0040171864374 0.51826823754 1.7946242647 0.0039196722382" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.51826823754 1.7946242647 0.0039196722382 0.52334905492 1.7551829601 0.0038841752447" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.52334905492 1.7551829601 0.0038841752447 0.52121368927 1.7174622751 0.0038932492664" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.52121368927 1.7174622751 0.0038932492664 0.51577936438 1.680425282 0.0039294146385" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.51577936438 1.680425282 0.0039294146385 0.51096330408 1.6430350528 0.0039751916965" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.51096330408 1.6430350528 0.0039751916965 0.51061974654 1.6042719506 0.0040133156725" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.51061974654 1.6042719506 0.0040133156725 0.51615436357 1.5637885194 0.0040348759161" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.51615436357 1.5637885194 0.0040348759161 0.52579205269 1.52211049 0.0040418140709" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.52579205269 1.52211049 0.0040418140709 0.53754513488 1.4798219496 0.0040367970573" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.53754513488 1.4798219496 0.0040367970573 0.54942593116 1.4375069857 0.0040224917961" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.54942593116 1.4375069857 0.0040224917961 0.55944676253 1.3957496854 0.0040015652078" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.55944676253 1.3957496854 0.0040015652078 0.56601283528 1.3551277448 0.0039772458944" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.56601283528 1.3551277448 0.0039772458944 0.56944982605 1.3161876174 0.0039555080241" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.56944982605 1.3161876174 0.0039555080241 0.57066930311 1.2794662258 0.0039431633745" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.57066930311 1.2794662258 0.0039431633745 0.57058297791 1.2455004902 0.0039470239278" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.57058297791 1.2455004902 0.0039470239278 0.5701025619 1.2148273307 0.0039739016665" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.5701025619 1.2148273307 0.0039739016665 0.57013976652 1.1879836674 0.0040306085729" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.57013976652 1.1879836674 0.0040306085729 0.57160630324 1.1655064206 0.0041239566291" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.57160630324 1.1655064206 0.0041239566291 0.57541388349 1.1479325102 0.0042607578177" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.57541388349 1.1479325102 0.0042607578177 0.58247421874 1.1357988566 0.0044478241208" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.58247421874 1.1357988566 0.0044478241208 0.59369902043 1.1296423798 0.0046919675208" />
+      <geom class="visual" type="capsule" size="0.0027" material="cable" fromto="0.59369902043 1.1296423798 0.0046919675208 0.61 1.13 0.005" />
+    </body>
+    <geom type="cylinder" fromto="0.111 1.859 1.6 0.135 1.879 1.598" class="visual" size="0.0053" material="cable" />
+  </worldbody>
+  <contact>
+    <exclude body1="capture_base_link_inertia" body2="capture_shoulder_link" />
+    <exclude body1="capture_shoulder_link" body2="capture_upper_arm_link" />
+    <exclude body1="capture_upper_arm_link" body2="capture_forearm_link" />
+    <exclude body1="capture_forearm_link" body2="capture_wrist_1_link" />
+    <exclude body1="capture_wrist_1_link" body2="capture_wrist_2_link" />
+    <exclude body1="capture_wrist_2_link" body2="capture_wrist_rgbd_mount" />
+    <exclude body1="capture_wrist_3_link" body2="capture_wrist_rgbd_mount" />
+    <exclude body1="capture_robotiq_mount" body2="capture_wrist_rgbd_mount" />
+    <exclude body1="capture_wrist_2_link" body2="capture_wrist_3_link" />
+    <exclude body1="capture_wrist_3_link" body2="capture_robotiq_mount" />
+    <exclude body1="capture_robotiq_mount" body2="capture_base_mount" />
+    <exclude body1="capture_base_mount" body2="capture_base" />
+    <exclude body1="capture_base" body2="capture_left_driver" />
+    <exclude body1="capture_base" body2="capture_right_driver" />
+    <exclude body1="capture_base" body2="capture_left_spring_link" />
+    <exclude body1="capture_base" body2="capture_right_spring_link" />
+    <exclude body1="capture_right_coupler" body2="capture_right_follower" />
+    <exclude body1="capture_left_coupler" body2="capture_left_follower" />
+    <exclude body1="carrier_equipment_cabinet" body2="carrier_base_link_inertia" />
+    <exclude body1="carrier_equipment_cabinet" body2="carrier_shoulder_link" />
+    <exclude body1="carrier_base_link_inertia" body2="carrier_shoulder_link" />
+    <exclude body1="carrier_shoulder_link" body2="carrier_upper_arm_link" />
+    <exclude body1="carrier_upper_arm_link" body2="carrier_forearm_link" />
+    <exclude body1="carrier_forearm_link" body2="carrier_wrist_1_link" />
+    <exclude body1="carrier_wrist_1_link" body2="carrier_wrist_2_link" />
+    <exclude body1="carrier_wrist_2_link" body2="carrier_wrist_3_link" />
+    <exclude name="bus_wing_left_exclude" body1="beidou_satellite_model" body2="solar_wing_left" />
+    <exclude name="bus_wing_right_exclude" body1="beidou_satellite_model" body2="solar_wing_right" />
+  </contact>
+</mujocoinclude>
